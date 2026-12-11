@@ -934,66 +934,197 @@
 
     .checklist-stack { display: flex; flex-direction: column; gap: var(--space-sm); }
 
-    .abdest-item {
-      background-color: var(--surface-container-low);
+    /* ABDEST VIEW */
+    .abdest-tab-bar {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .abdest-tab-btn {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .abdest-tab-btn.active-e {
+      background: #1e3a5f;
+      color: #ffffff;
+      border-color: #1e3a5f;
+    }
+    .abdest-tab-btn.active-k {
+      background: #8e3a47;
+      color: #ffffff;
+      border-color: #8e3a47;
+    }
+
+    .abdest-header-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .abdest-header-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: #c2410c;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .abdest-header-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .abdest-header-desc {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+    .gender-pill {
+      flex-shrink: 0;
+      padding: 6px 14px;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-e {
+      background: #e0ecf8;
+      color: #1e3a5f;
+    }
+    .pill-k {
+      background: #fae6e9;
+      color: #8e3a47;
+    }
+
+    .abdest-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .abdest-step-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
       border-radius: var(--rounded-lg);
       padding: var(--space-md);
       display: flex;
       align-items: flex-start;
       gap: var(--space-md);
-      border: 0;
-      width: 100%;
-      text-align: left;
-      cursor: pointer;
     }
-
-    .abdest-item.is-checked { background-color: var(--primary-container); }
-
-    .abdest-num {
+    .abdest-step-img-wrap {
+      flex-shrink: 0;
+      width: 120px;
+      height: 90px;
+      border-radius: var(--rounded-md);
+      overflow: hidden;
+      background: var(--surface-container);
+    }
+    .abdest-step-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .abdest-step-num {
+      flex-shrink: 0;
       width: 32px;
       height: 32px;
       border-radius: var(--rounded-full);
-      background-color: var(--background);
-      color: var(--on-surface);
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: var(--label-size);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .abdest-item.is-checked .abdest-num {
-      background-color: var(--primary);
-      color: var(--on-primary);
-    }
-
-    .abdest-body { flex: 1; min-width: 0; }
-
-    .abdest-title {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      color: var(--on-surface);
+      background: var(--surface);
+      border: 1.5px solid var(--outline-variant);
       display: flex;
       align-items: center;
-      gap: var(--space-sm);
+      justify-content: center;
+      font-size: var(--body-size);
+      font-weight: 700;
+      align-self: flex-start;
+      margin-top: 2px;
+    }
+    .sheet-e .abdest-step-num {
+      color: #1e3a5f;
+      border-color: #1e3a5f;
+    }
+    .sheet-k .abdest-step-num {
+      color: #8e3a47;
+      border-color: #8e3a47;
+    }
+    .abdest-step-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .abdest-step-title-row {
+      display: flex;
+      align-items: center;
       flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .abdest-step-title {
+      font-size: var(--body-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .badge-farz {
+      color: #dc2626;
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-sunnet {
+      color: #0f766e;
+      font-size: var(--label-size);
+      font-weight: 700;
     }
 
-    .farz-badge {
-      font-size: var(--label-size);
-      font-weight: 600;
-      padding: 2px var(--space-sm);
-      border-radius: var(--rounded-full);
-      background-color: var(--warning-container);
-      color: var(--warning);
+    .section-bar-title {
+      border-radius: var(--rounded-md);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--body-size);
+      font-weight: 700;
+      margin: var(--space-sm) 0 var(--space-xs);
     }
-
-    .abdest-desc {
-      font-size: var(--label-size);
+    .sheet-e .section-bar-title {
+      background: #e0ecf8;
+      color: #1e3a5f;
+    }
+    .sheet-k .section-bar-title {
+      background: #fae6e9;
+      color: #8e3a47;
+    }
+    .abdest-step-desc {
+      font-size: var(--body-size);
       color: var(--on-surface-variant);
-      margin-top: var(--space-xs);
-      line-height: 1.45;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    @media (max-width: 480px) {
+      .abdest-step-card {
+        gap: var(--space-sm);
+        padding: var(--space-sm);
+      }
+      .abdest-step-img-wrap {
+        width: 100px;
+        height: 75px;
+      }
+      .abdest-step-num {
+        width: 28px;
+        height: 28px;
+        font-size: var(--label-size);
+      }
     }
 
     .segmented-row {
@@ -1320,29 +1451,29 @@
         </section>
 
         <section id="abdestView" class="view hidden" aria-label="Abdest alma rehberi">
-          <div class="info-box">
-            <span class="eyebrow-tag">Namaz öncesi hazırlık</span>
-            <h3>Abdest Nasıl Alınır?</h3>
-            <p>Abdeste başlamadan önce niyet edilir ve “Bismillâhirrahmânirrahîm” denir. Organlar sağdan başlanarak sırasıyla yıkanır; suyu israf etmemeye özen gösterilir.</p>
+          <div id="abdestHeaderCard" class="abdest-header-card">
+            <div>
+              <div class="abdest-header-kicker">Namaz öncesi hazırlık</div>
+              <h2 class="abdest-header-title">Abdest Nasıl Alınır?</h2>
+              <p class="abdest-header-desc">Abdeste başlamadan önce niyet edilir ve “Bismillâhirrahmânirrahîm” denir. Organlar sağdan başlanarak sırasıyla yıkanır; suyu israf etmemeye özen gösterilir.</p>
+            </div>
+            <div id="abdestGenderPill" class="gender-pill pill-e">Erkekler İçin</div>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);">
-            <span id="abdestProgressText" class="progress-pill">0 / 8 adım tamamlandı</span>
-            <button id="resetAbdestBtn" class="chip-action-btn" type="button">İşaretleri Temizle</button>
-          </div>
-          <div id="abdestChecklist" class="checklist-stack"></div>
+
+          <div id="abdestStepsList" class="abdest-steps-list"></div>
         </section>
 
         <section id="sartlarView" class="view hidden" aria-label="Namazın şartları">
-          <div class="info-box">
-            <span class="eyebrow-tag">12 temel rükün ve hazırlık</span>
-            <h3>Namazın Şartları</h3>
-            <p>Namazın geçerli olması için yerine getirilmesi gereken altı hazırlık (dışındaki) ve altı uygulama (içindeki) şartı vardır.</p>
+          <div id="sartlarHeaderCard" class="abdest-header-card">
+            <div>
+              <div class="abdest-header-kicker">12 TEMEL RÜKÜN VE HAZIRLIK</div>
+              <h2 class="abdest-header-title">Namazın Şartları</h2>
+              <p class="abdest-header-desc">Namazın sahih olması için başlanmadan önce yerine getirilmesi gereken altı hazırlık (dışındaki) ve namaz esnasında uyulması gereken altı uygulama (içindeki) şartı vardır.</p>
+            </div>
+            <div id="sartlarGenderPill" class="gender-pill pill-e">Erkekler İçin</div>
           </div>
-          <div class="segmented-row" role="tablist" aria-label="Şart kategorisi">
-            <button id="tabDis" class="seg-btn active" type="button" role="tab" aria-selected="true">Dışındaki 6 Şart</button>
-            <button id="tabIc" class="seg-btn" type="button" role="tab" aria-selected="false">İçindeki 6 Şart</button>
-          </div>
-          <div id="sartlarList" class="checklist-stack"></div>
+
+          <div id="sartlarList" class="abdest-steps-list"></div>
         </section>
 
         <section id="settingsView" class="view hidden" aria-label="Ayarlar">
@@ -1766,33 +1897,65 @@
         }
       };
 
-      const ABDEST_STEPS = [
-        { title: `Niyet ve Besmele`, farz: false, desc: `“Niyet ettim Allah rızası için abdest almaya” diye niyet edilir ve “Bismillâhirrahmânirrahîm” denir.` },
-        { title: `Elleri Bileklere Kadar Yıkamak`, farz: false, desc: `Parmak araları ovularak her iki el bileklere kadar üç kez yıkanır.` },
-        { title: `Ağıza Su Vermek (Mazmaza)`, farz: false, desc: `Sağ avuçla ağıza üç kez su alınıp çalkalanır.` },
-        { title: `Buruna Su Vermek (İstinşak)`, farz: false, desc: `Sağ avuçla buruna üç kez su çekilip sol elle temizlenir.` },
-        { title: `Yüzü Yıkamak`, farz: true, desc: `Alnın üstünden çene altına, bir kulak yumuşağından diğerine kadar yüz üç kez yıkanır.` },
-        { title: `Kolları Dirseklerle Yıkamak`, farz: true, desc: `Önce sağ, sonra sol kol dirseklerle birlikte kuru yer kalmayacak şekilde üçer kez yıkanır.` },
-        { title: `Başı, Kulakları ve Boynu Mesh Etmek`, farz: true, desc: `Islak ellerle başın en az dörtte biri mesh edilir; serçe parmaklarla kulak içi, başparmaklarla kulak arkası ve elin dışıyla boyun mesh edilir.` },
-        { title: `Ayakları Topuklarla Yıkamak`, farz: true, desc: `Önce sağ, sonra sol ayak parmak aralarından başlanarak topuklarla birlikte üçer kez yıkanır.` }
+      const ABDEST_STEPS_E = [
+        { title: `Niyet ve Besmele`, farz: false, badge: `Sünnet`, desc: `“Niyet ettim Allah rızası için abdest almaya” diye niyet edilir ve “Bismillâhirrahmânirrahîm” denir.`, img: `abdest/e_01.png` },
+        { title: `Elleri Bileklere Kadar Yıkamak`, farz: false, badge: `Sünnet`, desc: `Parmak araları ovularak her iki el bileklere kadar üç kez yıkanır.`, img: `abdest/e_02.png` },
+        { title: `Ağza Su Vermek (Mazmaza)`, farz: false, badge: `Sünnet`, desc: `Sağ avuçla ağza üç kez su alınıp çalkalanır.`, img: `abdest/e_03.png` },
+        { title: `Buruna Su Vermek (İstinşak)`, farz: false, badge: `Sünnet`, desc: `Sağ avuçla buruna üç kez su çekilip sol elle temizlenir.`, img: `abdest/e_04.png` },
+        { title: `Yüzü Yıkamak`, farz: true, badge: `Farz`, desc: `Alnın üstünden çene altına, bir kulak yumuşağından diğerine kadar yüz üç kez yıkanır. (Şâfiî mezhebine göre yüzü yıkarken de abdest niyeti getirilmesi gerekir.)`, img: `abdest/e_05.png` },
+        { title: `Kolları Dirseklerle Yıkamak`, farz: true, badge: `Farz`, desc: `Önce sağ, sonra sol kol dirseklerle birlikte kuru yer kalmayacak şekilde üçer kez yıkanır.`, img: `abdest/e_06.png` },
+        { title: `Başı Mesh Etmek`, farz: true, badge: `Farz`, desc: `Islak ellerle başın en az dörtte biri mesh edilir.`, img: `abdest/e_07.png` },
+        { title: `Kulakları ve Boynu Mesh Etmek`, farz: false, badge: `Sünnet`, desc: `Serçe parmaklarla kulak içi, başparmaklarla kulak arkası ve elin dışıyla boyun mesh edilir.`, img: `abdest/e_08.png` },
+        { title: `Ayakları Topuklarla Yıkamak`, farz: true, badge: `Farz`, desc: `Önce sağ, sonra sol ayak parmak aralarından başlanarak topuklarla birlikte üçer kez yıkanır.`, img: `abdest/e_09.png` }
       ];
 
-      const SARTLAR_DATA = {
+      const ABDEST_STEPS_K = [
+        { title: `Niyet ve Besmele`, farz: false, badge: `Sünnet`, desc: `“Niyet ettim Allah rızası için abdest almaya” diye niyet edilir ve “Bismillâhirrahmânirrahîm” denir.`, img: `abdest/k_01.png` },
+        { title: `Elleri Bileklere Kadar Yıkamak`, farz: false, badge: `Sünnet`, desc: `Parmak araları ovularak her iki el bileklere kadar üç kez yıkanır.`, img: `abdest/k_02.png` },
+        { title: `Ağza Su Vermek (Mazmaza)`, farz: false, badge: `Sünnet`, desc: `Sağ avuçla ağza üç kez su alınıp çalkalanır.`, img: `abdest/k_03.png` },
+        { title: `Buruna Su Vermek (İstinşak)`, farz: false, badge: `Sünnet`, desc: `Sağ avuçla buruna üç kez su çekilip sol elle temizlenir.`, img: `abdest/k_04.png` },
+        { title: `Yüzü Yıkamak`, farz: true, badge: `Farz`, desc: `Alnın üstünden çene altına, bir kulak yumuşağından diğerine kadar yüz üç kez yıkanır. (Şâfiî mezhebine göre yüzü yıkarken de abdest niyeti getirilmesi gerekir.)`, img: `abdest/k_05.png` },
+        { title: `Kolları Dirseklerle Yıkamak`, farz: true, badge: `Farz`, desc: `Önce sağ, sonra sol kol dirseklerle birlikte kuru yer kalmayacak şekilde üçer kez yıkanır.`, img: `abdest/k_06.png` },
+        { title: `Başı Mesh Etmek`, farz: true, badge: `Farz`, desc: `Islak ellerle başın en az dörtte biri mesh edilir.`, img: `abdest/k_07.png` },
+        { title: `Kulakları ve Boynu Mesh Etmek`, farz: false, badge: `Sünnet`, desc: `Serçe parmaklarla kulak içi, başparmaklarla kulak arkası ve elin dışıyla boyun mesh edilir.`, img: `abdest/k_08.png` },
+        { title: `Ayakları Topuklarla Yıkamak`, farz: true, badge: `Farz`, desc: `Önce sağ, sonra sol ayak parmak aralarından başlanarak topuklarla birlikte üçer kez yıkanır.`, img: `abdest/k_09.png` }
+      ];
+
+      const SARTLAR_DATA_E = {
         dis: [
-          { name: `Hadesten Taharet`, desc: `Abdestsizlik veya cünüplük gibi hükmî kirlilikten abdest ya da gusül ile temizlenmektir.` },
-          { name: `Necasetten Taharet`, desc: `Namaz kılınacak yerin, bedenin ve elbisenin görünür kir ve necasetten temiz olmasıdır.` },
-          { name: `Setr-i Avret`, desc: `Namazda örtülmesi dinen zorunlu olan beden bölgelerinin örtülmesidir.` },
-          { name: `İstikbal-i Kıble`, desc: `Namaz kılarken Mekke'deki Kâbe yönüne (Kıbleye) dönmektir.` },
-          { name: `Vakit`, desc: `Her namazı kendi belirlenmiş vakti girdikten sonra kılmaktır.` },
-          { name: `Niyet`, desc: `Hangi namazın kılınacağını kalben bilmek ve Allah rızası için yönelmektir.` }
+          { name: `Hadesten Taharet`, desc: `Abdestsizlik veya cünüplük gibi hükmî kirlilikten abdest ya da gusül ile temizlenmektir.`, img: `sartlar/e_01.png` },
+          { name: `Necasetten Taharet`, desc: `Namaz kılınacak yerin, bedenin ve elbisenin görünür kir ve necasetten temiz olmasıdır.`, img: `sartlar/e_02.png` },
+          { name: `Setr-i Avret`, desc: `Namazda örtülmesi dinen zorunlu olan beden bölgelerinin örtülmesidir.`, img: `sartlar/e_03.png` },
+          { name: `İstikbal-i Kıble`, desc: `Namaz kılarken Mekke'deki Kâbe yönüne (Kıbleye) dönmektir.`, img: `sartlar/e_04.png` },
+          { name: `Vakit`, desc: `Her namazı kendi belirlenmiş vakti girdikten sonra kılmaktır.`, img: `sartlar/e_05.png` },
+          { name: `Niyet`, desc: `Hangi namazın kılınacağını kalben bilmek ve Allah rızası için yönelmektir.`, img: `sartlar/e_06.png` }
         ],
         ic: [
-          { name: `İftitah Tekbiri`, desc: `Namaza “Allâhü Ekber” diyerek başlangıç tekbiriyle girmektir.` },
-          { name: `Kıyam`, desc: `Gücü yeten kimsenin namazda ayakta durmasıdır.` },
-          { name: `Kıraat`, desc: `Kıyamda iken Kur'an-ı Kerim'den Fatiha ve zamm-ı sure okumaktır.` },
-          { name: `Rükû`, desc: `Eller dizlere ulaşacak şekilde belden eğilip kısa süre beklemektir.` },
-          { name: `Secde`, desc: `Alın, burun, eller, dizler ve ayak uçlarını yere koyarak tam teslimiyetle eğilmektir.` },
-          { name: `Ka'de-i Âhire`, desc: `Namazın sonunda Ettehiyyâtü okuyacak kadar son oturuşta bulunmaktır.` }
+          { name: `İftitah Tekbiri`, desc: `Namaza “Allâhü Ekber” diyerek başlangıç tekbiriyle girmektir.`, img: `sartlar/e_07.png` },
+          { name: `Kıyam`, desc: `Gücü yeten kimsenin namazda ayakta durmasıdır.`, img: `sartlar/e_08.png` },
+          { name: `Kıraat`, desc: `Kıyamda iken Kur'an-ı Kerim'den Fatiha ve zamm-ı sure okumaktır.`, img: `sartlar/e_09.png` },
+          { name: `Rükû`, desc: `Eller dizlere ulaşacak şekilde belden eğilip kısa süre beklemektir.`, img: `sartlar/e_10.png` },
+          { name: `Secde`, desc: `Alın, burun, eller, dizler ve ayak uçlarını yere koyarak tam teslimiyetle eğilmektir.`, img: `sartlar/e_11.png` },
+          { name: `Ka'de-i Âhire`, desc: `Namazın sonunda Ettehiyyâtü okuyacak kadar son oturuşta bulunmaktır.`, img: `sartlar/e_12.png` }
+        ]
+      };
+
+      const SARTLAR_DATA_K = {
+        dis: [
+          { name: `Hadesten Taharet`, desc: `Abdestsizlik veya cünüplük gibi hükmî kirlilikten abdest ya da gusül ile temizlenmektir.`, img: `sartlar/k_01.png` },
+          { name: `Necasetten Taharet`, desc: `Namaz kılınacak yerin, bedenin ve elbisenin görünür kir ve necasetten temiz olmasıdır.`, img: `sartlar/k_02.png` },
+          { name: `Setr-i Avret`, desc: `Namazda örtülmesi dinen zorunlu olan beden bölgelerinin örtülmesidir.`, img: `sartlar/k_03.png` },
+          { name: `İstikbal-i Kıble`, desc: `Namaz kılarken Mekke'deki Kâbe yönüne (Kıbleye) dönmektir.`, img: `sartlar/k_04.png` },
+          { name: `Vakit`, desc: `Her namazı kendi belirlenmiş vakti girdikten sonra kılmaktır.`, img: `sartlar/k_05.png` },
+          { name: `Niyet`, desc: `Hangi namazın kılınacağını kalben bilmek ve Allah rızası için yönelmektir.`, img: `sartlar/k_06.png` }
+        ],
+        ic: [
+          { name: `İftitah Tekbiri`, desc: `Namaza “Allâhü Ekber” diyerek başlangıç tekbiriyle girmektir.`, img: `sartlar/k_07.png` },
+          { name: `Kıyam`, desc: `Gücü yeten kimsenin namazda ayakta durmasıdır.`, img: `sartlar/k_08.png` },
+          { name: `Kıraat`, desc: `Kıyamda iken Kur'an-ı Kerim'den Fatiha ve zamm-ı sure okumaktır.`, img: `sartlar/k_09.png` },
+          { name: `Rükû`, desc: `Eller dizlere ulaşacak şekilde belden eğilip kısa süre beklemektir.`, img: `sartlar/k_10.png` },
+          { name: `Secde`, desc: `Alın, burun, eller, dizler ve ayak uçlarını yere koyarak tam teslimiyetle eğilmektir.`, img: `sartlar/k_11.png` },
+          { name: `Ka'de-i Âhire`, desc: `Namazın sonunda Ettehiyyâtü okuyacak kadar son oturuşta bulunmaktır.`, img: `sartlar/k_12.png` }
         ]
       };
 
@@ -2107,17 +2270,11 @@
       function applyGender(gender) {
         appState.gender = gender === `k` ? `k` : `e`;
         document.documentElement.classList.toggle(`theme-female`, appState.gender === `k`);
-        document.querySelectorAll(`#themeRow .pill-btn`).forEach(function (btn) {
-          btn.addEventListener(`click`, function () {
-            const dt = btn.getAttribute(`data-theme`) === `dark`;
-            applyTheme(dt);
-            persistState();
-          });
-        });
-
         document.querySelectorAll(`#genderRow .pill-btn`).forEach(function (btn) {
           btn.classList.toggle(`active`, btn.getAttribute(`data-gender`) === appState.gender);
         });
+        if (appState.currentView === `abdestView`) renderAbdest();
+        if (appState.currentView === `sartlarView`) renderSartlar();
       }
 
       function el(id) { return document.getElementById(id); }
@@ -2514,44 +2671,108 @@
       }
 
       function renderAbdest() {
-        const list = el(`abdestChecklist`);
-        const prog = el(`abdestProgressText`);
+        const list = el(`abdestStepsList`);
+        const headerPill = el(`abdestGenderPill`);
         if (!list) return;
-        if (prog) prog.textContent = `${appState.abdestChecked.length} / ${ABDEST_STEPS.length} adım tamamlandı`;
+
+        const isErkek = appState.gender === `e`;
+
+        if (headerPill) {
+          headerPill.className = isErkek ? `gender-pill pill-e` : `gender-pill pill-k`;
+          headerPill.textContent = isErkek ? `Erkekler İçin` : `Kızlar İçin`;
+        }
+
+        const stepsData = isErkek ? ABDEST_STEPS_E : ABDEST_STEPS_K;
+        const sheetClass = isErkek ? `sheet-e` : `sheet-k`;
+
+        list.className = `abdest-steps-list ${sheetClass}`;
         list.innerHTML = ``;
-        ABDEST_STEPS.forEach(function (item, idx) {
-          const checked = appState.abdestChecked.indexOf(idx) !== -1;
-          const btn = document.createElement(`button`);
-          btn.type = `button`;
-          btn.className = checked ? `abdest-item is-checked` : `abdest-item`;
-          btn.setAttribute(`aria-pressed`, String(checked));
-          btn.innerHTML = `<span class="abdest-num">${checked ? `✓` : idx + 1}</span><div class="abdest-body"><div class="abdest-title"><span>${item.title}</span>${item.farz ? `<span class="farz-badge">Farz</span>` : ``}</div><div class="abdest-desc">${item.desc}</div></div>`;
-          btn.addEventListener(`click`, function () {
-            const pos = appState.abdestChecked.indexOf(idx);
-            if (pos === -1) appState.abdestChecked.push(idx);
-            else appState.abdestChecked.splice(pos, 1);
-            persistState();
-            renderAbdest();
-          });
-          list.appendChild(btn);
+
+        stepsData.forEach(function (item, idx) {
+          const card = document.createElement(`div`);
+          card.className = `abdest-step-card`;
+          const badgeClass = item.farz ? `badge-farz` : `badge-sunnet`;
+          card.innerHTML = `
+            <div class="abdest-step-img-wrap">
+              <img src="${item.img}" alt="${item.title}" loading="lazy">
+            </div>
+            <div class="abdest-step-num">${idx + 1}</div>
+            <div class="abdest-step-body">
+              <div class="abdest-step-title-row">
+                <span class="abdest-step-title">${item.title}</span>
+                <span class="${badgeClass}">[${item.badge}]</span>
+              </div>
+              <p class="abdest-step-desc">${item.desc}</p>
+            </div>
+          `;
+          list.appendChild(card);
         });
       }
 
       function renderSartlar() {
-        const tabDis = el(`tabDis`);
-        const tabIc = el(`tabIc`);
         const list = el(`sartlarList`);
+        const headerPill = el(`sartlarGenderPill`);
         if (!list) return;
-        const isDis = appState.sartTab === `dis`;
-        if (tabDis) { tabDis.classList.toggle(`active`, isDis); tabDis.setAttribute(`aria-selected`, String(isDis)); }
-        if (tabIc) { tabIc.classList.toggle(`active`, !isDis); tabIc.setAttribute(`aria-selected`, String(!isDis)); }
 
-        const items = isDis ? SARTLAR_DATA.dis : SARTLAR_DATA.ic;
+        const isErkek = appState.gender === `e`;
+
+        if (headerPill) {
+          headerPill.className = isErkek ? `gender-pill pill-e` : `gender-pill pill-k`;
+          headerPill.textContent = isErkek ? `Erkekler İçin` : `Kızlar İçin`;
+        }
+
+        const data = isErkek ? SARTLAR_DATA_E : SARTLAR_DATA_K;
+        const sheetClass = isErkek ? `sheet-e` : `sheet-k`;
+
+        list.className = `abdest-steps-list ${sheetClass}`;
         list.innerHTML = ``;
-        items.forEach(function (item, idx) {
+
+        // Section 1: Dışındaki 6 Şart
+        const sec1 = document.createElement(`div`);
+        sec1.className = `section-bar-title`;
+        sec1.textContent = `Dışındaki 6 Şart (Hazırlık Şartları)`;
+        list.appendChild(sec1);
+
+        data.dis.forEach(function (item, idx) {
           const card = document.createElement(`div`);
-          card.className = `sart-card`;
-          card.innerHTML = `<div class="sart-title"><span>${item.name}</span><span class="sart-index">${idx + 1} / 6</span></div><div class="sart-desc">${item.desc}</div>`;
+          card.className = `abdest-step-card`;
+          card.innerHTML = `
+            <div class="abdest-step-img-wrap">
+              <img src="${item.img}" alt="${item.name}" loading="lazy">
+            </div>
+            <div class="abdest-step-num">${idx + 1}</div>
+            <div class="abdest-step-body">
+              <div class="abdest-step-title-row">
+                <span class="abdest-step-title">${item.name}</span>
+              </div>
+              <p class="abdest-step-desc">${item.desc}</p>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+
+        // Section 2: İçindeki 6 Şart
+        const sec2 = document.createElement(`div`);
+        sec2.className = `section-bar-title`;
+        sec2.style.marginTop = `var(--space-md)`;
+        sec2.textContent = `İçindeki 6 Şart (Namazın Rükünleri)`;
+        list.appendChild(sec2);
+
+        data.ic.forEach(function (item, idx) {
+          const card = document.createElement(`div`);
+          card.className = `abdest-step-card`;
+          card.innerHTML = `
+            <div class="abdest-step-img-wrap">
+              <img src="${item.img}" alt="${item.name}" loading="lazy">
+            </div>
+            <div class="abdest-step-num">${idx + 1}</div>
+            <div class="abdest-step-body">
+              <div class="abdest-step-title-row">
+                <span class="abdest-step-title">${item.name}</span>
+              </div>
+              <p class="abdest-step-desc">${item.desc}</p>
+            </div>
+          `;
           list.appendChild(card);
         });
       }
@@ -2614,8 +2835,38 @@
         const topAbdestBtn = el(`topAbdestBtn`);
         if (topAbdestBtn) topAbdestBtn.addEventListener(`click`, function () { showView(`abdestView`); });
 
+        const abdestTabE = el(`abdestTabE`);
+        if (abdestTabE) {
+          abdestTabE.addEventListener(`click`, function () {
+            appState.abdestTab = `e`;
+            renderAbdest();
+          });
+        }
+        const abdestTabK = el(`abdestTabK`);
+        if (abdestTabK) {
+          abdestTabK.addEventListener(`click`, function () {
+            appState.abdestTab = `k`;
+            renderAbdest();
+          });
+        }
+
         const topSartlarBtn = el(`topSartlarBtn`);
         if (topSartlarBtn) topSartlarBtn.addEventListener(`click`, function () { showView(`sartlarView`); });
+
+        const sartlarTabE = el(`sartlarTabE`);
+        if (sartlarTabE) {
+          sartlarTabE.addEventListener(`click`, function () {
+            appState.sartlarTab = `e`;
+            renderSartlar();
+          });
+        }
+        const sartlarTabK = el(`sartlarTabK`);
+        if (sartlarTabK) {
+          sartlarTabK.addEventListener(`click`, function () {
+            appState.sartlarTab = `k`;
+            renderSartlar();
+          });
+        }
 
         const resetAbdestBtn = el(`resetAbdestBtn`);
         if (resetAbdestBtn) {
