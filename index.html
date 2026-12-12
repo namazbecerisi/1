@@ -233,6 +233,13 @@
       color: var(--on-primary-container);
     }
 
+    .icon-btn-img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+    }
+
     /* MAIN CONTENT */
     .content {
       flex: 1;
@@ -346,11 +353,12 @@
       border: 0;
       border-radius: var(--rounded-lg);
       padding: var(--space-md);
-      min-height: 132px;
+      min-height: 144px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      text-align: left;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       cursor: pointer;
     }
 
@@ -361,23 +369,18 @@
 
     .vakit-card.yatsi {
       grid-column: span 2;
-      min-height: 132px;
+      min-height: 144px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-    }
-
-    .vakit-yatsi-inner {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-      text-align: left;
+      text-align: center;
     }
 
     .vakit-top {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
       width: 100%;
     }
 
@@ -389,6 +392,7 @@
       place-items: center;
       flex-shrink: 0;
       overflow: hidden;
+      margin: 0 auto;
     }
 
     .vakit-icon-img {
@@ -399,14 +403,12 @@
     }
 
     .vakit-card.is-done {
-      box-shadow: inset 0 0 0 2px var(--positive);
+      box-shadow: inset 0 0 0 3px var(--positive);
     }
 
-    .chevron {
-      color: var(--on-surface-variant);
-      font-size: 1.15rem;
-      line-height: 1;
-      font-weight: 500;
+    .vakit-info {
+      text-align: center;
+      width: 100%;
     }
 
     .vakit-name {
@@ -416,6 +418,7 @@
       letter-spacing: var(--heading-tracking);
       color: var(--on-surface);
       margin-top: var(--space-xs);
+      text-align: center;
     }
 
     .vakit-sub {
@@ -423,6 +426,7 @@
       color: var(--on-surface-variant);
       font-weight: 500;
       margin-top: 2px;
+      text-align: center;
     }
 
     .vakit-yatsi-right {
@@ -934,6 +938,100 @@
 
     .checklist-stack { display: flex; flex-direction: column; gap: var(--space-sm); }
 
+    /* MAIN TAB BAR FOR NAMAZ VE ABDESTIN SARTLARI */
+    .sartlar-main-tab-bar {
+      display: flex;
+      gap: var(--space-xs);
+      background-color: var(--surface-container-low);
+      padding: 4px;
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .sartlar-main-tab-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: transparent;
+      border: 0;
+      border-radius: var(--rounded-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .sartlar-main-tab-btn:active {
+      transform: scale(0.98);
+    }
+
+    .sartlar-main-tab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    /* EĞİTİMCİ SAYFASI STYLES */
+    .egitimci-avatar-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      background-color: rgba(25, 118, 210, 0.14);
+      color: #1565c0;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .theme-dark .egitimci-avatar-badge {
+      background-color: rgba(66, 165, 245, 0.22);
+      color: #64b5f6;
+    }
+
+    .egitimci-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .egitimci-card-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .egitimci-card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-md);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .egitimci-card-icon.blue {
+      background-color: rgba(25, 118, 210, 0.14);
+      color: #1565c0;
+    }
+    .egitimci-card-icon.green {
+      background-color: rgba(46, 125, 50, 0.14);
+      color: #2e7d32;
+    }
+    .theme-dark .egitimci-card-icon.blue {
+      background-color: rgba(66, 165, 245, 0.22);
+      color: #64b5f6;
+    }
+    .theme-dark .egitimci-card-icon.green {
+      background-color: rgba(129, 199, 132, 0.22);
+      color: #81c784;
+    }
+
     /* ABDEST VIEW */
     .abdest-tab-bar {
       display: flex;
@@ -1287,11 +1385,11 @@
               <path d="M13 20l4-9 4 9M15 16h4"></path>
             </svg>
           </button>
-          <button id="topAbdestBtn" class="icon-btn" type="button" aria-label="Abdest Rehberi" title="Abdest Rehberi">
-            <img class="icon-btn-img" src="ikon/abdest_simgesi.png" alt="Abdest">
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Eğitimci Sayfası" title="Eğitimci Sayfası">
+            <img src="ikon/tahta.png" alt="Eğitimci Sayfası" class="icon-btn-img">
           </button>
-          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Namazın Şartları" title="Namazın Şartları">
-            <img class="icon-btn-img" src="ikon/bilgi_simgesi.png" alt="Şartlar">
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Abdest ve Namazın Şartları" title="Abdest ve Namazın Şartları">
+            <img src="ikon/rahle.png" alt="Abdest ve Namazın Şartları" class="icon-btn-img">
           </button>
           <button id="settingsBtn" class="icon-btn" type="button" aria-label="Ayarlar" title="Ayarlar">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1322,66 +1420,52 @@
 
           <div class="vakit-grid">
             <button class="vakit-card" type="button" data-vakit="sabah">
-              <div class="vakit-top">
-                <span class="vakit-icon-wrap" aria-hidden="true">
-                  <img class="vakit-icon-img" src="ikon/sabah.png" alt="">
-                </span>
-                <span class="chevron" aria-hidden="true">›</span>
-              </div>
-              <div>
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <img class="vakit-icon-img" src="ikon/sabah.png" alt="">
+              </span>
+              <div class="vakit-info">
                 <div class="vakit-name">Sabah</div>
-                <div class="vakit-sub">2 Rekât Farz · Fecir</div>
+                <div class="vakit-sub">2 Rekat Farz</div>
               </div>
             </button>
 
             <button class="vakit-card" type="button" data-vakit="ogle">
-              <div class="vakit-top">
-                <span class="vakit-icon-wrap" aria-hidden="true">
-                  <img class="vakit-icon-img" src="ikon/ogle.png" alt="">
-                </span>
-                <span class="chevron" aria-hidden="true">›</span>
-              </div>
-              <div>
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <img class="vakit-icon-img" src="ikon/ogle.png" alt="">
+              </span>
+              <div class="vakit-info">
                 <div class="vakit-name">Öğle</div>
-                <div class="vakit-sub">4 Rekât Farz · Zuhur</div>
+                <div class="vakit-sub">4 Rekat Farz</div>
               </div>
             </button>
 
             <button class="vakit-card" type="button" data-vakit="ikindi">
-              <div class="vakit-top">
-                <span class="vakit-icon-wrap" aria-hidden="true">
-                  <img class="vakit-icon-img" src="ikon/ikindi.png" alt="">
-                </span>
-                <span class="chevron" aria-hidden="true">›</span>
-              </div>
-              <div>
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <img class="vakit-icon-img" src="ikon/ikindi.png" alt="">
+              </span>
+              <div class="vakit-info">
                 <div class="vakit-name">İkindi</div>
-                <div class="vakit-sub">4 Rekât Farz · Asr</div>
+                <div class="vakit-sub">4 Rekat Farz</div>
               </div>
             </button>
 
             <button class="vakit-card" type="button" data-vakit="aksam">
-              <div class="vakit-top">
-                <span class="vakit-icon-wrap" aria-hidden="true">
-                  <img class="vakit-icon-img" src="ikon/aksam.png" alt="">
-                </span>
-                <span class="chevron" aria-hidden="true">›</span>
-              </div>
-              <div>
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <img class="vakit-icon-img" src="ikon/aksam.png" alt="">
+              </span>
+              <div class="vakit-info">
                 <div class="vakit-name">Akşam</div>
-                <div class="vakit-sub">3 Rekât Farz · Mağrib</div>
+                <div class="vakit-sub">3 Rekat Farz</div>
               </div>
             </button>
 
             <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
-              <div class="vakit-yatsi-inner">
-                <span class="vakit-icon-wrap" aria-hidden="true">
-                  <img class="vakit-icon-img" src="ikon/yatsi.png" alt="">
-                </span>
-                <div>
-                  <div class="vakit-name" style="margin-top:0;">Yatsı</div>
-                  <div class="vakit-sub">4 Rekât Farz · İşâ</div>
-                </div>
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <img class="vakit-icon-img" src="ikon/yatsi.png" alt="">
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Yatsı</div>
+                <div class="vakit-sub">4 Rekat Farz</div>
               </div>
             </button>
           </div>
@@ -1389,18 +1473,18 @@
 
         </section>
 
-        <section id="rekatView" class="view hidden" aria-label="Rekât seçimi">
+        <section id="rekatView" class="view hidden" aria-label="Rekat seçimi">
           <div class="rekat-panel">
             <div id="rekatIcon" class="rekat-icon-circle" aria-hidden="true"></div>
             <h2 id="rekatHeading" class="rekat-heading">Sabah</h2>
-            <p id="rekatSubheading" class="rekat-summary">2 rekât sünnet ve 2 rekât farzdan oluşur.</p>
+            <p id="rekatSubheading" class="rekat-summary">2 rekat sünnet ve 2 rekat farzdan oluşur.</p>
             <div id="rekatList" class="rekat-list"></div>
           </div>
         </section>
 
         <section id="prayerView" class="view hidden" aria-label="Namaz becerisi">
           <div class="prayer-top-strip">
-            <span id="prayerContextChip" class="prayer-context-chip">Sabah · 2 Rekât Sünnet</span>
+            <span id="prayerContextChip" class="prayer-context-chip">Sabah · 2 Rekat Sünnet</span>
             <div class="prayer-quick-actions">
               <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false">Adımlar</button>
               <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Adım 1 / 1</span>
@@ -1456,30 +1540,85 @@
           </div>
         </section>
 
-        <section id="abdestView" class="view hidden" aria-label="Abdest alma rehberi">
-          <div id="abdestHeaderCard" class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">Namaz öncesi hazırlık</div>
-              <h2 class="abdest-header-title">Abdest Nasıl Alınır?</h2>
-              <p class="abdest-header-desc">Abdeste başlamadan önce niyet edilir ve “Bismillâhirrahmânirrahîm” denir. Organlar sağdan başlanarak sırasıyla yıkanır; suyu israf etmemeye özen gösterilir.</p>
-            </div>
-            <div id="abdestGenderPill" class="gender-pill pill-e">Erkekler İçin</div>
+        <section id="sartlarView" class="view hidden" aria-label="Abdest ve Namazın Şartları">
+          <div class="sartlar-main-tab-bar">
+            <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+              <span>Abdestin Şartları</span>
+            </button>
+            <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+              <span>Namazın Şartları</span>
+            </button>
           </div>
 
-          <div id="abdestStepsList" class="abdest-steps-list"></div>
+          <div id="sartlarAbdestContent">
+            <div id="abdestHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">NAMAZ ÖNCESİ HAZIRLIK</div>
+                <h2 class="abdest-header-title">Abdest Nasıl Alınır?</h2>
+                <p class="abdest-header-desc">Abdeste başlamadan önce niyet edilir ve “Bismillâhirrahmânirrahîm” denir. Organlar sağdan başlanarak sırasıyla yıkanır; suyu israf etmemeye özen gösterilir.</p>
+              </div>
+            </div>
+            <div id="abdestStepsList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarNamazContent" class="hidden">
+            <div id="sartlarHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">12 TEMEL RÜKÜN VE HAZIRLIK</div>
+                <h2 class="abdest-header-title">Namazın Şartları</h2>
+                <p class="abdest-header-desc">Namazın sahih olması için başlanmadan önce yerine getirilmesi gereken altı hazırlık (dışındaki) ve namaz esnasında uyulması gereken altı uygulama (içindeki) şartı vardır.</p>
+              </div>
+            </div>
+            <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
         </section>
 
-        <section id="sartlarView" class="view hidden" aria-label="Namazın şartları">
-          <div id="sartlarHeaderCard" class="abdest-header-card">
+        <section id="egitimciView" class="view hidden" aria-label="Eğitimci ve Veli Rehberi">
+          <div class="abdest-header-card">
             <div>
-              <div class="abdest-header-kicker">12 TEMEL RÜKÜN VE HAZIRLIK</div>
-              <h2 class="abdest-header-title">Namazın Şartları</h2>
-              <p class="abdest-header-desc">Namazın sahih olması için başlanmadan önce yerine getirilmesi gereken altı hazırlık (dışındaki) ve namaz esnasında uyulması gereken altı uygulama (içindeki) şartı vardır.</p>
+              <div class="abdest-header-kicker">EĞİTİMCİ VE VELİ REHBERİ</div>
+              <h2 class="abdest-header-title">Eğitimci Sayfası</h2>
+              <p class="abdest-header-desc">Bu sayfada yapılacak çalışmayla öğretmenler, öğrencilerini; veliler de çocuklarını takip edebilecek.</p>
             </div>
-            <div id="sartlarGenderPill" class="gender-pill pill-e">Erkekler İçin</div>
+            <div class="egitimci-avatar-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
           </div>
 
-          <div id="sartlarList" class="abdest-steps-list"></div>
+          <div class="egitimci-cards-stack">
+            <div class="info-box">
+              <div class="egitimci-card-header">
+                <div class="egitimci-card-icon blue">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+                <h3>Öğrenci & Çocuk Takip Sistemi</h3>
+              </div>
+              <p>Öğretmenlerimiz ve velilerimiz, öğrencilerin ve çocukların günlük farz namaz kılma süreçlerini, abdest adımlarını ve tamamlanan rekâtları kolayca takip edebilir.</p>
+            </div>
+
+            <div class="info-box">
+              <div class="egitimci-card-header">
+                <div class="egitimci-card-icon green">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </div>
+                <h3>Kazanım ve Gelişim Çizelgeleri</h3>
+              </div>
+              <p>Öğrencilerin namaz kılma alışkanlığını ve abdest becerilerini pekiştirmek amacıyla hazırlanan takip materyalleri ve motivasyon rehberleri sunulmaktadır.</p>
+            </div>
+          </div>
         </section>
 
         <section id="settingsView" class="view hidden" aria-label="Ayarlar">
@@ -1562,7 +1701,7 @@
 
           <div class="info-box">
             <span class="setting-label">Kayıtlı İlerleme</span>
-            <p>Tamamlanan rekât işaretlerini ve abdest kontrol listesini sıfırlayabilirsiniz.</p>
+            <p>Günlük kılınan her bir namaz için ana ekrandaki resmin etrafında yeşil bir kenar çizgisi belirir. Bu yeşil çizgiler, o gün kılınan namaz adedini gösterir. Buradan tamamlanan namaz kayıtlarını ve ilerlemenizi sıfırlayabilirsiniz.</p>
             <button id="resetProgressBtn" class="danger-btn" type="button">İlerlemeyi Sıfırla</button>
             <div id="resetStatus" class="status-toast" aria-live="polite"></div>
           </div>
@@ -1876,38 +2015,38 @@
 
       const VAKITLER = {
         sabah: {
-          name: `Sabah`, sub: `Fecir`, summary: `2 rekât farz namazı.`,
+          name: `Sabah`, sub: `Sabah Namazı`, summary: `2 rekat farz namazı.`,
           iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10V2"></path><path d="m4.93 10.93 1.41 1.41"></path><path d="M2 18h2"></path><path d="M20 18h2"></path><path d="m19.07 10.93-1.41 1.41"></path><path d="M22 22H2"></path><path d="m8 6 4-4 4 4"></path><path d="M16 18a4 4 0 0 0-8 0"></path></svg>`,
           rekats: [
-            { id: `farz`, label: `2 Rekât Farz`, count: 2, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü sabah namazının farzını kılmaya.` }
+            { id: `farz`, label: `2 Rekat Farz`, count: 2, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü sabah namazının farzını kılmaya.` }
           ]
         },
         ogle: {
-          name: `Öğle`, sub: `Zuhur`, summary: `4 rekât farz namazı.`,
+          name: `Öğle`, sub: `Öğle Namazı`, summary: `4 rekat farz namazı.`,
           iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`,
           rekats: [
-            { id: `farz`, label: `4 Rekât Farz`, count: 4, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü öğle namazının farzını kılmaya.` }
+            { id: `farz`, label: `4 Rekat Farz`, count: 4, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü öğle namazının farzını kılmaya.` }
           ]
         },
         ikindi: {
-          name: `İkindi`, sub: `Asr`, summary: `4 rekât farz namazı.`,
+          name: `İkindi`, sub: `İkindi Namazı`, summary: `4 rekat farz namazı.`,
           iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="M20 12h2"></path><path d="m19.07 4.93-1.41 1.41"></path><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path></svg>`,
           rekats: [
-            { id: `farz`, label: `4 Rekât Farz`, count: 4, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü ikindi namazının farzını kılmaya.` }
+            { id: `farz`, label: `4 Rekat Farz`, count: 4, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü ikindi namazının farzını kılmaya.` }
           ]
         },
         aksam: {
-          name: `Akşam`, sub: `Mağrib`, summary: `3 rekât farz namazı.`,
+          name: `Akşam`, sub: `Akşam Namazı`, summary: `3 rekat farz namazı.`,
           iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10V2"></path><path d="m4.93 10.93 1.41 1.41"></path><path d="M2 18h2"></path><path d="M20 18h2"></path><path d="m19.07 10.93-1.41 1.41"></path><path d="M22 22H2"></path><path d="m16 6-4 4-4-4"></path><path d="M16 18a4 4 0 0 0-8 0"></path></svg>`,
           rekats: [
-            { id: `farz`, label: `3 Rekât Farz`, count: 3, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü akşam namazının farzını kılmaya.` }
+            { id: `farz`, label: `3 Rekat Farz`, count: 3, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü akşam namazının farzını kılmaya.` }
           ]
         },
         yatsi: {
-          name: `Yatsı`, sub: `İşâ`, summary: `4 rekât farz namazı.`,
+          name: `Yatsı`, sub: `Yatsı Namazı`, summary: `4 rekat farz namazı.`,
           iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`,
           rekats: [
-            { id: `farz`, label: `4 Rekât Farz`, count: 4, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü yatsı namazının farzını kılmaya.` }
+            { id: `farz`, label: `4 Rekat Farz`, count: 4, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü yatsı namazının farzını kılmaya.` }
           ]
         }
       };
@@ -2036,7 +2175,7 @@
         steps.push({ pose: `tekbir`, rekatLabel: `Başlangıç`, banner: `İftitah Tekbiri`, arabic: TEXTS.tekbir.arabic, trans: TEXTS.tekbir.trans, meaning: TEXTS.tekbir.meaning, audio: TEKBIR_GIRIS, duration: 5500 });
 
         for (let r = 1; r <= total; r += 1) {
-          const rLabel = `${r}. Rekât`;
+          const rLabel = `${r}. Rekat`;
 
           if (r === 1) {
             pushSentenceSteps(steps, `kiyam`, rLabel, `Sübhaneke Duası`, TEXTS.subhanekeParts);
@@ -2064,8 +2203,8 @@
           steps.push({ pose: `secde`, rekatLabel: rLabel, banner: `2. Secde`, trans: TEXTS.secde.trans, meaning: TEXTS.secde.meaning, audio: TEXTS.secde.audio, duration: 7500 });
 
           if (r === 2 && total > 2) {
-            steps.push({ pose: `oturus`, rekatLabel: `2. Rekât Sonu`, banner: `İlk Oturuş Tekbiri`, arabic: TEXTS.tekbir.arabic, trans: TEXTS.tekbir.trans, meaning: `Oturuş vaziyetine geçerken “Allâhü Ekber” (Allah en büyüktür) denir.`, audio: TEKBIR_TAHIYYAT, duration: 3800 });
-            pushSentenceSteps(steps, `oturus`, `2. Rekât Sonu`, `İlk Oturuş · Ettehiyyâtü`, TEXTS.tahiyyatParts);
+            steps.push({ pose: `oturus`, rekatLabel: `2. Rekat Sonu`, banner: `İlk Oturuş Tekbiri`, arabic: TEXTS.tekbir.arabic, trans: TEXTS.tekbir.trans, meaning: `Oturuş vaziyetine geçerken “Allâhü Ekber” (Allah en büyüktür) denir.`, audio: TEKBIR_TAHIYYAT, duration: 3800 });
+            pushSentenceSteps(steps, `oturus`, `2. Rekat Sonu`, `İlk Oturuş · Ettehiyyâtü`, TEXTS.tahiyyatParts);
           }
 
           if (r === total) {
@@ -2076,9 +2215,9 @@
             steps.push({ pose: `selam_sag`, rekatLabel: `Tamamlanış`, banner: `Sağa Selam`, trans: TEXTS.selamSag.trans, meaning: TEXTS.selamSag.meaning, audio: TEXTS.selamSag.audio, duration: TEXTS.selamSag.duration });
             steps.push({ pose: `selam_sol`, rekatLabel: `Tamamlanış`, banner: `Sola Selam`, trans: TEXTS.selamSol.trans, meaning: TEXTS.selamSol.meaning, audio: TEXTS.selamSol.audio, duration: TEXTS.selamSol.duration });
           } else if (!(r === 2 && total > 2)) {
-            steps.push({ pose: `kiyam`, rekatLabel: `${r + 1}. Rekâta Kalkış`, banner: `${r + 1}. Rekâta Kalkış Tekbiri`, trans: TEXTS.tekbir.trans, meaning: `Secdeden “Allâhü Ekber” (Allah en büyüktür) diyerek ${r + 1}. rekât için ayağa kalkılır.`, audio: TEKBIR_GENEL, duration: 4400 });
+            steps.push({ pose: `kiyam`, rekatLabel: `${r + 1}. Rekata Kalkış`, banner: `${r + 1}. Rekata Kalkış Tekbiri`, trans: TEXTS.tekbir.trans, meaning: `Secdeden “Allâhü Ekber” (Allah en büyüktür) diyerek ${r + 1}. rekat için ayağa kalkılır.`, audio: TEKBIR_GENEL, duration: 4400 });
           } else {
-            steps.push({ pose: `kiyam`, rekatLabel: `3. Rekâta Kalkış`, banner: `3. Rekâta Kalkış Tekbiri`, trans: TEXTS.tekbir.trans, meaning: `İlk oturuştan “Allâhü Ekber” (Allah en büyüktür) diyerek 3. rekât için ayağa kalkılır.`, audio: TEKBIR_GENEL, duration: 4400 });
+            steps.push({ pose: `kiyam`, rekatLabel: `3. Rekata Kalkış`, banner: `3. Rekata Kalkış Tekbiri`, trans: TEXTS.tekbir.trans, meaning: `İlk oturuştan “Allâhü Ekber” (Allah en büyüktür) diyerek 3. rekat için ayağa kalkılır.`, audio: TEKBIR_GENEL, duration: 4400 });
           }
         }
         return steps;
@@ -2103,6 +2242,7 @@
         completedRekats: [],
         abdestChecked: [],
         sartTab: `dis`,
+        sartlarMainTab: `abdest`,
         lastPrayer: null,
         drawerOpen: false
       };
@@ -2288,8 +2428,7 @@
         document.querySelectorAll(`#genderRow .pill-btn`).forEach(function (btn) {
           btn.classList.toggle(`active`, btn.getAttribute(`data-gender`) === appState.gender);
         });
-        if (appState.currentView === `abdestView`) renderAbdest();
-        if (appState.currentView === `sartlarView`) renderSartlar();
+        if (appState.currentView === `abdestView` || appState.currentView === `sartlarView`) renderSartlarCombined();
       }
 
       function el(id) { return document.getElementById(id); }
@@ -2347,13 +2486,13 @@
         const eb = el(`topbarEyebrow`);
         const tt = el(`topbarTitle`);
         const bb = el(`backBtn`);
-        const tab = el(`topAbdestBtn`);
+        const te = el(`topEgitimciBtn`);
         const ts = el(`topSartlarBtn`);
         const sb = el(`settingsBtn`);
         if (eb) eb.textContent = eyebrow;
         if (tt) tt.textContent = title;
         if (bb) bb.classList.toggle(`hidden`, !showBack);
-        if (tab) tab.classList.toggle(`is-active`, appState.currentView === `abdestView`);
+        if (te) te.classList.toggle(`is-active`, appState.currentView === `egitimciView`);
         if (ts) ts.classList.toggle(`is-active`, appState.currentView === `sartlarView`);
         if (sb) sb.classList.toggle(`is-active`, appState.currentView === `settingsView`);
       }
@@ -2367,7 +2506,7 @@
         }
         appState.currentView = viewId;
 
-        [`homeView`, `rekatView`, `prayerView`, `abdestView`, `sartlarView`, `settingsView`].forEach(function (id) {
+        [`homeView`, `rekatView`, `prayerView`, `sartlarView`, `egitimciView`, `settingsView`].forEach(function (id) {
           const node = el(id);
           if (node) node.classList.toggle(`hidden`, id !== viewId);
         });
@@ -2388,14 +2527,33 @@
           const v = VAKITLER[appState.selectedVakit];
           updateTopbar(`${v.name} namazı`, appState.selectedRekat.label, true);
           renderPrayerStep(false);
-        } else if (viewId === `abdestView`) {
-          updateTopbar(`Temizlik ve hazırlık`, `Abdest Rehberi`, true);
-          renderAbdest();
         } else if (viewId === `sartlarView`) {
-          updateTopbar(`Temel esaslar`, `Namazın Şartları`, true);
-          renderSartlar();
+          updateTopbar(`Temel Şartlar ve Abdest`, `Abdest ve Namazın Şartları`, true);
+          renderSartlarCombined();
+        } else if (viewId === `egitimciView`) {
+          updateTopbar(`Rehberlik ve Takip`, `Eğitimci Sayfası`, true);
         } else if (viewId === `settingsView`) {
           updateTopbar(`Tercihler`, `Görünüm ve Ses Ayarları`, true);
+        }
+      }
+
+      function renderSartlarCombined() {
+        const isAbdest = appState.sartlarMainTab === `abdest`;
+        const tabAbdest = el(`sartlarMainTabAbdest`);
+        const tabSartlar = el(`sartlarMainTabSartlar`);
+        const contentAbdest = el(`sartlarAbdestContent`);
+        const contentNamaz = el(`sartlarNamazContent`);
+
+        if (tabAbdest) tabAbdest.classList.toggle(`active`, isAbdest);
+        if (tabSartlar) tabSartlar.classList.toggle(`active`, !isAbdest);
+
+        if (contentAbdest) contentAbdest.classList.toggle(`hidden`, !isAbdest);
+        if (contentNamaz) contentNamaz.classList.toggle(`hidden`, isAbdest);
+
+        if (isAbdest) {
+          renderAbdest();
+        } else {
+          renderSartlar();
         }
       }
 
@@ -2847,8 +3005,8 @@
           });
         }
 
-        const topAbdestBtn = el(`topAbdestBtn`);
-        if (topAbdestBtn) topAbdestBtn.addEventListener(`click`, function () { showView(`abdestView`); });
+        const topEgitimciBtn = el(`topEgitimciBtn`);
+        if (topEgitimciBtn) topEgitimciBtn.addEventListener(`click`, function () { showView(`egitimciView`); });
 
         const topLangBtn = el(`topLangBtn`);
         if (topLangBtn) {
@@ -2873,7 +3031,28 @@
         }
 
         const topSartlarBtn = el(`topSartlarBtn`);
-        if (topSartlarBtn) topSartlarBtn.addEventListener(`click`, function () { showView(`sartlarView`); });
+        if (topSartlarBtn) {
+          topSartlarBtn.addEventListener(`click`, function () {
+            appState.sartlarMainTab = `abdest`;
+            showView(`sartlarView`);
+          });
+        }
+
+        const sartlarMainTabAbdest = el(`sartlarMainTabAbdest`);
+        if (sartlarMainTabAbdest) {
+          sartlarMainTabAbdest.addEventListener(`click`, function () {
+            appState.sartlarMainTab = `abdest`;
+            renderSartlarCombined();
+          });
+        }
+
+        const sartlarMainTabSartlar = el(`sartlarMainTabSartlar`);
+        if (sartlarMainTabSartlar) {
+          sartlarMainTabSartlar.addEventListener(`click`, function () {
+            appState.sartlarMainTab = `sartlar`;
+            renderSartlarCombined();
+          });
+        }
 
         const sartlarTabE = el(`sartlarTabE`);
         if (sartlarTabE) {

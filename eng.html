@@ -233,6 +233,13 @@
       color: var(--on-primary-container);
     }
 
+    .icon-btn-img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+    }
+
     /* MAIN CONTENT */
     .content {
       flex: 1;
@@ -346,11 +353,12 @@
       border: 0;
       border-radius: var(--rounded-lg);
       padding: var(--space-md);
-      min-height: 132px;
+      min-height: 144px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      text-align: left;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       cursor: pointer;
     }
 
@@ -361,23 +369,18 @@
 
     .vakit-card.yatsi {
       grid-column: span 2;
-      min-height: 132px;
+      min-height: 144px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-    }
-
-    .vakit-yatsi-inner {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-      text-align: left;
+      text-align: center;
     }
 
     .vakit-top {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
       width: 100%;
     }
 
@@ -389,6 +392,7 @@
       place-items: center;
       flex-shrink: 0;
       overflow: hidden;
+      margin: 0 auto;
     }
 
     .vakit-icon-img {
@@ -399,14 +403,12 @@
     }
 
     .vakit-card.is-done {
-      box-shadow: inset 0 0 0 2px var(--positive);
+      box-shadow: inset 0 0 0 3px var(--positive);
     }
 
-    .chevron {
-      color: var(--on-surface-variant);
-      font-size: 1.15rem;
-      line-height: 1;
-      font-weight: 500;
+    .vakit-info {
+      text-align: center;
+      width: 100%;
     }
 
     .vakit-name {
@@ -416,6 +418,7 @@
       letter-spacing: var(--heading-tracking);
       color: var(--on-surface);
       margin-top: var(--space-xs);
+      text-align: center;
     }
 
     .vakit-sub {
@@ -423,6 +426,7 @@
       color: var(--on-surface-variant);
       font-weight: 500;
       margin-top: 2px;
+      text-align: center;
     }
 
     .vakit-yatsi-right {
@@ -934,6 +938,100 @@
 
     .checklist-stack { display: flex; flex-direction: column; gap: var(--space-sm); }
 
+    /* MAIN TAB BAR FOR NAMAZ VE ABDESTIN SARTLARI */
+    .sartlar-main-tab-bar {
+      display: flex;
+      gap: var(--space-xs);
+      background-color: var(--surface-container-low);
+      padding: 4px;
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .sartlar-main-tab-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: transparent;
+      border: 0;
+      border-radius: var(--rounded-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .sartlar-main-tab-btn:active {
+      transform: scale(0.98);
+    }
+
+    .sartlar-main-tab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    /* EĞİTİMCİ SAYFASI STYLES */
+    .egitimci-avatar-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      background-color: rgba(25, 118, 210, 0.14);
+      color: #1565c0;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .theme-dark .egitimci-avatar-badge {
+      background-color: rgba(66, 165, 245, 0.22);
+      color: #64b5f6;
+    }
+
+    .egitimci-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .egitimci-card-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .egitimci-card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-md);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .egitimci-card-icon.blue {
+      background-color: rgba(25, 118, 210, 0.14);
+      color: #1565c0;
+    }
+    .egitimci-card-icon.green {
+      background-color: rgba(46, 125, 50, 0.14);
+      color: #2e7d32;
+    }
+    .theme-dark .egitimci-card-icon.blue {
+      background-color: rgba(66, 165, 245, 0.22);
+      color: #64b5f6;
+    }
+    .theme-dark .egitimci-card-icon.green {
+      background-color: rgba(129, 199, 132, 0.22);
+      color: #81c784;
+    }
+
     /* ABDEST VIEW */
     .abdest-tab-bar {
       display: flex;
@@ -1287,11 +1385,11 @@
               <path d="M13 20l4-9 4 9M15 16h4"></path>
             </svg>
           </button>
-          <button id="topAbdestBtn" class="icon-btn" type="button" aria-label="Wudu Guide" title="Wudu Guide">
-            <img class="icon-btn-img" src="ikon/abdest_simgesi.png" alt="Wudu">
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Educator Page" title="Educator Page">
+            <img src="ikon/tahta.png" alt="Educator Page" class="icon-btn-img">
           </button>
-          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Conditions of Prayer" title="Conditions of Prayer">
-            <img class="icon-btn-img" src="ikon/bilgi_simgesi.png" alt="Conditions">
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Essentials of Wudu &amp; Prayer" title="Essentials of Wudu &amp; Prayer">
+            <img src="ikon/rahle.png" alt="Essentials of Wudu &amp; Prayer" class="icon-btn-img">
           </button>
           <button id="settingsBtn" class="icon-btn" type="button" aria-label="Settings" title="Settings">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1322,66 +1420,52 @@
 
           <div class="vakit-grid">
             <button class="vakit-card" type="button" data-vakit="sabah">
-              <div class="vakit-top">
-                <span class="vakit-icon-wrap" aria-hidden="true">
-                  <img class="vakit-icon-img" src="ikon/sabah.png" alt="">
-                </span>
-                <span class="chevron" aria-hidden="true">›</span>
-              </div>
-              <div>
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <img class="vakit-icon-img" src="ikon/sabah.png" alt="">
+              </span>
+              <div class="vakit-info">
                 <div class="vakit-name">Fajr</div>
-                <div class="vakit-sub">2 Rakah Fard · Dawn</div>
+                <div class="vakit-sub">2 Rakah Fard</div>
               </div>
             </button>
 
             <button class="vakit-card" type="button" data-vakit="ogle">
-              <div class="vakit-top">
-                <span class="vakit-icon-wrap" aria-hidden="true">
-                  <img class="vakit-icon-img" src="ikon/ogle.png" alt="">
-                </span>
-                <span class="chevron" aria-hidden="true">›</span>
-              </div>
-              <div>
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <img class="vakit-icon-img" src="ikon/ogle.png" alt="">
+              </span>
+              <div class="vakit-info">
                 <div class="vakit-name">Dhuhr</div>
-                <div class="vakit-sub">4 Rakah Fard · Noon</div>
+                <div class="vakit-sub">4 Rakah Fard</div>
               </div>
             </button>
 
             <button class="vakit-card" type="button" data-vakit="ikindi">
-              <div class="vakit-top">
-                <span class="vakit-icon-wrap" aria-hidden="true">
-                  <img class="vakit-icon-img" src="ikon/ikindi.png" alt="">
-                </span>
-                <span class="chevron" aria-hidden="true">›</span>
-              </div>
-              <div>
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <img class="vakit-icon-img" src="ikon/ikindi.png" alt="">
+              </span>
+              <div class="vakit-info">
                 <div class="vakit-name">Asr</div>
-                <div class="vakit-sub">4 Rakah Fard · Afternoon</div>
+                <div class="vakit-sub">4 Rakah Fard</div>
               </div>
             </button>
 
             <button class="vakit-card" type="button" data-vakit="aksam">
-              <div class="vakit-top">
-                <span class="vakit-icon-wrap" aria-hidden="true">
-                  <img class="vakit-icon-img" src="ikon/aksam.png" alt="">
-                </span>
-                <span class="chevron" aria-hidden="true">›</span>
-              </div>
-              <div>
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <img class="vakit-icon-img" src="ikon/aksam.png" alt="">
+              </span>
+              <div class="vakit-info">
                 <div class="vakit-name">Maghrib</div>
-                <div class="vakit-sub">3 Rakah Fard · Sunset</div>
+                <div class="vakit-sub">3 Rakah Fard</div>
               </div>
             </button>
 
             <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
-              <div class="vakit-yatsi-inner">
-                <span class="vakit-icon-wrap" aria-hidden="true">
-                  <img class="vakit-icon-img" src="ikon/yatsi.png" alt="">
-                </span>
-                <div>
-                  <div class="vakit-name" style="margin-top:0;">Isha</div>
-                  <div class="vakit-sub">4 Rakah Fard · Night</div>
-                </div>
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <img class="vakit-icon-img" src="ikon/yatsi.png" alt="">
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Isha</div>
+                <div class="vakit-sub">4 Rakah Fard</div>
               </div>
             </button>
           </div>
@@ -1456,30 +1540,85 @@
           </div>
         </section>
 
-        <section id="abdestView" class="view hidden" aria-label="Wudu guide">
-          <div id="abdestHeaderCard" class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">Pre-prayer preparation</div>
-              <h2 class="abdest-header-title">How to Perform Wudu (Ablution)?</h2>
-              <p class="abdest-header-desc">Before starting wudu, make the intention and say “Bismillahir-Rahmanir-Rahim”. Wash the limbs in order, starting from the right side, and be mindful not to waste water.</p>
-            </div>
-            <div id="abdestGenderPill" class="gender-pill pill-e">For Men</div>
+        <section id="sartlarView" class="view hidden" aria-label="Essentials of Wudu &amp; Prayer">
+          <div class="sartlar-main-tab-bar">
+            <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+              <span>Essentials of Wudu</span>
+            </button>
+            <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+              <span>Essentials of Prayer</span>
+            </button>
           </div>
 
-          <div id="abdestStepsList" class="abdest-steps-list"></div>
+          <div id="sartlarAbdestContent">
+            <div id="abdestHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">PRE-PRAYER PREPARATION</div>
+                <h2 class="abdest-header-title">How to Perform Wudu (Ablution)?</h2>
+                <p class="abdest-header-desc">Before starting wudu, make the intention and say “Bismillahir-Rahmanir-Rahim”. Wash the limbs in order, starting from the right side, and be mindful not to waste water.</p>
+              </div>
+            </div>
+            <div id="abdestStepsList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarNamazContent" class="hidden">
+            <div id="sartlarHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">12 ESSENTIAL PILLARS &amp; PREREQUISITES</div>
+                <h2 class="abdest-header-title">Essentials of Prayer</h2>
+                <p class="abdest-header-desc">For a prayer to be valid, there are six prerequisites (external conditions) to fulfill before starting and six essential pillars (internal conditions) to observe during the prayer.</p>
+              </div>
+            </div>
+            <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
         </section>
 
-        <section id="sartlarView" class="view hidden" aria-label="Conditions of prayer">
-          <div id="sartlarHeaderCard" class="abdest-header-card">
+        <section id="egitimciView" class="view hidden" aria-label="Educators & Parents Guide">
+          <div class="abdest-header-card">
             <div>
-              <div class="abdest-header-kicker">12 ESSENTIAL PILLARS &amp; PREREQUISITES</div>
-              <h2 class="abdest-header-title">Conditions of Prayer</h2>
-              <p class="abdest-header-desc">For a prayer to be valid, there are six prerequisites (external conditions) to fulfill before starting and six essential pillars (internal conditions) to observe during the prayer.</p>
+              <div class="abdest-header-kicker">EDUCATORS &amp; PARENTS GUIDE</div>
+              <h2 class="abdest-header-title">Educator Page</h2>
+              <p class="abdest-header-desc">With the work to be carried out on this page, teachers will be able to track their students, and parents will be able to track their children.</p>
             </div>
-            <div id="sartlarGenderPill" class="gender-pill pill-e">For Men</div>
+            <div class="egitimci-avatar-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
           </div>
 
-          <div id="sartlarList" class="abdest-steps-list"></div>
+          <div class="egitimci-cards-stack">
+            <div class="info-box">
+              <div class="egitimci-card-header">
+                <div class="egitimci-card-icon blue">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+                <h3>Student &amp; Child Tracking System</h3>
+              </div>
+              <p>Teachers and parents can easily follow students' and children's daily obligatory prayers, wudu steps, and completed rakats.</p>
+            </div>
+
+            <div class="info-box">
+              <div class="egitimci-card-header">
+                <div class="egitimci-card-icon green">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </div>
+                <h3>Learning &amp; Development Progress</h3>
+              </div>
+              <p>Motivation is supported with tracking materials and guidance resources designed to reinforce prayer habits and wudu skills.</p>
+            </div>
+          </div>
         </section>
 
         <section id="settingsView" class="view hidden" aria-label="Settings">
@@ -1562,7 +1701,7 @@
 
           <div class="info-box">
             <span class="setting-label">Saved Progress</span>
-            <p>You can reset completed rakah checkmarks and the wudu checklist.</p>
+            <p>Each daily prayer performed is highlighted with a green border around its card on the main screen, indicating the total number of prayers completed that day. You can reset all completed prayer records here.</p>
             <button id="resetProgressBtn" class="danger-btn" type="button">Reset Progress</button>
             <div id="resetStatus" class="status-toast" aria-live="polite"></div>
           </div>
@@ -2103,6 +2242,7 @@
         completedRekats: [],
         abdestChecked: [],
         sartTab: `dis`,
+        sartlarMainTab: `abdest`,
         lastPrayer: null,
         drawerOpen: false
       };
@@ -2288,8 +2428,7 @@
         document.querySelectorAll(`#genderRow .pill-btn`).forEach(function (btn) {
           btn.classList.toggle(`active`, btn.getAttribute(`data-gender`) === appState.gender);
         });
-        if (appState.currentView === `abdestView`) renderAbdest();
-        if (appState.currentView === `sartlarView`) renderSartlar();
+        if (appState.currentView === `abdestView` || appState.currentView === `sartlarView`) renderSartlarCombined();
       }
 
       function el(id) { return document.getElementById(id); }
@@ -2347,13 +2486,13 @@
         const eb = el(`topbarEyebrow`);
         const tt = el(`topbarTitle`);
         const bb = el(`backBtn`);
-        const tab = el(`topAbdestBtn`);
+        const te = el(`topEgitimciBtn`);
         const ts = el(`topSartlarBtn`);
         const sb = el(`settingsBtn`);
         if (eb) eb.textContent = eyebrow;
         if (tt) tt.textContent = title;
         if (bb) bb.classList.toggle(`hidden`, !showBack);
-        if (tab) tab.classList.toggle(`is-active`, appState.currentView === `abdestView`);
+        if (te) te.classList.toggle(`is-active`, appState.currentView === `egitimciView`);
         if (ts) ts.classList.toggle(`is-active`, appState.currentView === `sartlarView`);
         if (sb) sb.classList.toggle(`is-active`, appState.currentView === `settingsView`);
       }
@@ -2367,7 +2506,7 @@
         }
         appState.currentView = viewId;
 
-        [`homeView`, `rekatView`, `prayerView`, `abdestView`, `sartlarView`, `settingsView`].forEach(function (id) {
+        [`homeView`, `rekatView`, `prayerView`, `sartlarView`, `egitimciView`, `settingsView`].forEach(function (id) {
           const node = el(id);
           if (node) node.classList.toggle(`hidden`, id !== viewId);
         });
@@ -2388,14 +2527,33 @@
           const v = VAKITLER[appState.selectedVakit];
           updateTopbar(`${v.name} prayer`, appState.selectedRekat.label, true);
           renderPrayerStep(false);
-        } else if (viewId === `abdestView`) {
-          updateTopbar(`Purification & preparation`, `Wudu Guide`, true);
-          renderAbdest();
         } else if (viewId === `sartlarView`) {
-          updateTopbar(`Core principles`, `Conditions of Prayer`, true);
-          renderSartlar();
+          updateTopbar(`Essentials & Wudu`, `Essentials of Prayer & Wudu`, true);
+          renderSartlarCombined();
+        } else if (viewId === `egitimciView`) {
+          updateTopbar(`Guidance & Tracking`, `Educator Page`, true);
         } else if (viewId === `settingsView`) {
           updateTopbar(`Preferences`, `Display & Audio Settings`, true);
+        }
+      }
+
+      function renderSartlarCombined() {
+        const isAbdest = appState.sartlarMainTab === `abdest`;
+        const tabAbdest = el(`sartlarMainTabAbdest`);
+        const tabSartlar = el(`sartlarMainTabSartlar`);
+        const contentAbdest = el(`sartlarAbdestContent`);
+        const contentNamaz = el(`sartlarNamazContent`);
+
+        if (tabAbdest) tabAbdest.classList.toggle(`active`, isAbdest);
+        if (tabSartlar) tabSartlar.classList.toggle(`active`, !isAbdest);
+
+        if (contentAbdest) contentAbdest.classList.toggle(`hidden`, !isAbdest);
+        if (contentNamaz) contentNamaz.classList.toggle(`hidden`, isAbdest);
+
+        if (isAbdest) {
+          renderAbdest();
+        } else {
+          renderSartlar();
         }
       }
 
@@ -2847,8 +3005,8 @@
           });
         }
 
-        const topAbdestBtn = el(`topAbdestBtn`);
-        if (topAbdestBtn) topAbdestBtn.addEventListener(`click`, function () { showView(`abdestView`); });
+        const topEgitimciBtn = el(`topEgitimciBtn`);
+        if (topEgitimciBtn) topEgitimciBtn.addEventListener(`click`, function () { showView(`egitimciView`); });
 
         const topLangBtn = el(`topLangBtn`);
         if (topLangBtn) {
@@ -2873,7 +3031,28 @@
         }
 
         const topSartlarBtn = el(`topSartlarBtn`);
-        if (topSartlarBtn) topSartlarBtn.addEventListener(`click`, function () { showView(`sartlarView`); });
+        if (topSartlarBtn) {
+          topSartlarBtn.addEventListener(`click`, function () {
+            appState.sartlarMainTab = `abdest`;
+            showView(`sartlarView`);
+          });
+        }
+
+        const sartlarMainTabAbdest = el(`sartlarMainTabAbdest`);
+        if (sartlarMainTabAbdest) {
+          sartlarMainTabAbdest.addEventListener(`click`, function () {
+            appState.sartlarMainTab = `abdest`;
+            renderSartlarCombined();
+          });
+        }
+
+        const sartlarMainTabSartlar = el(`sartlarMainTabSartlar`);
+        if (sartlarMainTabSartlar) {
+          sartlarMainTabSartlar.addEventListener(`click`, function () {
+            appState.sartlarMainTab = `sartlar`;
+            renderSartlarCombined();
+          });
+        }
 
         const sartlarTabE = el(`sartlarTabE`);
         if (sartlarTabE) {
