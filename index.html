@@ -1281,6 +1281,12 @@
           </div>
         </div>
         <div class="topbar-right">
+          <button id="topLangBtn" class="icon-btn" type="button" aria-label="English / İngilizce" title="English / İngilizce">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5h7M7 2v3M5 9c0 2.5 1.5 4.5 4 5M11 5c-1 3-3 6.5-6 9"></path>
+              <path d="M13 20l4-9 4 9M15 16h4"></path>
+            </svg>
+          </button>
           <button id="topAbdestBtn" class="icon-btn" type="button" aria-label="Abdest Rehberi" title="Abdest Rehberi">
             <img class="icon-btn-img" src="ikon/abdest_simgesi.png" alt="Abdest">
           </button>
@@ -1477,6 +1483,15 @@
         </section>
 
         <section id="settingsView" class="view hidden" aria-label="Ayarlar">
+          <div class="info-box">
+            <span class="setting-label">Uygulama Dili / Language</span>
+            <p>Uygulama dilini Türkçe veya İngilizce olarak seçin.</p>
+            <div class="pill-row" id="langRow">
+              <button class="pill-btn active" type="button" data-lang="tr">Türkçe</button>
+              <button class="pill-btn" type="button" data-lang="en">English</button>
+            </div>
+          </div>
+
           <div class="info-box">
             <span class="setting-label">TEMA (GÖRÜNÜM)</span>
             <p>Açık tema veya karanlık (gece) modu tercihini seçin.</p>
@@ -2835,6 +2850,13 @@
         const topAbdestBtn = el(`topAbdestBtn`);
         if (topAbdestBtn) topAbdestBtn.addEventListener(`click`, function () { showView(`abdestView`); });
 
+        const topLangBtn = el(`topLangBtn`);
+        if (topLangBtn) {
+          topLangBtn.addEventListener(`click`, function () {
+            switchLanguage(`eng.html`);
+          });
+        }
+
         const abdestTabE = el(`abdestTabE`);
         if (abdestTabE) {
           abdestTabE.addEventListener(`click`, function () {
@@ -2955,6 +2977,15 @@
         const backToRekatBtn = el(`backToRekatBtn`);
         if (backToRekatBtn) backToRekatBtn.addEventListener(`click`, function () { showView(`homeView`); });
 
+        document.querySelectorAll(`#langRow .pill-btn`).forEach(function (btn) {
+          btn.addEventListener(`click`, function () {
+            const l = btn.getAttribute(`data-lang`);
+            if (l === `en`) {
+              switchLanguage(`eng.html`);
+            }
+          });
+        });
+
         document.querySelectorAll(`#themeRow .pill-btn`).forEach(function (btn) {
           btn.addEventListener(`click`, function () {
             const dt = btn.getAttribute(`data-theme`) === `dark`;
@@ -3043,6 +3074,96 @@
         }
       }
 
+      function switchLanguage(targetFile) {
+        const navState = {
+          view: appState.currentView,
+          vakit: appState.selectedVakit || '',
+          rekat: appState.selectedRekat ? appState.selectedRekat.id : '',
+          step: appState.stepIndex || 0,
+          abdestTab: appState.abdestTab || 'e',
+          sartlarTab: appState.sartlarTab || 'e',
+          sartTab: appState.sartTab || 'dis'
+        };
+        try {
+          sessionStorage.setItem('namaz_nav_state', JSON.stringify(navState));
+        } catch (e) {}
+
+        const params = new URLSearchParams();
+        if (navState.view) params.set('view', navState.view);
+        if (navState.vakit) params.set('vakit', navState.vakit);
+        if (navState.rekat) params.set('rekat', navState.rekat);
+        if (navState.step) params.set('step', navState.step);
+        if (navState.abdestTab) params.set('abdestTab', navState.abdestTab);
+        if (navState.sartlarTab) params.set('sartlarTab', navState.sartlarTab);
+        if (navState.sartTab) params.set('sartTab', navState.sartTab);
+
+        const queryStr = params.toString();
+        window.location.href = targetFile + (queryStr ? '?' + queryStr : '');
+      }
+
+      function restoreNavState() {
+        let nav = null;
+        try {
+          const raw = sessionStorage.getItem('namaz_nav_state');
+          if (raw) {
+            sessionStorage.removeItem('namaz_nav_state');
+            nav = JSON.parse(raw);
+          }
+        } catch (e) {}
+
+        if (!nav) {
+          try {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('view')) {
+              nav = {
+                view: urlParams.get('view'),
+                vakit: urlParams.get('vakit') || '',
+                rekat: urlParams.get('rekat') || '',
+                step: parseInt(urlParams.get('step') || '0', 10),
+                abdestTab: urlParams.get('abdestTab') || 'e',
+                sartlarTab: urlParams.get('sartlarTab') || 'e',
+                sartTab: urlParams.get('sartTab') || 'dis'
+              };
+            }
+          } catch (e) {}
+        }
+
+        if (!nav || !nav.view) return false;
+
+        const rekatId = nav.rekat || nav.rekatId;
+
+        if (nav.view === 'prayerView' && nav.vakit && rekatId) {
+          const v = VAKITLER[nav.vakit];
+          if (v) {
+            const rk = v.rekats.find(function (r) { return r.id === rekatId; });
+            if (rk) {
+              appState.selectedVakit = nav.vakit;
+              appState.selectedRekat = rk;
+              appState.steps = buildPrayerSteps(nav.vakit, rk);
+              appState.stepIndex = (typeof nav.step === 'number' && nav.step >= 0 && nav.step < appState.steps.length) ? nav.step : 0;
+              appState.drawerOpen = false;
+              renderStepDrawer();
+              showView('prayerView');
+              renderPrayerStep(false);
+              return true;
+            }
+          }
+        } else if (nav.view === 'abdestView') {
+          if (nav.abdestTab === 'e' || nav.abdestTab === 'k') appState.abdestTab = nav.abdestTab;
+          showView('abdestView');
+          return true;
+        } else if (nav.view === 'sartlarView') {
+          if (nav.sartlarTab === 'e' || nav.sartlarTab === 'k') appState.sartlarTab = nav.sartlarTab;
+          if (nav.sartTab === 'dis' || nav.sartTab === 'ic') appState.sartTab = nav.sartTab;
+          showView('sartlarView');
+          return true;
+        } else if (nav.view === 'settingsView') {
+          showView('settingsView');
+          return true;
+        }
+        return false;
+      }
+
       function initApp() {
         restoreState();
         applyTheme(appState.darkMode);
@@ -3052,7 +3173,9 @@
         applySpeed(appState.speed);
         applyLayerToggles();
         bindEvents();
-        showView(`homeView`);
+        if (!restoreNavState()) {
+          showView(`homeView`);
+        }
       }
 
       if (document.readyState === `loading`) {
