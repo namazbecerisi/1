@@ -203,6 +203,7 @@
             profiles: Array.isArray(parsed.profiles) ? parsed.profiles : [],
             records: Array.isArray(parsed.records) ? parsed.records : [],
             pendingDeletes: Array.isArray(parsed.pendingDeletes) ? parsed.pendingDeletes : [],
+            locallyDeletedRecords: Array.isArray(parsed.locallyDeletedRecords) ? parsed.locallyDeletedRecords : [],
             locallyDeletedCodes: normalizeRetiredCodes(parsed.locallyDeletedCodes, parsed.pendingUserDeletes)
           };
         }
@@ -215,6 +216,7 @@
       profiles: [],
       records: [],
       pendingDeletes: [],
+      locallyDeletedRecords: [],
       locallyDeletedCodes: []
     };
   }
@@ -868,13 +870,22 @@
   }
 
   function clearMatchingPendingDelete(store, code, prayerDate, vakitKey, recordId) {
-    if (!Array.isArray(store.pendingDeletes)) return;
-    store.pendingDeletes = store.pendingDeletes.filter(function (d) {
-      if (d.code !== code) return true;
-      if (prayerDate && vakitKey && d.prayerDate === prayerDate && d.vakitKey === vakitKey) return false;
-      if (recordId && d.recordId === recordId) return false;
-      return true;
-    });
+    if (Array.isArray(store.pendingDeletes)) {
+      store.pendingDeletes = store.pendingDeletes.filter(function (d) {
+        if (d.code !== code) return true;
+        if (prayerDate && vakitKey && d.prayerDate === prayerDate && d.vakitKey === vakitKey) return false;
+        if (recordId && d.recordId === recordId) return false;
+        return true;
+      });
+    }
+    if (Array.isArray(store.locallyDeletedRecords)) {
+      store.locallyDeletedRecords = store.locallyDeletedRecords.filter(function (d) {
+        if (d.code !== code) return true;
+        if (prayerDate && vakitKey && d.prayerDate === prayerDate && d.vakitKey === vakitKey) return false;
+        if (recordId && d.recordId === recordId) return false;
+        return true;
+      });
+    }
   }
 
   function saveLocalPrayerRecord(rec) {
@@ -964,7 +975,8 @@
         break;
       }
     }
-    var needsCloudDelete = !!canonicalId && (!parentProfile || parentProfile.synced !== false);
+    var hasOnlyUnsyncedLocal = matched.length > 0 && matched.every(function (r) { return r.synced === false; });
+    var needsCloudDelete = !!canonicalId && !hasOnlyUnsyncedLocal && (!parentProfile || parentProfile.synced !== false);
     if (needsCloudDelete) {
       if (!Array.isArray(store.pendingDeletes)) store.pendingDeletes = [];
       var already = store.pendingDeletes.some(function (d) {
@@ -1009,6 +1021,51 @@
     if (store.pendingDeletes.length !== before) saveStore(store);
   }
 
+  function markPendingDeleteLocalOnly(codeRaw, recordIdRaw) {
+    var code = String(codeRaw || '').trim();
+    var recordId = String(recordIdRaw || '').trim();
+    var store = loadStore();
+    if (!Array.isArray(store.pendingDeletes)) store.pendingDeletes = [];
+    if (!Array.isArray(store.locallyDeletedRecords)) store.locallyDeletedRecords = [];
+    var matched = [];
+    var kept = [];
+    for (var i = 0; i < store.pendingDeletes.length; i += 1) {
+      var d = store.pendingDeletes[i];
+      if (d.code === code && d.recordId === recordId) matched.push(d);
+      else kept.push(d);
+    }
+    var removed = kept.length !== store.pendingDeletes.length;
+    store.pendingDeletes = kept;
+
+    var itemsToAdd = matched.slice();
+    if (itemsToAdd.length === 0 && /^\d{10}$/.test(code) && recordId) {
+      var parts = recordId.split('_');
+      itemsToAdd.push({
+        code: code,
+        recordId: recordId,
+        prayerDate: parts[0] || '',
+        vakitKey: parts[1] || '',
+        deletedAt: Date.now()
+      });
+    }
+    var added = false;
+    for (var j = 0; j < itemsToAdd.length; j += 1) {
+      var item = itemsToAdd[j];
+      var exists = store.locallyDeletedRecords.some(function (x) {
+        return x.code === item.code && (
+          x.recordId === item.recordId ||
+          (item.prayerDate && item.vakitKey && x.prayerDate === item.prayerDate && x.vakitKey === item.vakitKey)
+        );
+      });
+      if (!exists) {
+        store.locallyDeletedRecords.push(item);
+        added = true;
+      }
+    }
+    if (removed || added) saveStore(store);
+    return removed;
+  }
+
   function deleteLocalUserProfile(codeRaw) {
     var code = String(codeRaw || '').trim();
     if (!/^\d{10}$/.test(code)) {
@@ -1022,11 +1079,15 @@
     var beforeProfiles = store.profiles.length;
     var beforeRecords = store.records.length;
     var beforeDeletes = Array.isArray(store.pendingDeletes) ? store.pendingDeletes.length : 0;
+    var beforeLocalDeletes = Array.isArray(store.locallyDeletedRecords) ? store.locallyDeletedRecords.length : 0;
 
     store.profiles = keptProfiles;
     store.records = store.records.filter(function (r) { return r.code !== code; });
     if (Array.isArray(store.pendingDeletes)) {
       store.pendingDeletes = store.pendingDeletes.filter(function (d) { return d.code !== code; });
+    }
+    if (Array.isArray(store.locallyDeletedRecords)) {
+      store.locallyDeletedRecords = store.locallyDeletedRecords.filter(function (d) { return d.code !== code; });
     }
 
     var deletedLocally = (keptProfiles.length !== beforeProfiles) || (store.records.length !== beforeRecords);
@@ -1041,6 +1102,7 @@
 
     var changed = deletedLocally ||
       ((Array.isArray(store.pendingDeletes) ? store.pendingDeletes.length : 0) !== beforeDeletes) ||
+      ((Array.isArray(store.locallyDeletedRecords) ? store.locallyDeletedRecords.length : 0) !== beforeLocalDeletes) ||
       addedRetired;
     if (changed) saveStore(store);
 
@@ -1065,7 +1127,8 @@
     var store = loadStore();
     var deletedKeyMap = {};
     var deletedIdMap = {};
-    var pendingDeletes = Array.isArray(store.pendingDeletes) ? store.pendingDeletes : [];
+    var pendingDeletes = (Array.isArray(store.pendingDeletes) ? store.pendingDeletes : [])
+      .concat(Array.isArray(store.locallyDeletedRecords) ? store.locallyDeletedRecords : []);
     for (var d = 0; d < pendingDeletes.length; d += 1) {
       var delItem = pendingDeletes[d];
       if (delItem.code !== code) continue;
@@ -1302,15 +1365,8 @@
   }
 
   function executeCloudDelete(db, code, recordId) {
-    var profileRef = db.collection('profiles').doc(code);
-    return profileRef.get({ source: 'server' }).then(function (profileSnap) {
-      if (!profileSnap.exists) {
-        removePendingDelete(code, recordId);
-        return;
-      }
-      return profileRef.collection('records').doc(recordId).delete().then(function () {
-        removePendingDelete(code, recordId);
-      });
+    return db.collection('profiles').doc(code).collection('records').doc(recordId).delete().then(function () {
+      removePendingDelete(code, recordId);
     });
   }
 
@@ -1332,6 +1388,7 @@
 
     activeSyncPromise = (function () {
       var syncedDeletes = 0;
+      var clearedStuckDeletes = 0;
       var syncedProfiles = 0;
       var syncedRecords = 0;
       var networkOk = true;
@@ -1356,7 +1413,11 @@
               syncedDeletes += 1;
             }
           }).catch(function (err) {
-            if (isTransientCloudError(err)) networkOk = false;
+            if (isTransientCloudError(err)) {
+              networkOk = false;
+            } else if (markPendingDeleteLocalOnly(delItem.code, delItem.recordId)) {
+              clearedStuckDeletes += 1;
+            }
           });
         });
       });
@@ -1428,7 +1489,7 @@
           remainingPending: getPendingSyncCountInternal(),
           online: networkOk && isBrowserOnline()
         };
-        if (syncedProfiles > 0 || syncedRecords > 0 || syncedDeletes > 0) {
+        if (syncedProfiles > 0 || syncedRecords > 0 || syncedDeletes > 0 || clearedStuckDeletes > 0) {
           notifySyncCompletedListeners(result);
         }
         return result;
@@ -2006,6 +2067,15 @@
               totalScore: getLocalTotalScore(code),
               pendingSyncCount: getPendingSyncCountInternal()
             });
+          } else if (mapCloudErrorCode(err, 'DELETE_ERROR') === 'CLOUD_PERMISSION_DENIED') {
+            markPendingDeleteLocalOnly(code, res.recordId);
+            finishDel({
+              ok: true,
+              synced: true,
+              localOnly: true,
+              totalScore: getLocalTotalScore(code),
+              pendingSyncCount: getPendingSyncCountInternal()
+            });
           } else {
             finishDel({ ok: false, error: mapCloudErrorCode(err, 'DELETE_ERROR') });
           }
@@ -2133,7 +2203,8 @@
 
       function mergeLogged(cloudLogged) {
         var deletedToday = {};
-        var pendingDeletes = Array.isArray(store.pendingDeletes) ? store.pendingDeletes : [];
+        var pendingDeletes = (Array.isArray(store.pendingDeletes) ? store.pendingDeletes : [])
+          .concat(Array.isArray(store.locallyDeletedRecords) ? store.locallyDeletedRecords : []);
         for (var d = 0; d < pendingDeletes.length; d += 1) {
           if (pendingDeletes[d].code === code && pendingDeletes[d].prayerDate === elig.todayIso && pendingDeletes[d].vakitKey) {
             deletedToday[pendingDeletes[d].vakitKey] = true;
