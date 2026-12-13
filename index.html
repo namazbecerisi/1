@@ -233,6 +233,12 @@
       color: var(--on-primary-container);
     }
 
+    .topbar-right .icon-btn svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
     .icon-btn-img {
       width: 26px;
       height: 26px;
@@ -349,6 +355,7 @@
     }
 
     .vakit-card {
+      position: relative;
       background-color: var(--surface-container-low);
       border: 0;
       border-radius: var(--rounded-lg);
@@ -385,16 +392,19 @@
     }
 
     .vakit-icon-wrap {
-      width: 72px;
-      height: 72px;
-      border-radius: var(--rounded-md);
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      border: 2.5px solid #dbc496;
       display: grid;
       place-items: center;
       flex-shrink: 0;
       overflow: hidden;
       margin: 0 auto;
+      background: #f3efe6;
     }
 
+    .vakit-icon-wrap svg,
     .vakit-icon-img {
       width: 100%;
       height: 100%;
@@ -403,7 +413,29 @@
     }
 
     .vakit-card.is-done {
-      box-shadow: inset 0 0 0 3px var(--positive);
+      box-shadow: inset 0 0 0 3px #10b981, 0 4px 14px rgba(16, 185, 129, 0.22);
+    }
+
+    .vakit-card.is-done .vakit-icon-wrap {
+      border-color: #10b981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .vakit-card.is-done::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #10b981;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 14px 14px;
+      box-shadow: 0 2px 7px rgba(16, 185, 129, 0.35);
+      pointer-events: none;
     }
 
     .vakit-info {
@@ -1836,6 +1868,13 @@
       border-color: var(--primary);
     }
 
+    @media (max-width: 360px) {
+      .vakit-icon-wrap {
+        width: 88px;
+        height: 88px;
+      }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1856,21 +1895,29 @@
         </div>
         <div class="topbar-right">
           <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="Namaz Vakitleri" title="Namaz Vakitleri">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"></circle>
-              <polyline points="12 7 12 12 15.5 14"></polyline>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
             </svg>
           </button>
           <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Eğitimci Sayfası" title="Eğitimci Sayfası">
-            <img src="ikon/tahta.png" alt="Eğitimci Sayfası" class="icon-btn-img">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="1.8" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
+              <path d="M7 10h6M7 13h4" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 16l-2 4M16 16l2 4M12 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
           </button>
           <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Abdest ve Namazın Şartları" title="Abdest ve Namazın Şartları">
-            <img src="ikon/rahle.png" alt="Abdest ve Namazın Şartları" class="icon-btn-img">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5C4 6.7 4.7 6 5.5 6H12v9H5.5C4.7 15 4 14.3 4 13.5v-6z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M20 7.5C20 6.7 19.3 6 18.5 6H12v9h6.5c.8 0 1.5-.7 1.5-1.5v-6z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M7 19l5-4 5 4" stroke="#78350f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </button>
           <button id="settingsBtn" class="icon-btn" type="button" aria-label="Ayarlar" title="Ayarlar">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
             </svg>
           </button>
         </div>
@@ -1897,7 +1944,26 @@
           <div class="vakit-grid">
             <button class="vakit-card" type="button" data-vakit="sabah">
               <span class="vakit-icon-wrap" aria-hidden="true">
-                <img class="vakit-icon-img" src="ikon/sabah.png" alt="">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gSabah" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b537d"/>
+                      <stop offset="50%" stop-color="#a291a8"/>
+                      <stop offset="82%" stop-color="#f2cba8"/>
+                      <stop offset="100%" stop-color="#fae4c4"/>
+                    </linearGradient>
+                    <radialGradient id="sSabah" cx="50%" cy="82%" r="36%">
+                      <stop offset="0%" stop-color="#fffef5"/>
+                      <stop offset="45%" stop-color="#fde39b" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#f5ba88" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gSabah)"/>
+                  <circle cx="60" cy="94" r="38" fill="url(#sSabah)"/>
+                  <circle cx="60" cy="96" r="14" fill="#fffdf0"/>
+                  <path d="M0 98 Q30 88 60 96 T120 94 L120 120 L0 120 Z" fill="#c7b8a8" opacity="0.55"/>
+                  <path d="M0 106 Q38 98 74 106 T120 104 L120 120 L0 120 Z" fill="#9d9087" opacity="0.65"/>
+                </svg>
               </span>
               <div class="vakit-info">
                 <div class="vakit-name">Sabah</div>
@@ -1907,7 +1973,27 @@
 
             <button class="vakit-card" type="button" data-vakit="ogle">
               <span class="vakit-icon-wrap" aria-hidden="true">
-                <img class="vakit-icon-img" src="ikon/ogle.png" alt="">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gOgle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b8d9eb"/>
+                      <stop offset="60%" stop-color="#e5f0ea"/>
+                      <stop offset="100%" stop-color="#f9edd2"/>
+                    </linearGradient>
+                    <radialGradient id="sOgle" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff6b8"/>
+                      <stop offset="55%" stop-color="#f6cc52"/>
+                      <stop offset="100%" stop-color="#f6cc52" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gOgle)"/>
+                  <circle cx="74" cy="36" r="24" fill="url(#sOgle)"/>
+                  <circle cx="74" cy="36" r="10.5" fill="#ffd95a"/>
+                  <path d="M12 48 Q26 40 42 46 Q52 42 60 48 L12 48 Z" fill="#ffffff" opacity="0.72"/>
+                  <path d="M72 68 Q86 60 100 66 Q110 62 118 68 L72 68 Z" fill="#ffffff" opacity="0.65"/>
+                  <path d="M0 90 Q28 70 58 88 T120 82 L120 120 L0 120 Z" fill="#e6cf9f"/>
+                  <path d="M0 102 Q44 86 82 104 T120 98 L120 120 L0 120 Z" fill="#d3b479"/>
+                </svg>
               </span>
               <div class="vakit-info">
                 <div class="vakit-name">Öğle</div>
@@ -1917,7 +2003,22 @@
 
             <button class="vakit-card" type="button" data-vakit="ikindi">
               <span class="vakit-icon-wrap" aria-hidden="true">
-                <img class="vakit-icon-img" src="ikon/ikindi.png" alt="">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gIkindi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#879da8"/>
+                      <stop offset="45%" stop-color="#e9b26a"/>
+                      <stop offset="100%" stop-color="#f7c873"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gIkindi)"/>
+                  <polygon points="78,34 14,92 38,98" fill="#ffe6a3" opacity="0.28"/>
+                  <polygon points="78,34 46,98 72,102" fill="#ffe6a3" opacity="0.22"/>
+                  <circle cx="78" cy="34" r="11" fill="#fff1b0"/>
+                  <path d="M8 52 Q24 42 42 50 Q56 44 68 54 L8 54 Z" fill="#f9d89c" opacity="0.6"/>
+                  <path d="M0 88 Q32 72 62 88 T120 82 L120 120 L0 120 Z" fill="#d48446"/>
+                  <path d="M0 100 Q40 84 78 100 T120 96 L120 120 L0 120 Z" fill="#9c4e2b"/>
+                </svg>
               </span>
               <div class="vakit-info">
                 <div class="vakit-name">İkindi</div>
@@ -1927,7 +2028,21 @@
 
             <button class="vakit-card" type="button" data-vakit="aksam">
               <span class="vakit-icon-wrap" aria-hidden="true">
-                <img class="vakit-icon-img" src="ikon/aksam.png" alt="">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gAksam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6b5c82"/>
+                      <stop offset="45%" stop-color="#d26c68"/>
+                      <stop offset="85%" stop-color="#f59e56"/>
+                      <stop offset="100%" stop-color="#f7b963"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gAksam)"/>
+                  <circle cx="60" cy="72" r="18" fill="#ffd27d" opacity="0.45"/>
+                  <circle cx="60" cy="72" r="11.5" fill="#ffb84d"/>
+                  <path d="M0 80 Q28 68 58 80 T120 76 L120 120 L0 120 Z" fill="#a85354" opacity="0.72"/>
+                  <path d="M0 94 Q38 82 74 96 T120 92 L120 120 L0 120 Z" fill="#63324b" opacity="0.88"/>
+                </svg>
               </span>
               <div class="vakit-info">
                 <div class="vakit-name">Akşam</div>
@@ -1937,7 +2052,24 @@
 
             <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
               <span class="vakit-icon-wrap" aria-hidden="true">
-                <img class="vakit-icon-img" src="ikon/yatsi.png" alt="">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gYatsi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#111830"/>
+                      <stop offset="60%" stop-color="#1e294b"/>
+                      <stop offset="100%" stop-color="#2c3a63"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gYatsi)"/>
+                  <path d="M40 24 A13 13 0 1 0 54 44 A10.5 10.5 0 1 1 40 24 Z" fill="#fcd34d"/>
+                  <circle cx="76" cy="28" r="1.4" fill="#fde68a"/>
+                  <circle cx="90" cy="44" r="1.2" fill="#e2e8f0"/>
+                  <circle cx="66" cy="50" r="1.1" fill="#fde68a"/>
+                  <circle cx="28" cy="56" r="1.2" fill="#cbd5e1"/>
+                  <circle cx="96" cy="64" r="1.3" fill="#fde68a"/>
+                  <path d="M0 90 Q34 74 68 88 T120 84 L120 120 L0 120 Z" fill="#17223e"/>
+                  <path d="M0 102 Q42 88 82 102 T120 98 L120 120 L0 120 Z" fill="#0d1326"/>
+                </svg>
               </span>
               <div class="vakit-info">
                 <div class="vakit-name">Yatsı</div>
@@ -2214,9 +2346,12 @@
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="kayitCodeSelect">10 Haneli Kişisel Numara (Açılır Menü)</label>
-                <select id="kayitCodeSelect" class="form-select" aria-label="10 Haneli Kişisel Numara">
-                  <option value="">Seçiniz</option>
-                </select>
+                <div class="code-input-row">
+                  <select id="kayitCodeSelect" class="form-select" aria-label="10 Haneli Kişisel Numara" style="flex:1;min-width:0;">
+                    <option value="">Seçiniz</option>
+                  </select>
+                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="Seçili kullanıcıyı sil">Kullanıcı Sil</button>
+                </div>
                 <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
                   <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
                   <div class="delete-confirm-actions">
@@ -2424,9 +2559,10 @@
       'use strict';
 
       const CURRENT_LANG = `tr`;
+      // Yeni diller kolayca eklenebilir (ör. fr -> fr.html, de -> de.html, ru -> ru.html, zh -> zh.html)
       const SUPPORTED_LANGUAGES = [
-        { code: `tr`, label: `Türkçe`, androidFile: `index.html`, webFile: `index.html` },
-        { code: `en`, label: `English`, androidFile: `eng.html`, webFile: `indexeng.html` }
+        { code: `tr`, label: `Türkçe`, file: `tr.html` },
+        { code: `en`, label: `English`, file: `eng.html` }
       ];
 
       const TEXTS = {
@@ -3925,6 +4061,13 @@
           });
         }
 
+        const kayitUserDeleteBtn = el(`kayitUserDeleteBtn`);
+        if (kayitUserDeleteBtn) {
+          kayitUserDeleteBtn.addEventListener(`click`, function () {
+            requestDeleteActiveKayitUser();
+          });
+        }
+
         const kayitUserDeleteCancelBtn = el(`kayitUserDeleteCancelBtn`);
         if (kayitUserDeleteCancelBtn) {
           kayitUserDeleteCancelBtn.addEventListener(`click`, function () {
@@ -3964,11 +4107,6 @@
         if (kayitCodeSelect) {
           kayitCodeSelect.addEventListener(`change`, function () {
             const val = kayitCodeSelect.value.trim();
-            if (val === `__DELETE_USER__`) {
-              kayitCodeSelect.value = kayitState.activeUserCode || ``;
-              requestDeleteActiveKayitUser();
-              return;
-            }
             const statusEl = el(`kayitSaveStatus`);
             if (statusEl) statusEl.textContent = ``;
             clearKayitRecordFeedback();
@@ -3980,10 +4118,12 @@
               const selOpt = kayitCodeSelect.options[kayitCodeSelect.selectedIndex];
               kayitState.activeUserCode = val;
               kayitState.activeUserLabel = selOpt ? selOpt.textContent : val;
+              updateKayitUserDeleteButtonState();
               loadKayitProfileAndRecords(true);
             } else {
               kayitState.activeUserCode = ``;
               kayitState.activeUserLabel = ``;
+              updateKayitUserDeleteButtonState();
               const card = el(`kayitReportCard`);
               const errEl = el(`kayitSaveError`);
               kayitState.report = null;
@@ -4170,8 +4310,7 @@
       function resolveLanguageTargetFile(langCode) {
         const entry = SUPPORTED_LANGUAGES.find(function (l) { return l.code === langCode; });
         if (!entry) return null;
-        const isWebBridge = !!(window.NamazAndroid && window.NamazAndroid.__isWebBridge);
-        return isWebBridge ? (entry.webFile || entry.androidFile) : entry.androidFile;
+        return entry.file || entry.webFile || entry.androidFile || `${entry.code}.html`;
       }
 
       function switchLanguageByCode(langCode) {
@@ -4225,14 +4364,17 @@
       }
 
       function switchLanguage(targetFile) {
+        const normalized = String(targetFile || ``).trim();
         const entry = SUPPORTED_LANGUAGES.find(function (l) {
-          return l.androidFile === targetFile || l.webFile === targetFile || l.code === targetFile;
+          return l.file === normalized || l.androidFile === normalized || l.webFile === normalized || l.code === normalized ||
+            (normalized === `index.html` && l.code === `tr`) ||
+            ((normalized === `indexeng.html` || normalized === `indexeng.htm`) && l.code === `en`);
         });
         if (entry) {
           switchLanguageByCode(entry.code);
           return;
         }
-        window.location.href = targetFile;
+        window.location.href = normalized;
       }
 
       function restoreNavState() {
@@ -4883,14 +5025,13 @@
           const res = typeof payloadStr === `string` ? JSON.parse(payloadStr) : (payloadStr || {});
           updatePendingSyncBadge(
             res.remainingPending,
-            (res.syncedProfiles || 0) + (res.syncedDeletes || 0) + (res.syncedUserDeletes || 0),
+            (res.syncedProfiles || 0) + (res.syncedDeletes || 0),
             res.syncedRecords,
             res.online
           );
           const didSync = (res.syncedProfiles || 0) > 0 ||
             (res.syncedRecords || 0) > 0 ||
-            (res.syncedDeletes || 0) > 0 ||
-            (res.syncedUserDeletes || 0) > 0;
+            (res.syncedDeletes || 0) > 0;
           if (didSync) {
             if (appState.currentView === `namazKayitView`) {
               const codeSel = el(`kayitCodeSelect`);
@@ -4952,6 +5093,14 @@
         if (re) re.textContent = ``;
       }
 
+      function updateKayitUserDeleteButtonState() {
+        const btn = el(`kayitUserDeleteBtn`);
+        if (!btn) return;
+        const codeSel = el(`kayitCodeSelect`);
+        const val = codeSel ? codeSel.value.trim() : (kayitState.activeUserCode || ``);
+        btn.disabled = !/^\d{10}$/.test(val);
+      }
+
       function refreshKayitProfilesDropdown() {
         const codeSel = el(`kayitCodeSelect`);
         const card = el(`kayitReportCard`);
@@ -4964,7 +5113,10 @@
         kayitState.pageIndex = 0;
         kayitState.activeUserCode = ``;
         kayitState.activeUserLabel = ``;
-        if (!codeSel) return;
+        if (!codeSel) {
+          updateKayitUserDeleteButtonState();
+          return;
+        }
 
         codeSel.innerHTML = ``;
         const placeholderOpt = document.createElement(`option`);
@@ -4990,13 +5142,9 @@
           } catch (e) {}
         }
 
-        const deleteUserOpt = document.createElement(`option`);
-        deleteUserOpt.value = `__DELETE_USER__`;
-        deleteUserOpt.textContent = `Kullanıcı Sil`;
-        codeSel.appendChild(deleteUserOpt);
-
         codeSel.value = ``;
         codeSel.selectedIndex = 0;
+        updateKayitUserDeleteButtonState();
       }
 
       function applyKayitEligibilityResult(elig) {
@@ -5376,6 +5524,7 @@
           clearKayitRecordFeedback();
           kayitState.activeUserCode = ``;
           kayitState.activeUserLabel = ``;
+          updateKayitUserDeleteButtonState();
           kayitState.report = null;
           kayitState.selectedKey = ``;
           kayitState.pageIndex = 0;
@@ -5408,7 +5557,7 @@
             : false;
           if (errEl) {
             errEl.textContent = hasProfiles
-              ? `Lütfen önce "Seçiniz" listesinden silmek istediğiniz kullanıcıyı seçiniz, ardından "Kullanıcı Sil" seçeneğine basınız.`
+              ? `Lütfen önce "Seçiniz" listesinden silmek istediğiniz kullanıcıyı seçiniz.`
               : `Sistemde silinecek kayıtlı kullanıcı bulunmuyor.`;
           }
           return;
@@ -5416,7 +5565,7 @@
 
         const label = kayitState.activeUserLabel || activeCode;
         if (txt) {
-          txt.textContent = `${label} kullanıcısını ve bağlı tüm verilerini silmek üzeresiniz. Emin misiniz?`;
+          txt.textContent = `${label} kullanıcısını yalnızca bu cihazdaki yerel listeden kaldırmak üzeresiniz (sunucu kayıtları korunur). Emin misiniz?`;
         }
         if (box) box.classList.remove(`hidden`);
       }
@@ -5440,7 +5589,7 @@
         if (cancelBtn) cancelBtn.disabled = true;
         if (confirmBtn) confirmBtn.disabled = true;
         if (errEl) errEl.textContent = ``;
-        if (statusEl) statusEl.textContent = `Kullanıcı siliniyor...`;
+        if (statusEl) statusEl.textContent = `Kullanıcı yerel listeden kaldırılıyor...`;
 
         try {
           const res = await callAndroidAsync(
@@ -5452,12 +5601,7 @@
           if (!res || !res.ok) {
             if (statusEl) statusEl.textContent = ``;
             if (errEl) {
-              const errCode = res ? res.error : ``;
-              if (errCode === `CLOUD_PERMISSION_DENIED`) {
-                errEl.textContent = `Bulut kullanıcı silme yetkisi reddedildi. Firestore kurallarını kontrol edin.`;
-              } else {
-                errEl.textContent = `Kullanıcı silinemedi.`;
-              }
+              errEl.textContent = `Kullanıcı silinemedi.`;
             }
             return;
           }
@@ -5467,13 +5611,10 @@
           clearKayitRecordFeedback();
           refreshKayitProfilesDropdown();
 
-          const isSynced = res.synced !== false;
           if (statusEl) {
-            statusEl.textContent = isSynced
-              ? `${label} kullanıcısı ve bağlı tüm verileri başarıyla silindi.`
-              : `${label} kullanıcısı ve bağlı verileri yerelden başarıyla silindi. İnternet bağlantısı geldiğinde buluttan da silinecektir.`;
+            statusEl.textContent = `${label} kullanıcısı yerel listeden kaldırıldı. Sunucudaki veriler korunmuştur; yeni kullanıcı oluşturursanız yeni bir 10 haneli numara verilecektir.`;
           }
-          updatePendingSyncBadge(res.pendingSyncCount, 0, 0, isSynced);
+          updatePendingSyncBadge(res.pendingSyncCount, 0, 0, true);
           refreshKayitEligibility();
         } catch (e) {
           if (statusEl) statusEl.textContent = ``;
@@ -5482,6 +5623,7 @@
           if (codeSel) codeSel.disabled = false;
           if (cancelBtn) cancelBtn.disabled = false;
           if (confirmBtn) confirmBtn.disabled = false;
+          updateKayitUserDeleteButtonState();
         }
       }
 
