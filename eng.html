@@ -1931,7 +1931,7 @@
           <div class="home-intro">
             <div>
               <h2 class="home-heading">Select Prayer</h2>
-              <p class="home-lede">Five daily obligatory prayers, wudu, and essential conditions</p>
+              <p class="home-lede">So that everyone of every age can pray with ease...</p>
             </div>
             <span id="homeProgressPill" class="progress-pill">0 / 5 fard</span>
           </div>
@@ -2126,7 +2126,7 @@
             </div>
           </div>
 
-          <div id="stepBanner" class="step-banner">Intention (Niyyah)</div>
+          <div id="stepBanner" class="step-banner">Intention is Stated</div>
 
           <div class="reading-stage">
             <div id="arabicLine" class="arabic-text"></div>
@@ -2553,10 +2553,6 @@
     </div>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
-  <script src="locations_data.js"></script>
-  <script src="namaz-web-bridge.js"></script>
   <script>
     (function () {
       'use strict';
@@ -3012,7 +3008,7 @@
         const TEKBIR_TAHIYYAT = [`ses/tekbir_tahiyyat.mp3`];
         const TEKBIR_GENEL = [`ses/tekbir_genel.mp3`];
 
-        steps.push({ pose: `niyet`, rekatLabel: `Preparation`, banner: `Intention (Niyyah)`, arabic: ``, trans: rekatObj.niyet, meaning: `Face the Qibla and silently make the intention for the prayer you are about to perform.`, audio: NIYET_AUDIO, duration: 8100 });
+        steps.push({ pose: `niyet`, rekatLabel: `Preparation`, banner: `Intention is Stated`, arabic: ``, trans: rekatObj.niyet, meaning: `Face the Qibla and silently make the intention for the prayer you are about to perform.`, audio: NIYET_AUDIO, duration: 8100 });
         steps.push({ pose: `tekbir`, rekatLabel: `Beginning`, banner: `Opening Takbir`, arabic: TEXTS.tekbir.arabic, trans: TEXTS.tekbir.trans, meaning: TEXTS.tekbir.meaning, audio: TEKBIR_GIRIS, duration: 5500 });
 
         for (let r = 1; r <= total; r += 1) {

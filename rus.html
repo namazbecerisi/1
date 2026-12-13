@@ -1928,7 +1928,7 @@
           <div class="home-intro">
             <div>
               <h2 class="home-heading">Выберите намаз</h2>
-              <p class="home-lede">Пять обязательных намазов, омовение и основные условия</p>
+              <p class="home-lede">Чтобы каждый человек любого возраста мог легко совершать намаз...</p>
             </div>
             <span id="homeProgressPill" class="progress-pill">0 / 5 фард</span>
           </div>
@@ -2123,7 +2123,7 @@
             </div>
           </div>
 
-          <div id="stepBanner" class="step-banner">Намерение (Ният)</div>
+          <div id="stepBanner" class="step-banner">Произносится намерение</div>
 
           <div class="reading-stage">
             <div id="arabicLine" class="arabic-text"></div>
@@ -2550,10 +2550,6 @@
     </div>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
-  <script src="locations_data.js"></script>
-  <script src="namaz-web-bridge.js"></script>
   <script>
     (function () {
       'use strict';
@@ -3009,7 +3005,7 @@
         const TEKBIR_TAHIYYAT = [`ses/tekbir_tahiyyat.mp3`];
         const TEKBIR_GENEL = [`ses/tekbir_genel.mp3`];
 
-        steps.push({ pose: `niyet`, rekatLabel: `Подготовка`, banner: `Намерение`, arabic: ``, trans: rekatObj.niyet, meaning: `Обращаются к Кибле и в сердце делают намерение совершить намаз.`, audio: NIYET_AUDIO, duration: 8100 });
+        steps.push({ pose: `niyet`, rekatLabel: `Подготовка`, banner: `Произносится намерение`, arabic: ``, trans: rekatObj.niyet, meaning: `Обращаются к Кибле и в сердце делают намерение совершить намаз.`, audio: NIYET_AUDIO, duration: 8100 });
         steps.push({ pose: `tekbir`, rekatLabel: `Начало`, banner: `Вступительный такбир`, arabic: TEXTS.tekbir.arabic, trans: TEXTS.tekbir.trans, meaning: TEXTS.tekbir.meaning, audio: TEKBIR_GIRIS, duration: 5500 });
 
         for (let r = 1; r <= total; r += 1) {
