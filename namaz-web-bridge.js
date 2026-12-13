@@ -42,7 +42,7 @@
 
   function mapCloudErrorCode(err, fallback) {
     if (!err) return fallback;
-    var msg = err.message || '';
+    var msg = String(err.message || '');
     if (
       msg === 'CODE_NOT_FOUND' ||
       msg === 'DUPLICATE_PRAYER' ||
@@ -52,14 +52,21 @@
       msg === 'INVALID_CODE_FORMAT' ||
       msg === 'INVALID_VAKIT' ||
       msg === 'INVALID_DATE' ||
-      msg === 'INVALID_TIME'
+      msg === 'INVALID_TIME' ||
+      msg === 'CLOUD_PERMISSION_DENIED' ||
+      msg === 'CLOUD_UNAVAILABLE' ||
+      msg === 'CLOUD_TIMEOUT'
     ) {
       return msg;
     }
-    var code = err.code || '';
-    if (code === 'already-exists') return 'DUPLICATE_PRAYER';
-    if (code === 'permission-denied') return 'CLOUD_PERMISSION_DENIED';
-    if (code === 'unavailable' || code === 'deadline-exceeded') return 'CLOUD_UNAVAILABLE';
+    var code = String(err.code || '').toLowerCase();
+    if (code === 'already-exists' || code.indexOf('already-exists') !== -1) return 'DUPLICATE_PRAYER';
+    if (code === 'permission-denied' || code.indexOf('permission-denied') !== -1 || code === 'unauthenticated' || /permission/i.test(msg)) {
+      return 'CLOUD_PERMISSION_DENIED';
+    }
+    if (code === 'unavailable' || code === 'deadline-exceeded' || code.indexOf('unavailable') !== -1 || code.indexOf('deadline-exceeded') !== -1) {
+      return 'CLOUD_UNAVAILABLE';
+    }
     return fallback;
   }
 
@@ -196,7 +203,7 @@
         if (parsed && typeof parsed === 'object') {
           var loc = parsed.selectedLocation || defaultLocation();
           if (!loc.calcMethod) loc.calcMethod = resolveCalcMethodForCountry(loc.countryCode);
-          return {
+          var loadedStore = {
             preferredLanguage: normalizeLangCode(parsed.preferredLanguage || 'tr'),
             calcMethodMode: parsed.calcMethodMode ? String(parsed.calcMethodMode).toUpperCase() : 'AUTO',
             selectedLocation: loc,
@@ -204,8 +211,27 @@
             records: Array.isArray(parsed.records) ? parsed.records : [],
             pendingDeletes: Array.isArray(parsed.pendingDeletes) ? parsed.pendingDeletes : [],
             locallyDeletedRecords: Array.isArray(parsed.locallyDeletedRecords) ? parsed.locallyDeletedRecords : [],
-            locallyDeletedCodes: normalizeRetiredCodes(parsed.locallyDeletedCodes, parsed.pendingUserDeletes)
+            locallyDeletedCodes: normalizeRetiredCodes(parsed.locallyDeletedCodes, parsed.pendingUserDeletes),
+            stuckDeletesCleanedV1: parsed.stuckDeletesCleanedV1 === true
           };
+          if (!loadedStore.stuckDeletesCleanedV1) {
+            if (loadedStore.pendingDeletes.length > 0) {
+              for (var sd = 0; sd < loadedStore.pendingDeletes.length; sd += 1) {
+                var sItem = loadedStore.pendingDeletes[sd];
+                var exists = loadedStore.locallyDeletedRecords.some(function (x) {
+                  return x.code === sItem.code && (
+                    x.recordId === sItem.recordId ||
+                    (sItem.prayerDate && sItem.vakitKey && x.prayerDate === sItem.prayerDate && x.vakitKey === sItem.vakitKey)
+                  );
+                });
+                if (!exists) loadedStore.locallyDeletedRecords.push(sItem);
+              }
+              loadedStore.pendingDeletes = [];
+            }
+            loadedStore.stuckDeletesCleanedV1 = true;
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(loadedStore)); } catch (e2) {}
+          }
+          return loadedStore;
         }
       }
     } catch (e) {}
@@ -217,7 +243,8 @@
       records: [],
       pendingDeletes: [],
       locallyDeletedRecords: [],
-      locallyDeletedCodes: []
+      locallyDeletedCodes: [],
+      stuckDeletesCleanedV1: true
     };
   }
 
@@ -773,23 +800,25 @@
   }
 
   function isTransientCloudError(err) {
-    if (!err) return true;
-    var mapped = mapCloudErrorCode(err, 'CLOUD_UNAVAILABLE');
+    if (!err) return false;
+    var mapped = mapCloudErrorCode(err, 'CLOUD_ERROR');
     return mapped === 'CLOUD_UNAVAILABLE' || mapped === 'CLOUD_TIMEOUT';
   }
 
   function getPendingSyncCountInternal(store) {
     var s = store || loadStore();
+    var retired = {};
+    var codes = Array.isArray(s.locallyDeletedCodes) ? s.locallyDeletedCodes : [];
+    for (var c = 0; c < codes.length; c += 1) retired[codes[c]] = true;
     var pCount = 0;
     var rCount = 0;
     for (var i = 0; i < s.profiles.length; i += 1) {
-      if (s.profiles[i].synced === false) pCount += 1;
+      if (s.profiles[i].synced === false && !retired[s.profiles[i].code]) pCount += 1;
     }
     for (var j = 0; j < s.records.length; j += 1) {
-      if (s.records[j].synced === false) rCount += 1;
+      if (s.records[j].synced === false && !retired[s.records[j].code]) rCount += 1;
     }
-    var dCount = Array.isArray(s.pendingDeletes) ? s.pendingDeletes.length : 0;
-    return pCount + rCount + dCount;
+    return pCount + rCount;
   }
 
   function findLocalProfile(codeRaw) {
@@ -977,16 +1006,16 @@
     }
     var hasOnlyUnsyncedLocal = matched.length > 0 && matched.every(function (r) { return r.synced === false; });
     var needsCloudDelete = !!canonicalId && !hasOnlyUnsyncedLocal && (!parentProfile || parentProfile.synced !== false);
-    if (needsCloudDelete) {
-      if (!Array.isArray(store.pendingDeletes)) store.pendingDeletes = [];
-      var already = store.pendingDeletes.some(function (d) {
+    if (canonicalId) {
+      if (!Array.isArray(store.locallyDeletedRecords)) store.locallyDeletedRecords = [];
+      var alreadyTomb = store.locallyDeletedRecords.some(function (d) {
         return d.code === code && (
           d.recordId === canonicalId ||
           (resolvedDate && resolvedVakit && d.prayerDate === resolvedDate && d.vakitKey === resolvedVakit)
         );
       });
-      if (!already) {
-        store.pendingDeletes.push({
+      if (!alreadyTomb) {
+        store.locallyDeletedRecords.push({
           code: code,
           recordId: canonicalId,
           prayerDate: resolvedDate,
@@ -1005,8 +1034,37 @@
       deleted: matched.length > 0 || needsCloudDelete,
       needsCloudDelete: needsCloudDelete,
       remainingTotalScore: remainingScore,
-      recordId: canonicalId
+      recordId: canonicalId,
+      prayerDate: resolvedDate,
+      vakitKey: resolvedVakit
     };
+  }
+
+  function enqueuePendingDelete(codeRaw, recordIdRaw, prayerDateRaw, vakitKeyRaw) {
+    var code = String(codeRaw || '').trim();
+    var recordId = String(recordIdRaw || '').trim();
+    if (!/^\d{10}$/.test(code) || !recordId) return;
+    var parts = recordId.split('_');
+    var resolvedDate = String(prayerDateRaw || '').trim() || parts[0] || '';
+    var resolvedVakit = String(vakitKeyRaw || '').trim().toLowerCase() || parts[1] || '';
+    var store = loadStore();
+    if (!Array.isArray(store.pendingDeletes)) store.pendingDeletes = [];
+    var already = store.pendingDeletes.some(function (d) {
+      return d.code === code && (
+        d.recordId === recordId ||
+        (resolvedDate && resolvedVakit && d.prayerDate === resolvedDate && d.vakitKey === resolvedVakit)
+      );
+    });
+    if (!already) {
+      store.pendingDeletes.push({
+        code: code,
+        recordId: recordId,
+        prayerDate: resolvedDate,
+        vakitKey: resolvedVakit,
+        deletedAt: Date.now()
+      });
+      saveStore(store);
+    }
   }
 
   function removePendingDelete(codeRaw, recordIdRaw) {
@@ -2013,6 +2071,7 @@
       }
       var db = getCloudDb();
       if (!isBrowserOnline() || !db) {
+        enqueuePendingDelete(code, res.recordId, res.prayerDate, res.vakitKey);
         resolveWebCallback(callbackId, {
           ok: true,
           synced: false,
@@ -2030,6 +2089,7 @@
       }
 
       var timer = setTimeout(function () {
+        enqueuePendingDelete(code, res.recordId, res.prayerDate, res.vakitKey);
         finishDel({
           ok: true,
           synced: false,
@@ -2061,13 +2121,14 @@
         .catch(function (err) {
           clearTimeout(timer);
           if (isTransientCloudError(err)) {
+            enqueuePendingDelete(code, res.recordId, res.prayerDate, res.vakitKey);
             finishDel({
               ok: true,
               synced: false,
               totalScore: getLocalTotalScore(code),
               pendingSyncCount: getPendingSyncCountInternal()
             });
-          } else if (mapCloudErrorCode(err, 'DELETE_ERROR') === 'CLOUD_PERMISSION_DENIED') {
+          } else {
             markPendingDeleteLocalOnly(code, res.recordId);
             finishDel({
               ok: true,
@@ -2076,8 +2137,6 @@
               totalScore: getLocalTotalScore(code),
               pendingSyncCount: getPendingSyncCountInternal()
             });
-          } else {
-            finishDel({ ok: false, error: mapCloudErrorCode(err, 'DELETE_ERROR') });
           }
         });
     },
