@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Namaz Becerisi — Yönetim Paneli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbfbfd;
+      --surface: #ffffff;
+      --surface-low: #f5f5f7;
+      --border: #d8dce3;
+      --border-soft: #e6e9ef;
+      --text: #1d1d1f;
+      --text-muted: #64748b;
+      --primary: #006bd6;
+      --primary-hover: #0058b0;
+      --primary-soft: #dcebfa;
+      --primary-soft-border: #b8d7f6;
+      --on-primary-soft: #004b99;
+      --danger: #d70015;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* LOGIN SCREEN */
+    .login-shell {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(180deg, #f3f7fc 0%, #fbfbfd 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .login-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .login-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-primary-soft);
+    }
+
+    .login-title {
+      margin: 0;
+      font-family: 'Inter Tight', 'Inter', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .login-subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 107, 214, 0.14);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .form-input {
+      padding-right: 48px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 8px;
+      height: 30px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .password-toggle:hover {
+      background: var(--surface-low);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 140ms ease, opacity 140ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-low);
+    }
+
+    .btn-danger-outline {
+      border-color: #f3b8bf;
+      color: var(--danger);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-soft);
+      border-color: #e69aa3;
+    }
+
+    .error-banner {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      border: 1px solid #f5b8c0;
+      color: #991b1b;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .info-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-soft-border);
+      color: var(--on-primary-soft);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* ADMIN APP LAYOUT */
+    .admin-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .topbar-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-primary-soft);
+    }
+
+    .topbar-title {
+      margin: 0;
+      font-family: 'Inter Tight', 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* TABS */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      box-shadow: var(--shadow-sm);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 210px;
+      height: 44px;
+      padding: 0 16px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-low);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--on-primary-soft);
+      border-color: var(--primary-soft-border);
+    }
+
+    .tab-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-low);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: #ffffff;
+      color: var(--on-primary-soft);
+    }
+
+    /* PANEL CARD */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: 'Inter Tight', 'Inter', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .panel-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .panel-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .panel-body {
+      padding: 14px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* SEARCH BAR */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px 6px 4px 12px;
+      transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+    }
+
+    .search-bar:focus-within {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 107, 214, 0.12);
+    }
+
+    .search-icon {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-clear-btn {
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+
+    .search-clear-btn:hover {
+      background: var(--danger-soft);
+      border-color: #f3b8bf;
+      color: var(--danger);
+    }
+
+    /* TABLES */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: var(--surface);
+    }
+
+    table.data-table thead th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--surface-low);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.data-table tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+      color: var(--text);
+    }
+
+    table.data-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.data-table th.col-right,
+    table.data-table td.col-right {
+      text-align: right;
+    }
+
+    table.users-table tbody tr {
+      cursor: pointer;
+      transition: background-color 120ms ease;
+    }
+
+    table.users-table tbody tr:hover {
+      background-color: #eef6ff;
+    }
+
+    table.users-table tbody tr:active {
+      background-color: var(--primary-soft);
+    }
+
+    .code-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--on-primary-soft);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 68px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-soft-border);
+      color: var(--on-primary-soft);
+      font-weight: 700;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .score-pill.is-loading {
+      background: var(--surface-low);
+      border-color: var(--border-soft);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .msg-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.55;
+      max-width: 620px;
+    }
+
+    .meta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12.5px;
+    }
+
+    .meta-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .meta-chip {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-low);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* PAGINATION */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .pagination-info {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pagination-pages {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: var(--surface-low);
+    }
+
+    .page-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .page-ellipsis {
+      padding: 0 4px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* TONER-FRIENDLY PDF PREVIEW MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 860px;
+      max-height: 92dvh;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-toolbar {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-low);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-toolbar-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .modal-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-content-scroll {
+      overflow-y: auto;
+      padding: 22px;
+      background: #ffffff;
+      flex: 1;
+    }
+
+    /* TONER-FRIENDLY REPORT PREVIEW (pure white, border-based, high contrast) */
+    .tf-report {
+      background: #ffffff;
+      color: #111827;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    }
+
+    .tf-banner {
+      background: #ffffff;
+      color: #111827;
+      padding: 0 0 10px 0;
+      border-bottom: 1.5px solid #1f2937;
+      margin-bottom: 14px;
+    }
+
+    .tf-banner h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+      color: #111827;
+    }
+
+    .tf-banner p {
+      margin: 4px 0 0;
+      font-size: 11.5px;
+      color: #374151;
+    }
+
+    .tf-card {
+      background: #ffffff;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #1f2937;
+      flex-wrap: wrap;
+    }
+
+    .tf-card b {
+      color: #111827;
+    }
+
+    .tf-card-end {
+      text-align: right;
+      padding-left: 14px;
+      border-left: 1px solid #d1d5db;
+    }
+
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      border: 1px solid #9ca3af;
+      background: #ffffff;
+    }
+
+    .tf-table th {
+      background: #ffffff;
+      color: #111827;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 9px;
+      border-top: 1.5px solid #1f2937;
+      border-bottom: 1.5px solid #1f2937;
+    }
+
+    .tf-table td {
+      background: #ffffff;
+      color: #1f2937;
+      padding: 7px 9px;
+      border-bottom: 1px solid #d1d5db;
+      vertical-align: middle;
+    }
+
+    .tf-table th.score-cell,
+    .tf-table td.score-cell {
+      text-align: right;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .tf-total {
+      margin-top: 12px;
+      background: #ffffff;
+      color: #111827;
+      border: 1.5px solid #1f2937;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 12px 14px;
+      }
+      .main-container {
+        padding: 12px;
+      }
+      .panel-header,
+      .panel-body {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      table.data-table thead th,
+      table.data-table tbody td {
+        padding: 10px 10px;
+        font-size: 12.5px;
+      }
+      .tf-card-end {
+        text-align: left;
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid #d1d5db;
+        padding-top: 8px;
+        width: 100%;
+      }
+      .modal-content-scroll {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="login-shell">
+    <form id="loginForm" class="login-card" autocomplete="on">
+      <div class="login-brand">
+        <span class="login-kicker">Namaz Becerisi</span>
+        <h1 class="login-title">Yönetim Paneli</h1>
+        <p class="login-subtitle">Firebase yönetici e-posta ve şifrenizle giriş yapınız.</p>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="loginEmail">Yönetici E-posta</label>
+        <input id="loginEmail" class="form-input" type="email" placeholder="namazbecerisi@gmail.com" autocomplete="email" required>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="loginPassword">Şifre</label>
+        <div class="password-wrap">
+          <input id="loginPassword" class="form-input" type="password" placeholder="Şifre" autocomplete="current-password" required>
+          <button id="togglePassBtn" class="password-toggle" type="button" aria-label="Şifreyi göster">Göster</button>
+        </div>
+      </div>
+
+      <div id="loginError" class="error-banner hidden" role="alert"></div>
+
+      <button id="loginSubmitBtn" class="btn-primary" type="submit">Giriş Yap</button>
+    </form>
+  </section>
+
+  <!-- ADMIN PANEL VIEW -->
+  <div id="adminView" class="admin-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span id="topbarAdminEmail" class="topbar-eyebrow">Namaz Becerisi · namazbecerisi-10708</span>
+        <h1 class="topbar-title">Yönetim Paneli</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="refreshAllBtn" class="btn-outline" type="button">Yenile</button>
+        <button id="logoutBtn" class="btn-outline btn-danger-outline" type="button">Çıkış Yap</button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <nav class="tab-bar" role="tablist" aria-label="Yönetim Sekmeleri">
+        <button id="tabUsersBtn" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="usersTabPanel">
+          <span>Kullanıcılar (10 Haneli Kod Listesi)</span>
+          <span id="usersCountBadge" class="tab-badge">0</span>
+        </button>
+        <button id="tabFeedbackBtn" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="feedbackTabPanel">
+          <span>Görüş ve Öneriler</span>
+          <span id="feedbackCountBadge" class="tab-badge">0</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: USERS -->
+      <section id="usersTabPanel" class="panel-card" role="tabpanel" aria-labelledby="tabUsersBtn">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">Kullanıcılar (10 Haneli Kod Listesi)</h2>
+            <p class="panel-desc">En güncel kayıt en üstte sıralanır. Toner dostu PDF raporunu açmak için herhangi bir satıra tıklayınız.</p>
+          </div>
+          <span id="usersRangeMeta" class="panel-meta"></span>
+        </div>
+
+        <div class="panel-body">
+          <div id="usersError" class="error-banner hidden" role="alert"></div>
+
+          <div class="search-bar">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input id="usersSearchInput" class="search-input" type="search" placeholder="Ad Soyad veya 10 haneli kod ara..." aria-label="Ad Soyad veya 10 haneli kod ara">
+            <button id="usersSearchClearBtn" class="search-clear-btn hidden" type="button" aria-label="Kullanıcı aramasını temizle">Temizle (×)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table users-table" aria-label="Kullanıcı Listesi">
+              <thead>
+                <tr>
+                  <th>10 Haneli Numara</th>
+                  <th>Ad Soyad</th>
+                  <th>Doğum Tarihi</th>
+                  <th class="col-right">Toplam Puan</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr><td colspan="4" class="empty-state">Yükleniyor...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="usersPagination" class="pagination-bar hidden"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FEEDBACK -->
+      <section id="feedbackTabPanel" class="panel-card hidden" role="tabpanel" aria-labelledby="tabFeedbackBtn">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">Görüş ve Öneriler</h2>
+            <p class="panel-desc">Ayarlar sayfasındaki formdan gönderilen mesajlar en yeniden eskiye doğru listelenir.</p>
+          </div>
+          <span id="feedbackRangeMeta" class="panel-meta"></span>
+        </div>
+
+        <div class="panel-body">
+          <div id="feedbackError" class="error-banner hidden" role="alert"></div>
+
+          <div class="search-bar">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input id="feedbackSearchInput" class="search-input" type="search" placeholder="Mesaj içinde kelime, e-posta veya ad ara..." aria-label="Mesaj içinde kelime, e-posta veya ad ara">
+            <button id="feedbackSearchClearBtn" class="search-clear-btn hidden" type="button" aria-label="Mesaj aramasını temizle">Temizle (×)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Görüş ve Öneriler">
+              <thead>
+                <tr>
+                  <th style="width:148px;">Tarih</th>
+                  <th style="width:220px;">Kullanıcı / Bilgiler</th>
+                  <th>Mesaj İçeriği</th>
+                </tr>
+              </thead>
+              <tbody id="feedbackTableBody">
+                <tr><td colspan="3" class="empty-state">Yükleniyor...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="feedbackPagination" class="pagination-bar hidden"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- TONER-FRIENDLY PDF PREVIEW & PRINT MODAL -->
+  <div id="pdfModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-toolbar">
+        <span id="pdfModalTitle" class="modal-toolbar-title">PDF Rapor Önizleme (Toner Dostu)</span>
+        <div class="modal-toolbar-actions">
+          <button id="pdfPrintBtn" class="btn-primary" type="button" style="height:36px;padding:0 14px;font-size:13px;">Yazdır / PDF İndir</button>
+          <button id="pdfCloseBtn" class="btn-outline" type="button" style="height:36px;">Kapat</button>
+        </div>
+      </div>
+      <div id="pdfModalBody" class="modal-content-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (v13.5.0 compat - matches project standard) -->
+  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var ADMIN_EMAIL = 'namazbecerisi@gmail.com';
+      var PAGE_SIZE = 50;
+
+      var FIREBASE_CONFIG = {
+        projectId: 'namazbecerisi-10708',
+        appId: '1:876115385998:web:032d64f598be22a61a73df',
+        storageBucket: 'namazbecerisi-10708.firebasestorage.app',
+        apiKey: 'AIzaSyB8fKEIkaoYSiZqRQqW953K3Udn4GRGxwM',
+        authDomain: 'namazbecerisi-10708.firebaseapp.com',
+        messagingSenderId: '876115385998',
+        measurementId: 'G-JJKRJHCH4D'
+      };
+
+      var VAKIT_TR = {
+        sabah: 'Sabah',
+        ogle: 'Öğle',
+        ikindi: 'İkindi',
+        aksam: 'Akşam',
+        yatsi: 'Yatsı'
+      };
+
+      var STATUS_TR = {
+        on_time_30: 'İlk 30 dk (100)',
+        in_time: '31-60 dk (80)',
+        after_60: '60 dk+ (50)',
+        qada: '60 dk+ (50)'
+      };
+
+      var state = {
+        activeTab: 'users',
+        users: [],
+        usersPage: 1,
+        usersQuery: '',
+        usersLoaded: false,
+        feedback: [],
+        feedbackPage: 1,
+        feedbackQuery: '',
+        feedbackLoaded: false,
+        reportCache: {}, // code -> { loaded: bool, records: [], totalScore: number }
+        activeReport: null
+      };
+
+      var appInitialized = false;
+      var dbInstance = null;
+      var authInstance = null;
+
+      function ensureFirebaseApp() {
+        if (typeof window.firebase === 'undefined') return false;
+        if (!appInitialized) {
+          try {
+            if (!window.firebase.apps || window.firebase.apps.length === 0) {
+              window.firebase.initializeApp(FIREBASE_CONFIG);
+            }
+            appInitialized = true;
+          } catch (e) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function getDb() {
+        if (dbInstance) return dbInstance;
+        if (!ensureFirebaseApp() || typeof window.firebase.firestore !== 'function') return null;
+        try {
+          dbInstance = window.firebase.firestore();
+          return dbInstance;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getAuth() {
+        if (authInstance) return authInstance;
+        if (!ensureFirebaseApp() || typeof window.firebase.auth !== 'function') return null;
+        try {
+          authInstance = window.firebase.auth();
+          return authInstance;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function el(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeSearchText(str) {
+        var s = String(str == null ? '' : str)
+          .toLocaleLowerCase('tr-TR')
+          .replace(/ı/g, 'i')
+          .replace(/ğ/g, 'g')
+          .replace(/ü/g, 'u')
+          .replace(/ş/g, 's')
+          .replace(/ö/g, 'o')
+          .replace(/ç/g, 'c')
+          .replace(/â/g, 'a')
+          .replace(/î/g, 'i')
+          .replace(/û/g, 'u');
+        if (typeof s.normalize === 'function') {
+          s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+        return s.trim();
+      }
+
+      function getFilteredUsers() {
+        var raw = String(state.usersQuery || '').trim();
+        if (!raw) return state.users;
+        var normQuery = normalizeSearchText(raw);
+        var digitsOnly = raw.replace(/\s+/g, '');
+        return state.users.filter(function (u) {
+          var normName = normalizeSearchText(u.fullName);
+          var codeStr = String(u.code || '');
+          if (normQuery && normName.indexOf(normQuery) !== -1) return true;
+          if (digitsOnly && codeStr.indexOf(digitsOnly) !== -1) return true;
+          if (normQuery && codeStr.indexOf(normQuery) !== -1) return true;
+          return false;
+        });
+      }
+
+      function getFilteredFeedback() {
+        var raw = String(state.feedbackQuery || '').trim();
+        if (!raw) return state.feedback;
+        var normQuery = normalizeSearchText(raw);
+        var digitsOnly = raw.replace(/\s+/g, '');
+        return state.feedback.filter(function (item) {
+          if (normQuery && normalizeSearchText(item.message).indexOf(normQuery) !== -1) return true;
+          if (normQuery && normalizeSearchText(item.name).indexOf(normQuery) !== -1) return true;
+          if (normQuery && normalizeSearchText(item.email).indexOf(normQuery) !== -1) return true;
+          if (digitsOnly && String(item.userCode || '').indexOf(digitsOnly) !== -1) return true;
+          return false;
+        });
+      }
+
+      function toEpochMs(val) {
+        if (val == null) return 0;
+        if (typeof val === 'number' && isFinite(val)) return val;
+        if (typeof val === 'object') {
+          if (typeof val.toMillis === 'function') {
+            try { return val.toMillis(); } catch (e) {}
+          }
+          if (typeof val.seconds === 'number') {
+            return val.seconds * 1000;
+          }
+        }
+        var parsed = Date.parse(String(val));
+        return isNaN(parsed) ? 0 : parsed;
+      }
+
+      function formatDateTimeTr(ms) {
+        if (!ms || !isFinite(ms)) return '-';
+        try {
+          var d = new Date(ms);
+          var dd = String(d.getDate()).padStart(2, '0');
+          var mm = String(d.getMonth() + 1).padStart(2, '0');
+          var yyyy = d.getFullYear();
+          var hh = String(d.getHours()).padStart(2, '0');
+          var mi = String(d.getMinutes()).padStart(2, '0');
+          return dd + '.' + mm + '.' + yyyy + ' ' + hh + ':' + mi;
+        } catch (e) {
+          return '-';
+        }
+      }
+
+      function formatIsoDateTr(iso) {
+        var s = String(iso || '').trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+          return s.split('-').reverse().join('.');
+        }
+        return s || '-';
+      }
+
+      function formatFirestoreError(err) {
+        var code = String((err && err.code) || '').toLowerCase();
+        var msg = String((err && err.message) || '');
+        if (code.indexOf('permission-denied') !== -1 || /permission/i.test(msg)) {
+          return 'Firestore okuma yetkisi reddedildi (permission-denied). Mevcut firestore.rules dosyasında "profiles" koleksiyonu için toplu listeleme (allow list) ve "feedback" koleksiyonu için okuma (allow read) kapalıysa, Firebase Console üzerinden yönetici okuma izni tanımlanmalıdır.';
+        }
+        if (code.indexOf('unavailable') !== -1 || !navigator.onLine) {
+          return 'Firestore sunucusuna ulaşılamadı. Lütfen internet bağlantınızı kontrol edip tekrar deneyiniz.';
+        }
+        return 'Veriler alınırken bir hata oluştu: ' + (msg || code || 'Bilinmeyen hata');
+      }
+
+      /* FIREBASE AUTH SESSION */
+      function formatAuthError(err) {
+        var code = String((err && err.code) || '').toLowerCase();
+        if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+          return 'E-posta adresi veya şifre hatalı.';
+        }
+        if (code === 'auth/invalid-email') {
+          return 'Lütfen geçerli bir e-posta adresi giriniz.';
+        }
+        if (code === 'auth/too-many-requests') {
+          return 'Çok fazla başarısız giriş denemesi yapıldı. Lütfen biraz bekleyip tekrar deneyiniz.';
+        }
+        if (code === 'auth/network-request-failed') {
+          return 'İnternet bağlantısı kurulamadı. Bağlantınızı kontrol edip tekrar deneyiniz.';
+        }
+        if (code === 'auth/operation-not-allowed') {
+          return 'Firebase Console > Authentication bölümünde Email/Password giriş yöntemi etkin değil.';
+        }
+        return 'Giriş yapılamadı: ' + ((err && err.message) || code || 'Bilinmeyen hata');
+      }
+
+      function resetAdminState() {
+        state.users = [];
+        state.feedback = [];
+        state.usersQuery = '';
+        state.feedbackQuery = '';
+        state.usersPage = 1;
+        state.feedbackPage = 1;
+        state.reportCache = {};
+        state.usersLoaded = false;
+        state.feedbackLoaded = false;
+        if (el('usersSearchInput')) el('usersSearchInput').value = '';
+        if (el('feedbackSearchInput')) el('feedbackSearchInput').value = '';
+        if (el('usersSearchClearBtn')) el('usersSearchClearBtn').classList.add('hidden');
+        if (el('feedbackSearchClearBtn')) el('feedbackSearchClearBtn').classList.add('hidden');
+        closePdfModal();
+      }
+
+      function showLoginScreen(errorMsg) {
+        el('adminView').classList.add('hidden');
+        el('loginView').classList.remove('hidden');
+        el('loginPassword').value = '';
+        var errEl = el('loginError');
+        if (errorMsg) {
+          errEl.textContent = errorMsg;
+          errEl.classList.remove('hidden');
+        } else {
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        }
+        setTimeout(function () {
+          try { el('loginEmail').focus(); } catch (e) {}
+        }, 40);
+      }
+
+      function showAdminScreen(userEmail) {
+        el('loginView').classList.add('hidden');
+        el('adminView').classList.remove('hidden');
+        var eyebrow = el('topbarAdminEmail');
+        if (eyebrow) {
+          eyebrow.textContent = 'Namaz Becerisi · ' + (userEmail || ADMIN_EMAIL);
+        }
+        switchTab(state.activeTab || 'users');
+        if (!state.usersLoaded) loadUsers();
+        if (!state.feedbackLoaded) loadFeedback();
+      }
+
+      /* TABS */
+      function switchTab(tabName) {
+        state.activeTab = tabName === 'feedback' ? 'feedback' : 'users';
+        var isUsers = state.activeTab === 'users';
+
+        el('tabUsersBtn').classList.toggle('active', isUsers);
+        el('tabUsersBtn').setAttribute('aria-selected', isUsers ? 'true' : 'false');
+        el('tabFeedbackBtn').classList.toggle('active', !isUsers);
+        el('tabFeedbackBtn').setAttribute('aria-selected', !isUsers ? 'true' : 'false');
+
+        el('usersTabPanel').classList.toggle('hidden', !isUsers);
+        el('feedbackTabPanel').classList.toggle('hidden', isUsers);
+      }
+
+      /* PAGINATION RENDERER (50 items per page) */
+      function buildPageItems(currentPage, totalPages) {
+        if (totalPages <= 9) {
+          var simple = [];
+          for (var i = 1; i <= totalPages; i += 1) simple.push(i);
+          return simple;
+        }
+        var pages = [1];
+        var start = Math.max(2, currentPage - 2);
+        var end = Math.min(totalPages - 1, currentPage + 2);
+        if (start > 2) pages.push('...');
+        for (var p = start; p <= end; p += 1) pages.push(p);
+        if (end < totalPages - 1) pages.push('...');
+        pages.push(totalPages);
+        return pages;
+      }
+
+      function renderPagination(containerEl, totalItems, currentPage, onPageChange) {
+        if (!containerEl) return;
+        var totalPages = Math.ceil(totalItems / PAGE_SIZE);
+        if (totalPages <= 1) {
+          containerEl.classList.add('hidden');
+          containerEl.innerHTML = '';
+          return;
+        }
+        var startIdx = (currentPage - 1) * PAGE_SIZE + 1;
+        var endIdx = Math.min(totalItems, currentPage * PAGE_SIZE);
+
+        containerEl.classList.remove('hidden');
+        containerEl.innerHTML = '';
+
+        var info = document.createElement('div');
+        info.className = 'pagination-info';
+        info.textContent = startIdx + '–' + endIdx + ' / Toplam ' + totalItems + ' kayıt (Sayfa ' + currentPage + ' / ' + totalPages + ')';
+
+        var pagesWrap = document.createElement('div');
+        pagesWrap.className = 'pagination-pages';
+
+        var prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'page-btn';
+        prevBtn.textContent = '‹ Önceki';
+        prevBtn.disabled = currentPage <= 1;
+        prevBtn.addEventListener('click', function () {
+          if (currentPage > 1) onPageChange(currentPage - 1);
+        });
+        pagesWrap.appendChild(prevBtn);
+
+        var items = buildPageItems(currentPage, totalPages);
+        for (var i = 0; i < items.length; i += 1) {
+          var item = items[i];
+          if (item === '...') {
+            var dots = document.createElement('span');
+            dots.className = 'page-ellipsis';
+            dots.textContent = '…';
+            pagesWrap.appendChild(dots);
+          } else {
+            (function (pageNum) {
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'page-btn' + (pageNum === currentPage ? ' active' : '');
+              btn.textContent = String(pageNum);
+              btn.setAttribute('aria-label', 'Sayfa ' + pageNum);
+              if (pageNum === currentPage) btn.setAttribute('aria-current', 'page');
+              btn.addEventListener('click', function () {
+                if (pageNum !== currentPage) onPageChange(pageNum);
+              });
+              pagesWrap.appendChild(btn);
+            })(item);
+          }
+        }
+
+        var nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'page-btn';
+        nextBtn.textContent = 'Sonraki ›';
+        nextBtn.disabled = currentPage >= totalPages;
+        nextBtn.addEventListener('click', function () {
+          if (currentPage < totalPages) onPageChange(currentPage + 1);
+        });
+        pagesWrap.appendChild(nextBtn);
+
+        containerEl.appendChild(info);
+        containerEl.appendChild(pagesWrap);
+      }
+
+      /* TAB 1: USERS (profiles + profiles/{code}/records) */
+      async function fetchRecordsForCode(code) {
+        var cached = state.reportCache[code];
+        if (cached && cached.loaded) return cached;
+
+        var db = getDb();
+        if (!db) throw new Error('Firebase bağlantısı hazır değil.');
+
+        var snap = await db.collection('profiles').doc(code).collection('records').get();
+        var records = [];
+        var totalScore = 0;
+        snap.forEach(function (doc) {
+          var d = doc.data() || {};
+          var scoreNum = Number(d.score) || 0;
+          totalScore += scoreNum;
+          records.push({
+            id: d.id || doc.id,
+            code: d.code || code,
+            vakitKey: d.vakitKey || '',
+            prayerName: d.prayerName || '',
+            prayerDate: d.prayerDate || '',
+            prayerTime: d.prayerTime || '',
+            statusKey: d.statusKey || 'after_60',
+            statusLabel: d.statusLabel || '',
+            score: scoreNum,
+            locationLabel: d.locationLabel || '-',
+            recordedAt: toEpochMs(d.recordedAt)
+          });
+        });
+
+        records.sort(function (a, b) {
+          var cmp = String(b.prayerDate || '').localeCompare(String(a.prayerDate || ''));
+          if (cmp !== 0) return cmp;
+          return (b.recordedAt || 0) - (a.recordedAt || 0);
+        });
+
+        var entry = { loaded: true, records: records, totalScore: totalScore };
+        state.reportCache[code] = entry;
+        return entry;
+      }
+
+      async function loadScoresForPage(pageUsers, renderToken) {
+        var queue = pageUsers.filter(function (u) {
+          return !(state.reportCache[u.code] && state.reportCache[u.code].loaded);
+        });
+        if (!queue.length) return;
+
+        var concurrency = 8;
+        var cursor = 0;
+
+        async function worker() {
+          while (cursor < queue.length) {
+            if (renderToken !== __usersRenderSeq) return;
+            var user = queue[cursor++];
+            try {
+              var entry = await fetchRecordsForCode(user.code);
+              if (renderToken !== __usersRenderSeq) return;
+              var pill = document.querySelector('[data-score-code="' + user.code + '"]');
+              if (pill) {
+                pill.classList.remove('is-loading');
+                pill.textContent = entry.totalScore + ' Puan';
+              }
+            } catch (e) {
+              if (renderToken !== __usersRenderSeq) return;
+              var errPill = document.querySelector('[data-score-code="' + user.code + '"]');
+              if (errPill) {
+                errPill.classList.remove('is-loading');
+                errPill.textContent = '-';
+              }
+            }
+          }
+        }
+
+        var workers = [];
+        for (var i = 0; i < Math.min(concurrency, queue.length); i += 1) {
+          workers.push(worker());
+        }
+        await Promise.all(workers);
+      }
+
+      var __usersRenderSeq = 0;
+
+      function renderUsersPage() {
+        var tbody = el('usersTableBody');
+        var metaEl = el('usersRangeMeta');
+        var pagEl = el('usersPagination');
+        var allTotal = state.users.length;
+        var filteredUsers = getFilteredUsers();
+        var total = filteredUsers.length;
+        var isFiltering = String(state.usersQuery || '').trim().length > 0;
+        el('usersCountBadge').textContent = String(allTotal);
+
+        if (!allTotal) {
+          tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Kayıtlı kullanıcı bulunamadı.</td></tr>';
+          if (metaEl) metaEl.textContent = '0 kullanıcı';
+          renderPagination(pagEl, 0, 1, function () {});
+          return;
+        }
+
+        if (!total) {
+          tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Aramanızla eşleşen kullanıcı bulunamadı.</td></tr>';
+          if (metaEl) metaEl.textContent = '0 sonuç (Toplam ' + allTotal + ')';
+          renderPagination(pagEl, 0, 1, function () {});
+          return;
+        }
+
+        var totalPages = Math.ceil(total / PAGE_SIZE);
+        if (state.usersPage > totalPages) state.usersPage = totalPages;
+        if (state.usersPage < 1) state.usersPage = 1;
+
+        var startIdx = (state.usersPage - 1) * PAGE_SIZE;
+        var pageUsers = filteredUsers.slice(startIdx, startIdx + PAGE_SIZE);
+
+        if (metaEl) {
+          metaEl.textContent = isFiltering
+            ? 'Eşleşen: ' + (startIdx + 1) + '–' + (startIdx + pageUsers.length) + ' / ' + total + ' (Toplam ' + allTotal + ')'
+            : 'Gösterilen: ' + (startIdx + 1) + '–' + (startIdx + pageUsers.length) + ' / ' + total;
+        }
+
+        var rowsHtml = '';
+        for (var i = 0; i < pageUsers.length; i += 1) {
+          var u = pageUsers[i];
+          var cached = state.reportCache[u.code];
+          var scoreHtml = (cached && cached.loaded)
+            ? '<span class="score-pill" data-score-code="' + escapeHtml(u.code) + '">' + cached.totalScore + ' Puan</span>'
+            : '<span class="score-pill is-loading" data-score-code="' + escapeHtml(u.code) + '">...</span>';
+
+          rowsHtml += '<tr data-user-code="' + escapeHtml(u.code) + '" tabindex="0" title="PDF raporunu görüntüle">' +
+            '<td><span class="code-mono">' + escapeHtml(u.code) + '</span></td>' +
+            '<td><strong>' + escapeHtml(u.fullName) + '</strong></td>' +
+            '<td>' + escapeHtml(u.birthDate || '-') + '</td>' +
+            '<td class="col-right">' + scoreHtml + '</td>' +
+            '</tr>';
+        }
+        tbody.innerHTML = rowsHtml;
+
+        tbody.querySelectorAll('tr[data-user-code]').forEach(function (tr) {
+          var code = tr.getAttribute('data-user-code');
+          tr.addEventListener('click', function () {
+            openUserPdfModal(code);
+          });
+          tr.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              openUserPdfModal(code);
+            }
+          });
+        });
+
+        renderPagination(pagEl, total, state.usersPage, function (nextPage) {
+          state.usersPage = nextPage;
+          renderUsersPage();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        var token = ++__usersRenderSeq;
+        loadScoresForPage(pageUsers, token);
+      }
+
+      async function loadUsers() {
+        var errEl = el('usersError');
+        var tbody = el('usersTableBody');
+        errEl.classList.add('hidden');
+        errEl.textContent = '';
+        tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Kullanıcılar yükleniyor...</td></tr>';
+
+        var db = getDb();
+        if (!db) {
+          errEl.textContent = 'Firebase SDK yüklenemedi. İnternet bağlantınızı kontrol ediniz.';
+          errEl.classList.remove('hidden');
+          tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Bağlantı kurulamadı.</td></tr>';
+          return;
+        }
+
+        try {
+          var snap;
+          try {
+            snap = await db.collection('profiles').orderBy('createdAt', 'desc').get();
+          } catch (orderErr) {
+            var errCode = String((orderErr && orderErr.code) || '').toLowerCase();
+            if (errCode.indexOf('permission-denied') !== -1) throw orderErr;
+            snap = await db.collection('profiles').get();
+          }
+
+          var list = [];
+          snap.forEach(function (doc) {
+            var d = doc.data() || {};
+            var code = String(d.code || doc.id || '').trim();
+            if (!code) return;
+            list.push({
+              code: code,
+              fullName: String(d.fullName || '-').trim(),
+              birthDate: String(d.birthDate || '-').trim(),
+              createdAt: toEpochMs(d.createdAt)
+            });
+          });
+
+          // En yeni 10 haneli kod oluşturan kullanıcı en üstte
+          list.sort(function (a, b) {
+            if ((b.createdAt || 0) !== (a.createdAt || 0)) {
+              return (b.createdAt || 0) - (a.createdAt || 0);
+            }
+            return String(b.code).localeCompare(String(a.code));
+          });
+
+          state.users = list;
+          state.usersLoaded = true;
+          state.usersPage = 1;
+          renderUsersPage();
+        } catch (err) {
+          errEl.textContent = formatFirestoreError(err);
+          errEl.classList.remove('hidden');
+          tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Kullanıcı listesi alınamadı.</td></tr>';
+        }
+      }
+
+      /* TAB 2: FEEDBACK (feedback collection) */
+      function renderFeedbackPage() {
+        var tbody = el('feedbackTableBody');
+        var metaEl = el('feedbackRangeMeta');
+        var pagEl = el('feedbackPagination');
+        var allTotal = state.feedback.length;
+        var filteredFeedback = getFilteredFeedback();
+        var total = filteredFeedback.length;
+        var isFiltering = String(state.feedbackQuery || '').trim().length > 0;
+        el('feedbackCountBadge').textContent = String(allTotal);
+
+        if (!allTotal) {
+          tbody.innerHTML = '<tr><td colspan="3" class="empty-state">Henüz görüş veya öneri mesajı bulunmuyor.</td></tr>';
+          if (metaEl) metaEl.textContent = '0 mesaj';
+          renderPagination(pagEl, 0, 1, function () {});
+          return;
+        }
+
+        if (!total) {
+          tbody.innerHTML = '<tr><td colspan="3" class="empty-state">Aramanızla eşleşen mesaj bulunamadı.</td></tr>';
+          if (metaEl) metaEl.textContent = '0 sonuç (Toplam ' + allTotal + ')';
+          renderPagination(pagEl, 0, 1, function () {});
+          return;
+        }
+
+        var totalPages = Math.ceil(total / PAGE_SIZE);
+        if (state.feedbackPage > totalPages) state.feedbackPage = totalPages;
+        if (state.feedbackPage < 1) state.feedbackPage = 1;
+
+        var startIdx = (state.feedbackPage - 1) * PAGE_SIZE;
+        var pageItems = filteredFeedback.slice(startIdx, startIdx + PAGE_SIZE);
+
+        if (metaEl) {
+          metaEl.textContent = isFiltering
+            ? 'Eşleşen: ' + (startIdx + 1) + '–' + (startIdx + pageItems.length) + ' / ' + total + ' (Toplam ' + allTotal + ')'
+            : 'Gösterilen: ' + (startIdx + 1) + '–' + (startIdx + pageItems.length) + ' / ' + total;
+        }
+
+        var html = '';
+        for (var i = 0; i < pageItems.length; i += 1) {
+          var item = pageItems[i];
+          var metaLines = [];
+          if (item.name) metaLines.push('<strong>' + escapeHtml(item.name) + '</strong>');
+          if (item.email) metaLines.push('<span>' + escapeHtml(item.email) + '</span>');
+          if (item.age) metaLines.push('<span>Yaş: ' + escapeHtml(item.age) + '</span>');
+          if (item.userCode) metaLines.push('<span class="code-mono">' + escapeHtml(item.userCode) + '</span>');
+
+          var chips = [];
+          if (item.lang) chips.push('<span class="meta-chip">Dil: ' + escapeHtml(item.lang.toUpperCase()) + '</span>');
+          if (item.platform) chips.push('<span class="meta-chip">' + escapeHtml(item.platform) + '</span>');
+
+          var userCell = '<div class="meta-stack">' +
+            (metaLines.length ? metaLines.join('') : '<span style="color:var(--text-muted);">Anonim</span>') +
+            (chips.length ? '<div class="meta-chip-row">' + chips.join('') + '</div>' : '') +
+            '</div>';
+
+          html += '<tr>' +
+            '<td style="white-space:nowrap;font-variant-numeric:tabular-nums;">' + escapeHtml(formatDateTimeTr(item.sortTime)) + '</td>' +
+            '<td>' + userCell + '</td>' +
+            '<td><div class="msg-text">' + escapeHtml(item.message) + '</div></td>' +
+            '</tr>';
+        }
+        tbody.innerHTML = html;
+
+        renderPagination(pagEl, total, state.feedbackPage, function (nextPage) {
+          state.feedbackPage = nextPage;
+          renderFeedbackPage();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      async function loadFeedback() {
+        var errEl = el('feedbackError');
+        var tbody = el('feedbackTableBody');
+        errEl.classList.add('hidden');
+        errEl.textContent = '';
+        tbody.innerHTML = '<tr><td colspan="3" class="empty-state">Görüş ve öneriler yükleniyor...</td></tr>';
+
+        var db = getDb();
+        if (!db) {
+          errEl.textContent = 'Firebase SDK yüklenemedi. İnternet bağlantınızı kontrol ediniz.';
+          errEl.classList.remove('hidden');
+          tbody.innerHTML = '<tr><td colspan="3" class="empty-state">Bağlantı kurulamadı.</td></tr>';
+          return;
+        }
+
+        try {
+          var snap;
+          try {
+            snap = await db.collection('feedback').orderBy('createdAt', 'desc').get();
+          } catch (orderErr) {
+            var errCode = String((orderErr && orderErr.code) || '').toLowerCase();
+            if (errCode.indexOf('permission-denied') !== -1) throw orderErr;
+            snap = await db.collection('feedback').get();
+          }
+
+          var items = [];
+          snap.forEach(function (doc) {
+            var d = doc.data() || {};
+            var createdMs = toEpochMs(d.createdAt);
+            var clientMs = toEpochMs(d.clientTimestamp);
+            items.push({
+              id: doc.id,
+              message: String(d.message || '').trim(),
+              lang: String(d.lang || '').trim(),
+              platform: String(d.platform || '').trim(),
+              source: String(d.source || '').trim(),
+              userCode: String(d.userCode || '').trim(),
+              email: String(d.email || '').trim(),
+              name: String(d.fullName || d.name || '').trim(),
+              age: d.age != null ? String(d.age).trim() : '',
+              deviceInfo: String(d.deviceInfo || '').trim(),
+              sortTime: createdMs || clientMs || 0
+            });
+          });
+
+          items.sort(function (a, b) {
+            return (b.sortTime || 0) - (a.sortTime || 0);
+          });
+
+          state.feedback = items;
+          state.feedbackLoaded = true;
+          state.feedbackPage = 1;
+          renderFeedbackPage();
+        } catch (err) {
+          errEl.textContent = formatFirestoreError(err);
+          errEl.classList.remove('hidden');
+          tbody.innerHTML = '<tr><td colspan="3" class="empty-state">Görüş ve öneriler alınamadı.</td></tr>';
+        }
+      }
+
+      /* TONER-FRIENDLY PDF BUILDER & MODAL */
+      function buildTonerFriendlyReportInnerHtml(profile, records, totalScore, generatedStr) {
+        var rowsHtml = '';
+        if (!records.length) {
+          rowsHtml = '<tr><td colspan="6" style="text-align:center;padding:14px;">Henüz namaz kaydı bulunmuyor.</td></tr>';
+        } else {
+          for (var i = 0; i < records.length; i += 1) {
+            var r = records[i];
+            var vLabel = VAKIT_TR[r.vakitKey] || r.prayerName || r.vakitKey || '-';
+            var sLabel = STATUS_TR[r.statusKey] || r.statusLabel || STATUS_TR.after_60;
+            rowsHtml += '<tr>' +
+              '<td>' + escapeHtml(formatIsoDateTr(r.prayerDate)) + '</td>' +
+              '<td>' + escapeHtml(vLabel) + '</td>' +
+              '<td>' + escapeHtml(r.prayerTime || '-') + '</td>' +
+              '<td>' + escapeHtml(r.locationLabel || '-') + '</td>' +
+              '<td>' + escapeHtml(sLabel) + '</td>' +
+              '<td class="score-cell">' + r.score + '</td>' +
+              '</tr>';
+          }
+        }
+
+        return '<div class="tf-report">' +
+          '<div class="tf-banner">' +
+            '<h2>Namaz Becerisi - Namaz Takip Raporu</h2>' +
+            '<p>Oluşturulma Tarihi: ' + escapeHtml(generatedStr) + '</p>' +
+          '</div>' +
+          '<div class="tf-card">' +
+            '<div>' +
+              '<b>Ad Soyad: </b>' + escapeHtml(profile.fullName) + '<br>' +
+              '<b>Doğum Tarihi: </b>' + escapeHtml(profile.birthDate || '-') + '<br>' +
+              '<b>10 Haneli Kod: </b>' + escapeHtml(profile.code) +
+            '</div>' +
+            '<div class="tf-card-end">' +
+              '<b>Kayıtlı Namaz: </b>' + records.length + '<br>' +
+              '<b style="font-size:14px;color:#111827;">Toplam Puan: ' + totalScore + '</b>' +
+            '</div>' +
+          '</div>' +
+          '<table class="tf-table">' +
+            '<thead><tr>' +
+              '<th>Tarih</th>' +
+              '<th>Namaz</th>' +
+              '<th>Saat</th>' +
+              '<th>Konum</th>' +
+              '<th>Durum</th>' +
+              '<th class="score-cell">Puan</th>' +
+            '</tr></thead>' +
+            '<tbody>' + rowsHtml + '</tbody>' +
+          '</table>' +
+          '<div class="tf-total">' +
+            '<span>TOPLAM PUAN (' + records.length + ' Namaz)</span>' +
+            '<span>' + totalScore + ' Puan</span>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function buildStandalonePrintHtml(profile, records, totalScore, generatedStr) {
+        var inner = buildTonerFriendlyReportInnerHtml(profile, records, totalScore, generatedStr);
+        return '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>' +
+          escapeHtml(profile.fullName) + ' - Namaz Takip Raporu</title><style>' +
+          '@page{size:A4;margin:14mm;}' +
+          'body{font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif;background:#ffffff;color:#111827;margin:0;}' +
+          '.tf-report{background:#ffffff;color:#111827;}' +
+          '.tf-banner{background:#ffffff;color:#111827;padding:0 0 10px 0;border-bottom:1.5px solid #1f2937;margin-bottom:14px;}' +
+          '.tf-banner h2{margin:0;font-size:17px;line-height:1.35;color:#111827;}' +
+          '.tf-banner p{margin:4px 0 0;font-size:11px;color:#374151;}' +
+          '.tf-card{background:#ffffff;border:1px solid #9ca3af;border-radius:6px;padding:11px 14px;display:flex;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:12px;line-height:1.65;color:#1f2937;}' +
+          '.tf-card b{color:#111827;}' +
+          '.tf-card-end{text-align:right;padding-left:12px;border-left:1px solid #d1d5db;}' +
+          '.tf-table{width:100%;border-collapse:collapse;font-size:11.5px;border:1px solid #9ca3af;background:#ffffff;}' +
+          '.tf-table th{background:#ffffff;color:#111827;font-weight:700;text-align:left;padding:7px 8px;border-top:1.5px solid #1f2937;border-bottom:1.5px solid #1f2937;}' +
+          '.tf-table td{background:#ffffff;color:#1f2937;padding:6px 8px;border-bottom:1px solid #d1d5db;vertical-align:middle;}' +
+          '.tf-table th.score-cell,.tf-table td.score-cell{text-align:right;font-weight:700;color:#111827;}' +
+          '.tf-total{margin-top:12px;background:#ffffff;color:#111827;border:1.5px solid #1f2937;padding:9px 14px;border-radius:6px;display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:13px;}' +
+          '</style></head><body>' + inner + '</body></html>';
+      }
+
+      function printActiveTonerFriendlyPdf() {
+        if (!state.activeReport) return;
+        var rep = state.activeReport;
+        var printHtml = buildStandalonePrintHtml(rep.profile, rep.records, rep.totalScore, rep.generatedStr);
+        var iframe = document.createElement('iframe');
+        iframe.style.position = 'fixed';
+        iframe.style.right = '0';
+        iframe.style.bottom = '0';
+        iframe.style.width = '0';
+        iframe.style.height = '0';
+        iframe.style.border = '0';
+        document.body.appendChild(iframe);
+        try {
+          var doc = iframe.contentWindow && iframe.contentWindow.document;
+          if (!doc) throw new Error('Print frame unavailable');
+          doc.open();
+          doc.write(printHtml);
+          doc.close();
+          setTimeout(function () {
+            try {
+              if (iframe.contentWindow) {
+                iframe.contentWindow.focus();
+                iframe.contentWindow.print();
+              }
+            } catch (err) {}
+            setTimeout(function () {
+              if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+            }, 2500);
+          }, 120);
+        } catch (e) {
+          if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+          window.print();
+        }
+      }
+
+      async function openUserPdfModal(code) {
+        var profile = state.users.find(function (u) { return u.code === code; });
+        if (!profile) return;
+
+        var modal = el('pdfModal');
+        var body = el('pdfModalBody');
+        var title = el('pdfModalTitle');
+        var printBtn = el('pdfPrintBtn');
+
+        title.textContent = profile.fullName + ' (' + profile.code + ') — Toner Dostu PDF';
+        body.innerHTML = '<div class="empty-state">Namaz kayıtları yükleniyor...</div>';
+        printBtn.disabled = true;
+        state.activeReport = null;
+        modal.classList.remove('hidden');
+
+        try {
+          var entry = await fetchRecordsForCode(code);
+          var pill = document.querySelector('[data-score-code="' + code + '"]');
+          if (pill) {
+            pill.classList.remove('is-loading');
+            pill.textContent = entry.totalScore + ' Puan';
+          }
+          var generatedStr = formatDateTimeTr(Date.now());
+          state.activeReport = {
+            profile: profile,
+            records: entry.records,
+            totalScore: entry.totalScore,
+            generatedStr: generatedStr
+          };
+          body.innerHTML = buildTonerFriendlyReportInnerHtml(profile, entry.records, entry.totalScore, generatedStr);
+          printBtn.disabled = false;
+        } catch (err) {
+          body.innerHTML = '<div class="error-banner">' + escapeHtml(formatFirestoreError(err)) + '</div>';
+        }
+      }
+
+      function closePdfModal() {
+        el('pdfModal').classList.add('hidden');
+        state.activeReport = null;
+      }
+
+      /* EVENTS */
+      el('togglePassBtn').addEventListener('click', function () {
+        var inp = el('loginPassword');
+        var isPass = inp.type === 'password';
+        inp.type = isPass ? 'text' : 'password';
+        el('togglePassBtn').textContent = isPass ? 'Gizle' : 'Göster';
+      });
+
+      el('loginForm').addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        var emailVal = (el('loginEmail').value || '').trim();
+        var passVal = el('loginPassword').value || '';
+        var errEl = el('loginError');
+        var submitBtn = el('loginSubmitBtn');
+
+        errEl.classList.add('hidden');
+        errEl.textContent = '';
+
+        if (!emailVal || !passVal) {
+          errEl.textContent = 'Lütfen e-posta adresi ve şifrenizi giriniz.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (emailVal.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+          errEl.textContent = 'Bu e-posta adresinin yönetim paneline erişim yetkisi yok.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        var auth = getAuth();
+        if (!auth) {
+          errEl.textContent = 'Firebase Authentication SDK yüklenemedi. İnternet bağlantınızı kontrol ediniz.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Giriş yapılıyor...';
+        try {
+          try {
+            await auth.setPersistence(window.firebase.auth.Auth.Persistence.SESSION);
+          } catch (pErr) {}
+          await auth.signInWithEmailAndPassword(emailVal, passVal);
+        } catch (err) {
+          errEl.textContent = formatAuthError(err);
+          errEl.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Giriş Yap';
+        }
+      });
+
+      el('logoutBtn').addEventListener('click', async function () {
+        resetAdminState();
+        var auth = getAuth();
+        if (auth) {
+          try { await auth.signOut(); } catch (e) {}
+        }
+        showLoginScreen();
+      });
+
+      var usersSearchInput = el('usersSearchInput');
+      var usersSearchClearBtn = el('usersSearchClearBtn');
+      if (usersSearchInput) {
+        usersSearchInput.addEventListener('input', function () {
+          state.usersQuery = usersSearchInput.value || '';
+          state.usersPage = 1;
+          if (usersSearchClearBtn) {
+            usersSearchClearBtn.classList.toggle('hidden', !state.usersQuery.length);
+          }
+          if (state.usersLoaded) renderUsersPage();
+        });
+      }
+      if (usersSearchClearBtn) {
+        usersSearchClearBtn.addEventListener('click', function () {
+          if (usersSearchInput) {
+            usersSearchInput.value = '';
+            usersSearchInput.focus();
+          }
+          state.usersQuery = '';
+          state.usersPage = 1;
+          usersSearchClearBtn.classList.add('hidden');
+          if (state.usersLoaded) renderUsersPage();
+        });
+      }
+
+      var feedbackSearchInput = el('feedbackSearchInput');
+      var feedbackSearchClearBtn = el('feedbackSearchClearBtn');
+      if (feedbackSearchInput) {
+        feedbackSearchInput.addEventListener('input', function () {
+          state.feedbackQuery = feedbackSearchInput.value || '';
+          state.feedbackPage = 1;
+          if (feedbackSearchClearBtn) {
+            feedbackSearchClearBtn.classList.toggle('hidden', !state.feedbackQuery.length);
+          }
+          if (state.feedbackLoaded) renderFeedbackPage();
+        });
+      }
+      if (feedbackSearchClearBtn) {
+        feedbackSearchClearBtn.addEventListener('click', function () {
+          if (feedbackSearchInput) {
+            feedbackSearchInput.value = '';
+            feedbackSearchInput.focus();
+          }
+          state.feedbackQuery = '';
+          state.feedbackPage = 1;
+          feedbackSearchClearBtn.classList.add('hidden');
+          if (state.feedbackLoaded) renderFeedbackPage();
+        });
+      }
+
+      el('refreshAllBtn').addEventListener('click', function () {
+        state.reportCache = {};
+        state.usersLoaded = false;
+        state.feedbackLoaded = false;
+        loadUsers();
+        loadFeedback();
+      });
+
+      el('tabUsersBtn').addEventListener('click', function () {
+        switchTab('users');
+        if (!state.usersLoaded) loadUsers();
+      });
+
+      el('tabFeedbackBtn').addEventListener('click', function () {
+        switchTab('feedback');
+        if (!state.feedbackLoaded) loadFeedback();
+      });
+
+      el('pdfPrintBtn').addEventListener('click', printActiveTonerFriendlyPdf);
+      el('pdfCloseBtn').addEventListener('click', closePdfModal);
+      el('pdfModal').addEventListener('click', function (ev) {
+        if (ev.target === el('pdfModal')) closePdfModal();
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && !el('pdfModal').classList.contains('hidden')) {
+          closePdfModal();
+        }
+      });
+
+      /* BOOT (Firebase Auth observer) */
+      var bootAuth = getAuth();
+      if (bootAuth) {
+        bootAuth.onAuthStateChanged(function (user) {
+          if (user && String(user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+            showAdminScreen(user.email);
+          } else if (user) {
+            resetAdminState();
+            bootAuth.signOut().catch(function () {});
+            showLoginScreen('Bu e-posta adresinin yönetim paneline erişim yetkisi yok.');
+          } else {
+            resetAdminState();
+            showLoginScreen();
+          }
+        });
+      } else {
+        showLoginScreen('Firebase Authentication SDK yüklenemedi. İnternet bağlantınızı kontrol ediniz.');
+      }
+    })();
+  </script>
+</body>
+</html>
