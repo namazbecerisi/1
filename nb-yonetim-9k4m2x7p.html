@@ -854,7 +854,7 @@
 <body>
   <!-- LOGIN VIEW -->
   <section id="loginView" class="login-shell">
-    <form id="loginForm" class="login-card" autocomplete="on">
+    <form id="loginForm" class="login-card" autocomplete="off">
       <div class="login-brand">
         <span class="login-kicker">Namaz Becerisi</span>
         <h1 class="login-title">Yönetim Paneli</h1>
@@ -863,13 +863,13 @@
 
       <div class="form-field">
         <label class="form-label" for="loginEmail">Yönetici E-posta</label>
-        <input id="loginEmail" class="form-input" type="email" placeholder="namazbecerisi@gmail.com" autocomplete="email" required>
+        <input id="loginEmail" class="form-input" type="email" value="" placeholder="E-posta adresiniz" autocomplete="off" required>
       </div>
 
       <div class="form-field">
         <label class="form-label" for="loginPassword">Şifre</label>
         <div class="password-wrap">
-          <input id="loginPassword" class="form-input" type="password" placeholder="Şifre" autocomplete="current-password" required>
+          <input id="loginPassword" class="form-input" type="password" value="" placeholder="Şifre" autocomplete="off" required>
           <button id="togglePassBtn" class="password-toggle" type="button" aria-label="Şifreyi göster">Göster</button>
         </div>
       </div>
@@ -1251,6 +1251,7 @@
       function showLoginScreen(errorMsg) {
         el('adminView').classList.add('hidden');
         el('loginView').classList.remove('hidden');
+        el('loginEmail').value = '';
         el('loginPassword').value = '';
         var errEl = el('loginError');
         if (errorMsg) {
