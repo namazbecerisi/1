@@ -896,11 +896,11 @@
     <main class="main-container">
       <nav class="tab-bar" role="tablist" aria-label="Yönetim Sekmeleri">
         <button id="tabUsersBtn" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="usersTabPanel">
-          <span>Kullanıcılar (10 Haneli Kod Listesi)</span>
+          <span>Son 20 Kullanıcı</span>
           <span id="usersCountBadge" class="tab-badge">0</span>
         </button>
         <button id="tabFeedbackBtn" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="feedbackTabPanel">
-          <span>Görüş ve Öneriler</span>
+          <span>Son 20 Mesaj</span>
           <span id="feedbackCountBadge" class="tab-badge">0</span>
         </button>
       </nav>
@@ -909,8 +909,8 @@
       <section id="usersTabPanel" class="panel-card" role="tabpanel" aria-labelledby="tabUsersBtn">
         <div class="panel-header">
           <div class="panel-title-group">
-            <h2 class="panel-title">Kullanıcılar (10 Haneli Kod Listesi)</h2>
-            <p class="panel-desc">En güncel kayıt en üstte sıralanır. Toner dostu PDF raporunu açmak için herhangi bir satıra tıklayınız.</p>
+            <h2 class="panel-title">Son 20 Kullanıcı</h2>
+            <p class="panel-desc">En güncel son 20 kayıt en üstte sıralanır. Toner dostu PDF raporunu açmak için herhangi bir satıra tıklayınız.</p>
           </div>
           <span id="usersRangeMeta" class="panel-meta"></span>
         </div>
@@ -953,8 +953,8 @@
       <section id="feedbackTabPanel" class="panel-card hidden" role="tabpanel" aria-labelledby="tabFeedbackBtn">
         <div class="panel-header">
           <div class="panel-title-group">
-            <h2 class="panel-title">Görüş ve Öneriler</h2>
-            <p class="panel-desc">Ayarlar sayfasındaki formdan gönderilen mesajlar en yeniden eskiye doğru listelenir.</p>
+            <h2 class="panel-title">Son 20 Mesaj</h2>
+            <p class="panel-desc">Ayarlar sayfasındaki formdan gönderilen en güncel son 20 mesaj listelenir.</p>
           </div>
           <span id="feedbackRangeMeta" class="panel-meta"></span>
         </div>
@@ -1008,17 +1008,18 @@
     </div>
   </div>
 
-  <!-- Firebase SDK (v13.5.0 compat - matches project standard) -->
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+  <!-- Firebase SDK (v13.5.0 compat - local bundle, matches project standard) -->
+  <script src="vendor/firebase/firebase-app-compat.js"></script>
+  <script src="vendor/firebase/firebase-auth-compat.js"></script>
+  <script src="vendor/firebase/firebase-firestore-compat.js"></script>
 
   <script>
     (function () {
       'use strict';
 
       var ADMIN_EMAIL = 'namazbecerisi@gmail.com';
-      var PAGE_SIZE = 50;
+      var PAGE_SIZE = 20;
+      var DEFAULT_FETCH_LIMIT = 20;
 
       var FIREBASE_CONFIG = {
         projectId: 'namazbecerisi-10708',
@@ -1273,9 +1274,13 @@
         if (eyebrow) {
           eyebrow.textContent = 'Namaz Becerisi · ' + (userEmail || ADMIN_EMAIL);
         }
-        switchTab(state.activeTab || 'users');
-        if (!state.usersLoaded) loadUsers();
-        if (!state.feedbackLoaded) loadFeedback();
+        var activeTab = state.activeTab || 'users';
+        switchTab(activeTab);
+        if (activeTab === 'feedback') {
+          if (!state.feedbackLoaded) loadFeedback();
+        } else {
+          if (!state.usersLoaded) loadUsers();
+        }
       }
 
       /* TABS */
@@ -1555,11 +1560,11 @@
         try {
           var snap;
           try {
-            snap = await db.collection('profiles').orderBy('createdAt', 'desc').get();
+            snap = await db.collection('profiles').orderBy('createdAt', 'desc').limit(DEFAULT_FETCH_LIMIT).get();
           } catch (orderErr) {
             var errCode = String((orderErr && orderErr.code) || '').toLowerCase();
             if (errCode.indexOf('permission-denied') !== -1) throw orderErr;
-            snap = await db.collection('profiles').get();
+            snap = await db.collection('profiles').limit(DEFAULT_FETCH_LIMIT).get();
           }
 
           var list = [];
@@ -1575,13 +1580,14 @@
             });
           });
 
-          // En yeni 10 haneli kod oluşturan kullanıcı en üstte
+          // En yeni 10 haneli kod oluşturan kullanıcı en üstte (varsayılan son 20 kayıt)
           list.sort(function (a, b) {
             if ((b.createdAt || 0) !== (a.createdAt || 0)) {
               return (b.createdAt || 0) - (a.createdAt || 0);
             }
             return String(b.code).localeCompare(String(a.code));
           });
+          list = list.slice(0, DEFAULT_FETCH_LIMIT);
 
           state.users = list;
           state.usersLoaded = true;
@@ -1683,11 +1689,11 @@
         try {
           var snap;
           try {
-            snap = await db.collection('feedback').orderBy('createdAt', 'desc').get();
+            snap = await db.collection('feedback').orderBy('createdAt', 'desc').limit(DEFAULT_FETCH_LIMIT).get();
           } catch (orderErr) {
             var errCode = String((orderErr && orderErr.code) || '').toLowerCase();
             if (errCode.indexOf('permission-denied') !== -1) throw orderErr;
-            snap = await db.collection('feedback').get();
+            snap = await db.collection('feedback').limit(DEFAULT_FETCH_LIMIT).get();
           }
 
           var items = [];
@@ -1713,6 +1719,7 @@
           items.sort(function (a, b) {
             return (b.sortTime || 0) - (a.sortTime || 0);
           });
+          items = items.slice(0, DEFAULT_FETCH_LIMIT);
 
           state.feedback = items;
           state.feedbackLoaded = true;
@@ -1989,11 +1996,14 @@
       }
 
       el('refreshAllBtn').addEventListener('click', function () {
-        state.reportCache = {};
-        state.usersLoaded = false;
-        state.feedbackLoaded = false;
-        loadUsers();
-        loadFeedback();
+        if (state.activeTab === 'feedback') {
+          state.feedbackLoaded = false;
+          loadFeedback();
+        } else {
+          state.reportCache = {};
+          state.usersLoaded = false;
+          loadUsers();
+        }
       });
 
       el('tabUsersBtn').addEventListener('click', function () {
