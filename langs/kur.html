@@ -2,7 +2,7 @@
 <html lang="ku" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jêhatîbûna Nimêjê</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,15 +210,6 @@
           </div>
 
 
-        </section>
-
-        <section id="rekatView" class="view hidden" aria-label="Hilbijartina rekatê">
-          <div class="rekat-panel">
-            <div id="rekatIcon" class="rekat-icon-circle" aria-hidden="true"></div>
-            <h2 id="rekatHeading" class="rekat-heading">Sibeh</h2>
-            <p id="rekatSubheading" class="rekat-summary">Ji 2 rekat sunet û 2 rekat ferz pêk tê.</p>
-            <div id="rekatList" class="rekat-list"></div>
-          </div>
         </section>
 
         <section id="prayerView" class="view hidden" aria-label="Jêhatîbûna nimêjê">
@@ -447,7 +438,7 @@
             </div>
           </div>
 
-          <div class="info-box attention-box" style="border-left:4px solid var(--primary);">
+          <div class="info-box attention-box">
             <span class="setting-label" style="color:var(--primary);">Baldarî</span>
             <p style="margin:0;">Kesên ku bêyî bikaranîna sepanê nimêj dikin jî ji bo komkirina xalan dikarin di rûpela her nimêjê de ji beşa <strong>Gav</strong> rasterast derbasî gava dawî bibin û forma tomarkirinê dagirin. Ji ber vê yekê dagirtina formê nayê wê wateyê ku nimêj gav bi gav bi hevaltiya sepanê hatiye kirin.</p>
           </div>
@@ -537,8 +528,6 @@
           <div class="info-box">
             <span class="setting-label">Ekrana Tomarkirina Nimêjê (bi Koda 10-Reqemî)</span>
             <p>Ji lîsteya vekirî hejmara xwe ya kesane ya 10-reqemî hilbijêrin û nimêja ku we kir tomar bikin. Xal li gorî demên nimêjê yên cihê we yê hilbijartî tên hesabkirin.</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">Cihê Hilbijartî: -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Rêzikên tomarkirinê tên barkirin...</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Xalkirin: Di 30 deqeyên pêşî de 100 xal, di 30 deqeyên dûre de 80 xal, piştî 1 saetê 50 xal.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -586,11 +575,11 @@
 
           <div class="info-box">
             <span class="setting-label">Hejmara We ya 10-Reqemî Tune ye? (Profîla Nû)</span>
-            <p>Bi nivîsandina Nav û Paşnav û Dîroka Jidayikbûnê hûn dikarin hejmareke 10-reqemî ya bêhempa ji bo tomarkirin û lêpirsînê bistînin.</p>
+            <p>Bi nivîsandina Navê Bikarhêner û Dîroka Jidayikbûnê hûn dikarin hejmareke 10-reqemî ya bêhempa ji bo tomarkirin û lêpirsînê bistînin.</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">Nav û Paşnav</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="Mînak: Ehmed Yilmaz">
+                <label class="form-label" for="regFullNameInput">Navê Bikarhêner</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Mînak: ehmed_01">
               </div>
               <div class="form-field">
                 <label class="form-label">Dîroka Jidayikbûnê (Roj - Meh - Sal)</label>
@@ -1074,13 +1063,7 @@ window.NAMAZ_I18N = {
     optActiveTpl: "{base} (Dema çalak)",
     optQadaTpl: "{base} (Qeza · Dema berê)",
     optClosedTpl: "{base} (Girtî)",
-    eligBeforeFajr: "Berî dema îmsakê nimêjên îro hêj dest pê nekirine; ji bo rojên borî û demên pêş tomarkirin nayê kirin.",
-    eligActivePartTpl: "Dema çalak: {vakit}",
-    eligQadaPartTpl: "Qeza (tenê dema berê): {vakit}",
-    eligRuleSuffixTpl: "{parts}. Rojên borî/pêş û demên kevn/pêş nayên qebûlkirin; ji bo heman demê têketina duyem nayê kirin.",
-    eligLoggedTodayTpl: " Yên îro hatine tomarkirin: {list}.",
-    kayitLocBadgeTpl: "Cihê Hilbijartî: {prov} / {dist} ({tz})",
-    errInvalidName: "Ji kerema xwe Nav û Paşnavekî derbasdar binivîsin.",
+    errInvalidName: "Ji kerema xwe Navê Bikarhêner ê derbasdar binivîsin.",
     errBirthFormat: "Dîroka jidayikbûnê wekî Roj (2), Meh (2) û Sal (4) reqem binivîsin.",
     errBridgeUnavailable: "Pira daneyan a sepanê nehat dîtin.",
     errInvalidBirth: "Ji kerema xwe dîrokeke jidayikbûnê ya derbasdar binivîsin.",
@@ -1145,8 +1128,9 @@ window.NAMAZ_I18N = {
   }
 };
 </script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
 <script src="../locations_data.js"></script>
 <script src="../namaz-web-bridge.js"></script>
 <script src="app-engine.js"></script>

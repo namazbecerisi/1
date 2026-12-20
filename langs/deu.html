@@ -2,7 +2,7 @@
 <html lang="de" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gebetspraxis – Schritt-für-Schritt-Anleitung</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,15 +210,6 @@
           </div>
 
 
-        </section>
-
-        <section id="rekatView" class="view hidden" aria-label="Rakʿa-Auswahl">
-          <div class="rekat-panel">
-            <div id="rekatIcon" class="rekat-icon-circle" aria-hidden="true"></div>
-            <h2 id="rekatHeading" class="rekat-heading">Fadschr</h2>
-            <p id="rekatSubheading" class="rekat-summary">Besteht aus 2 Rakʿa Sunna und 2 Rakʿa Fard.</p>
-            <div id="rekatList" class="rekat-list"></div>
-          </div>
         </section>
 
         <section id="prayerView" class="view hidden" aria-label="Gebetspraxis">
@@ -447,7 +438,7 @@
             </div>
           </div>
 
-          <div class="info-box attention-box" style="border-left:4px solid var(--primary);">
+          <div class="info-box attention-box">
             <span class="setting-label" style="color:var(--primary);">Achtung</span>
             <p style="margin:0;">Auch Personen, die ihr Gebet ohne die App verrichten, können auf einer beliebigen Gebetsseite über den Tab <strong>Schritte</strong> direkt zum letzten Schritt springen und das Speicherformular ausfüllen, um Punkte zu sammeln. Das Ausfüllen des Formulars bedeutet daher nicht automatisch, dass das Gebet Schritt für Schritt mit der App verrichtet wurde.</p>
           </div>
@@ -537,8 +528,6 @@
           <div class="info-box">
             <span class="setting-label">Gebetserfassung (mit 10-stelligem Code)</span>
             <p>Wählen Sie Ihre 10-stellige persönliche Nummer aus dem Auswahlmenü, um Ihr verrichtetes Gebet einzutragen. Die Punkte werden anhand der Gebetszeiten Ihres gewählten Standorts berechnet.</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">Gewählter Standort: -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Erfassungsregeln werden geladen…</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Punktevergabe: 100 Punkte in den ersten 30 Minuten, 80 Punkte in den nächsten 30 Minuten, 50 Punkte nach 1 Stunde.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -586,11 +575,11 @@
 
           <div class="info-box">
             <span class="setting-label">Noch keine 10-stellige Nummer? (Neues Profil)</span>
-            <p>Geben Sie Ihren Vor- und Nachnamen sowie Ihr Geburtsdatum ein, um Ihre persönliche, eindeutige 10-stellige Eingabe- und Abfragenummer zu erhalten.</p>
+            <p>Geben Sie Ihren Benutzernamen sowie Ihr Geburtsdatum ein, um Ihre persönliche, eindeutige 10-stellige Eingabe- und Abfragenummer zu erhalten.</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">Vor- und Nachname</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="z. B. Yusuf Demir">
+                <label class="form-label" for="regFullNameInput">Benutzername</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="z. B. yusuf_01">
               </div>
               <div class="form-field">
                 <label class="form-label">Geburtsdatum (Tag - Monat - Jahr)</label>
@@ -1074,13 +1063,7 @@ window.NAMAZ_I18N = {
     optActiveTpl: "{base} (Aktive Gebetszeit)",
     optQadaTpl: "{base} (Qada · Vorherige Gebetszeit)",
     optClosedTpl: "{base} (Geschlossen)",
-    eligBeforeFajr: "Vor Eintritt der Fadschr-Zeit haben die heutigen Gebete noch nicht begonnen; Einträge für vergangene Tage oder spätere Gebetszeiten sind nicht möglich.",
-    eligActivePartTpl: "Aktive Gebetszeit: {vakit}",
-    eligQadaPartTpl: "Qada / Nachholgebet (nur unmittelbar vorherige Gebetszeit): {vakit}",
-    eligRuleSuffixTpl: "{parts}. Vergangene/zukünftige Tage sowie ältere/spätere Gebetszeiten werden nicht akzeptiert; eine doppelte Eingabe für dieselbe Gebetszeit ist nicht möglich.",
-    eligLoggedTodayTpl: " Heute gespeichert: {list}.",
-    kayitLocBadgeTpl: "Gewählter Standort: {prov} / {dist} ({tz})",
-    errInvalidName: "Bitte geben Sie einen gültigen Vor- und Nachnamen ein.",
+    errInvalidName: "Bitte geben Sie einen gültigen Benutzernamen ein.",
     errBirthFormat: "Bitte geben Sie das Geburtsdatum als Tag (2), Monat (2) und Jahr (4) in Ziffern ein.",
     errBridgeUnavailable: "Die Datenbrücke der App ist nicht erreichbar.",
     errInvalidBirth: "Bitte geben Sie ein gültiges Geburtsdatum ein.",
@@ -1145,8 +1128,9 @@ window.NAMAZ_I18N = {
   }
 };
 </script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
 <script src="../locations_data.js"></script>
 <script src="../namaz-web-bridge.js"></script>
 <script src="app-engine.js"></script>

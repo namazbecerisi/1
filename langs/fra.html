@@ -2,7 +2,7 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maîtrise de la Prière — Guide de la Salat étape par étape</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,15 +210,6 @@
           </div>
 
 
-        </section>
-
-        <section id="rekatView" class="view hidden" aria-label="Sélection des rak'ât">
-          <div class="rekat-panel">
-            <div id="rekatIcon" class="rekat-icon-circle" aria-hidden="true"></div>
-            <h2 id="rekatHeading" class="rekat-heading">Fajr</h2>
-            <p id="rekatSubheading" class="rekat-summary">Se compose de 2 rak'ât sounna et 2 rak'ât fard.</p>
-            <div id="rekatList" class="rekat-list"></div>
-          </div>
         </section>
 
         <section id="prayerView" class="view hidden" aria-label="Pratique de la prière">
@@ -447,7 +438,7 @@
             </div>
           </div>
 
-          <div class="info-box attention-box" style="border-left:4px solid var(--primary);">
+          <div class="info-box attention-box">
             <span class="setting-label" style="color:var(--primary);">Attention</span>
             <p style="margin:0;">Ceux qui prient sans utiliser l'application peuvent également cumuler des points en accédant directement à la dernière étape depuis l'onglet <strong>Étapes</strong> de n'importe quelle page de prière afin de remplir le formulaire d'enregistrement. Par conséquent, le remplissage du formulaire ne signifie pas nécessairement que la prière a été accomplie étape par étape avec l'application.</p>
           </div>
@@ -537,8 +528,6 @@
           <div class="info-box">
             <span class="setting-label">Enregistrement de prière (avec code à 10 chiffres)</span>
             <p>Sélectionnez votre numéro personnel à 10 chiffres dans le menu déroulant pour enregistrer la prière accomplie. Le calcul des points se base sur les horaires de prière de votre localisation sélectionnée.</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">Lieu sélectionné : -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Chargement des règles d'enregistrement...</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Barème : 100 points dans les 30 premières minutes, 80 points dans les 30 minutes suivantes, 50 points après 1 heure.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -586,11 +575,11 @@
 
           <div class="info-box">
             <span class="setting-label">Pas encore de numéro à 10 chiffres ? (Nouveau profil)</span>
-            <p>Saisissez votre Prénom, Nom et Date de naissance pour obtenir un numéro unique à 10 chiffres permettant d'enregistrer et de consulter vos prières.</p>
+            <p>Saisissez votre nom d'utilisateur et votre date de naissance pour obtenir un numéro unique à 10 chiffres permettant d'enregistrer et de consulter vos prières.</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">Prénom et Nom</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="Ex. : Karim Benali">
+                <label class="form-label" for="regFullNameInput">Nom d'utilisateur</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Ex. : karim_01">
               </div>
               <div class="form-field">
                 <label class="form-label">Date de naissance (Jour - Mois - Année)</label>
@@ -1075,13 +1064,7 @@ window.NAMAZ_I18N = {
     optActiveTpl: "{base} (Temps actif)",
     optQadaTpl: "{base} (Qada · Prière précédente)",
     optClosedTpl: "{base} (Fermé)",
-    eligBeforeFajr: "Avant l'heure d'Imsak (Fajr), les prières d'aujourd'hui n'ont pas encore commencé ; les jours passés et les prières suivantes ne peuvent pas être enregistrés.",
-    eligActivePartTpl: "Temps actif : {vakit}",
-    eligQadaPartTpl: "Rattrapage / Qada (uniquement la prière précédente) : {vakit}",
-    eligRuleSuffixTpl: "{parts}. Les jours passés/futurs ainsi que les prières antérieures ou suivantes ne sont pas acceptés ; une même prière ne peut pas être enregistrée deux fois.",
-    eligLoggedTodayTpl: " Enregistrée(s) aujourd'hui : {list}.",
-    kayitLocBadgeTpl: "Lieu sélectionné : {prov} / {dist} ({tz})",
-    errInvalidName: "Veuillez saisir un Prénom et un Nom valides.",
+    errInvalidName: "Veuillez saisir un nom d'utilisateur valide.",
     errBirthFormat: "Veuillez saisir la date de naissance en chiffres : Jour (2), Mois (2) et Année (4).",
     errBridgeUnavailable: "Impossible d'accéder au pont de données de l'application.",
     errInvalidBirth: "Veuillez saisir une date de naissance valide.",
@@ -1146,10 +1129,11 @@ window.NAMAZ_I18N = {
   }
 };
   </script>
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
-  <script src="../locations_data.js"></script>
-  <script src="../namaz-web-bridge.js"></script>
-  <script src="app-engine.js"></script>
+  <script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
 </body>
 </html>

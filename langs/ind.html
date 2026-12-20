@@ -2,7 +2,7 @@
 <html lang="id" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Keterampilan Salat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,15 +210,6 @@
           </div>
 
 
-        </section>
-
-        <section id="rekatView" class="view hidden" aria-label="Pilihan rakaat">
-          <div class="rekat-panel">
-            <div id="rekatIcon" class="rekat-icon-circle" aria-hidden="true"></div>
-            <h2 id="rekatHeading" class="rekat-heading">Subuh</h2>
-            <p id="rekatSubheading" class="rekat-summary">Terdiri dari 2 rakaat sunah dan 2 rakaat fardu.</p>
-            <div id="rekatList" class="rekat-list"></div>
-          </div>
         </section>
 
         <section id="prayerView" class="view hidden" aria-label="Keterampilan salat">
@@ -447,7 +438,7 @@
             </div>
           </div>
 
-          <div class="info-box attention-box" style="border-left:4px solid var(--primary);">
+          <div class="info-box attention-box">
             <span class="setting-label" style="color:var(--primary);">Perhatian</span>
             <p style="margin:0;">Orang yang melaksanakan salat tanpa menggunakan aplikasi juga dapat mengumpulkan poin dengan membuka tab <strong>Langkah</strong> di halaman salat mana pun lalu langsung menuju langkah terakhir untuk mengisi formulir pencatatan. Oleh karena itu, pengisian formulir tidak berarti salat tersebut dikerjakan langkah demi langkah dengan panduan aplikasi.</p>
           </div>
@@ -537,8 +528,6 @@
           <div class="info-box">
             <span class="setting-label">Layar Pencatatan Salat (Dengan Kode 10 Digit)</span>
             <p>Pilih nomor pribadi 10 digit Anda dari menu tarik-turun untuk mencatat salat yang telah dikerjakan. Perhitungan poin disesuaikan dengan jadwal waktu salat di lokasi yang Anda pilih.</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">Lokasi Terpilih: -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Memuat aturan pencatatan...</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Penilaian: 100 poin pada 30 menit pertama, 80 poin pada 30 menit berikutnya, 50 poin setelah 1 jam.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -586,11 +575,11 @@
 
           <div class="info-box">
             <span class="setting-label">Belum Punya Nomor 10 Digit? (Profil Baru)</span>
-            <p>Dengan memasukkan Nama Lengkap dan Tanggal Lahir, Anda dapat memperoleh nomor 10 digit unik khusus untuk pencatatan dan pemantauan data Anda.</p>
+            <p>Dengan memasukkan Nama Pengguna dan Tanggal Lahir, Anda dapat memperoleh nomor 10 digit unik khusus untuk pencatatan dan pemantauan data Anda.</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">Nama Lengkap</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="Contoh: Ahmad Fauzi">
+                <label class="form-label" for="regFullNameInput">Nama Pengguna</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Contoh: ahmad_01">
               </div>
               <div class="form-field">
                 <label class="form-label">Tanggal Lahir (Hari - Bulan - Tahun)</label>
@@ -1074,13 +1063,7 @@ window.NAMAZ_I18N = {
     optActiveTpl: "{base} (Waktu aktif)",
     optQadaTpl: "{base} (Qada · Waktu sebelumnya)",
     optClosedTpl: "{base} (Ditutup)",
-    eligBeforeFajr: "Sebelum waktu Imsak/Subuh, salat hari ini belum dimulai; pencatatan untuk hari sebelumnya maupun waktu mendatang tidak dapat dilakukan.",
-    eligActivePartTpl: "Waktu aktif: {vakit}",
-    eligQadaPartTpl: "Qada (hanya waktu sebelumnya): {vakit}",
-    eligRuleSuffixTpl: "{parts}. Hari sebelumnya/mendatang serta waktu yang telah lewat atau belum masuk tidak diterima; satu waktu tidak dapat dicatat dua kali.",
-    eligLoggedTodayTpl: " Tercatat hari ini: {list}.",
-    kayitLocBadgeTpl: "Lokasi Terpilih: {prov} / {dist} ({tz})",
-    errInvalidName: "Harap masukkan Nama Lengkap yang valid.",
+    errInvalidName: "Harap masukkan Nama Pengguna yang valid.",
     errBirthFormat: "Masukkan tanggal lahir berupa Hari (2), Bulan (2), dan Tahun (4) digit angka.",
     errBridgeUnavailable: "Penghubung data aplikasi tidak dapat diakses.",
     errInvalidBirth: "Harap masukkan tanggal lahir yang valid.",
@@ -1145,8 +1128,9 @@ window.NAMAZ_I18N = {
   }
 };
 </script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
 <script src="../locations_data.js"></script>
 <script src="../namaz-web-bridge.js"></script>
 <script src="app-engine.js"></script>

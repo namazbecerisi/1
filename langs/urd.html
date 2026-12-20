@@ -2,7 +2,7 @@
 <html lang="ur" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>نماز کی مہارت — قدم بہ قدم رہنما</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,15 +210,6 @@
           </div>
 
 
-        </section>
-
-        <section id="rekatView" class="view hidden" aria-label="رکعت کا انتخاب">
-          <div class="rekat-panel">
-            <div id="rekatIcon" class="rekat-icon-circle" aria-hidden="true"></div>
-            <h2 id="rekatHeading" class="rekat-heading">فجر</h2>
-            <p id="rekatSubheading" class="rekat-summary">2 رکعت سنت اور 2 رکعت فرض پر مشتمل ہے۔</p>
-            <div id="rekatList" class="rekat-list"></div>
-          </div>
         </section>
 
         <section id="prayerView" class="view hidden" aria-label="نماز کی مہارت">
@@ -447,7 +438,7 @@
             </div>
           </div>
 
-          <div class="info-box attention-box" style="border-left:4px solid var(--primary);">
+          <div class="info-box attention-box">
             <span class="setting-label" style="color:var(--primary);">توجہ</span>
             <p style="margin:0;">جو لوگ ایپ استعمال کیے بغیر نماز پڑھتے ہیں وہ بھی پوائنٹس جمع کرنے کے لیے کسی بھی نماز کے صفحے پر <strong>مراحل</strong> ٹیب سے براہِ راست آخری مرحلے پر جا کر ریکارڈ فارم پُر کر سکتے ہیں۔ اس لیے فارم پُر کرنے کا مطلب یہ نہیں کہ نماز ایپ کے ساتھ قدم بہ قدم پڑھی گئی ہے۔</p>
           </div>
@@ -537,8 +528,6 @@
           <div class="info-box">
             <span class="setting-label">نماز ریکارڈ اسکرین (10 ہندسوں کے کوڈ کے ساتھ)</span>
             <p>ڈراپ ڈاؤن مینو سے اپنا 10 ہندسوں کا ذاتی نمبر منتخب کر کے اپنی ادا کی گئی نماز درج کریں۔ پوائنٹس کا حساب آپ کے منتخب کردہ مقام کے اوقاتِ نماز کے مطابق کیا جاتا ہے۔</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">منتخب مقام: -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">ریکارڈ کے قواعد لوڈ ہو رہے ہیں...</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">پوائنٹس: پہلے 30 منٹ میں 100 پوائنٹس، اگلے 30 منٹ میں 80 پوائنٹس، 1 گھنٹے کے بعد 50 پوائنٹس۔</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -586,11 +575,11 @@
 
           <div class="info-box">
             <span class="setting-label">کیا آپ کے پاس 10 ہندسوں کا نمبر نہیں ہے؟ (نیا پروفائل)</span>
-            <p>اپنا پورا نام اور تاریخِ پیدائش درج کر کے آپ اپنے لیے ایک منفرد 10 ہندسوں کا اندراج/تلاش نمبر حاصل کر سکتے ہیں۔</p>
+            <p>اپنا صارف نام اور تاریخِ پیدائش درج کر کے آپ اپنے لیے ایک منفرد 10 ہندسوں کا اندراج/تلاش نمبر حاصل کر سکتے ہیں۔</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">پورا نام</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="مثلاً: احمد خان">
+                <label class="form-label" for="regFullNameInput">صارف نام</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="مثلاً: ahmad_01">
               </div>
               <div class="form-field">
                 <label class="form-label">تاریخِ پیدائش (دن - مہینہ - سال)</label>
@@ -1074,13 +1063,7 @@ window.NAMAZ_I18N = {
     optActiveTpl: "{base} (موجودہ وقت)",
     optQadaTpl: "{base} (قضا · پچھلا وقت)",
     optClosedTpl: "{base} (بند)",
-    eligBeforeFajr: "فجر (امساک) کے وقت سے پہلے آج کی نمازیں ابھی شروع نہیں ہوئیں؛ گزشتہ دنوں اور آنے والے اوقات کا اندراج نہیں کیا جا سکتا۔",
-    eligActivePartTpl: "موجودہ وقت: {vakit}",
-    eligQadaPartTpl: "قضا (صرف پچھلا وقت): {vakit}",
-    eligRuleSuffixTpl: "{parts}۔ گزشتہ/آنے والے دن اور پرانے/آنے والے اوقات قبول نہیں کیے جاتے؛ ایک ہی وقت کے لیے دوسرا اندراج ممکن نہیں۔",
-    eligLoggedTodayTpl: " آج ریکارڈ کی گئی: {list}۔",
-    kayitLocBadgeTpl: "منتخب مقام: {prov} / {dist} ({tz})",
-    errInvalidName: "براہِ کرم درست پورا نام درج کریں۔",
+    errInvalidName: "براہِ کرم درست صارف نام درج کریں۔",
     errBirthFormat: "تاریخِ پیدائش دن (2)، مہینہ (2) اور سال (4) ہندسوں میں درج کریں۔",
     errBridgeUnavailable: "ایپ کے ڈیٹا برج تک رسائی ممکن نہیں ہو سکی۔",
     errInvalidBirth: "براہِ کرم درست تاریخِ پیدائش درج کریں۔",
@@ -1145,10 +1128,11 @@ window.NAMAZ_I18N = {
   }
 };
   </script>
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
-  <script src="../locations_data.js"></script>
-  <script src="../namaz-web-bridge.js"></script>
-  <script src="app-engine.js"></script>
+  <script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
 </body>
 </html>

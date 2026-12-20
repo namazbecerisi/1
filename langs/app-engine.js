@@ -5,27 +5,31 @@
   const CURRENT_LANG = I18N.lang || 'tr';
   const LOCALE = I18N.locale || CURRENT_LANG;
   const SPEECH_LANG = I18N.speechLang || LOCALE;
-  const ASSET_BASE = '../';
+  const IS_ROOT_PAGE = I18N.isRootPage === true;
+  const ASSET_BASE = (typeof I18N.assetBase === 'string') ? I18N.assetBase : (IS_ROOT_PAGE ? '' : '../');
 
   const SUPPORTED_LANGUAGES = [
-    { code: 'tr', label: 'Türkçe', file: '../tr.html' },
-    { code: 'en', label: 'İngilizce', file: '../eng.html' },
-    { code: 'ru', label: 'Rusça', file: 'rus.html' },
-    { code: 'ar', label: 'Arapça', file: 'ara.html' },
-    { code: 'de', label: 'Almanca', file: 'deu.html' },
-    { code: 'fr', label: 'Fransızca', file: 'fra.html' },
-    { code: 'es', label: 'İspanyolca', file: 'spa.html' },
-    { code: 'pt', label: 'Portekizce', file: 'por.html' },
-    { code: 'zh', label: 'Çince', file: 'zho.html' },
-    { code: 'ku', label: 'Kürtçe (Kurmancî)', file: 'kur.html' },
-    { code: 'hi', label: 'Hintçe', file: 'hin.html' },
-    { code: 'ur', label: 'Urduca', file: 'urd.html' },
-    { code: 'bn', label: 'Bengalce', file: 'ben.html' },
-    { code: 'id', label: 'Endonezce', file: 'ind.html' },
-    { code: 'ko', label: 'Korece', file: 'kor.html' }
+    { code: 'tr', label: 'Türkçe', rootFile: 'tr.html', subFile: '../tr.html' },
+    { code: 'en', label: 'İngilizce', rootFile: 'eng.html', subFile: '../eng.html' },
+    { code: 'ru', label: 'Rusça', rootFile: 'langs/rus.html', subFile: 'rus.html' },
+    { code: 'ar', label: 'Arapça', rootFile: 'langs/ara.html', subFile: 'ara.html' },
+    { code: 'de', label: 'Almanca', rootFile: 'langs/deu.html', subFile: 'deu.html' },
+    { code: 'fr', label: 'Fransızca', rootFile: 'langs/fra.html', subFile: 'fra.html' },
+    { code: 'es', label: 'İspanyolca', rootFile: 'langs/spa.html', subFile: 'spa.html' },
+    { code: 'pt', label: 'Portekizce', rootFile: 'langs/por.html', subFile: 'por.html' },
+    { code: 'zh', label: 'Çince', rootFile: 'langs/zho.html', subFile: 'zho.html' },
+    { code: 'ku', label: 'Kürtçe (Kurmancî)', rootFile: 'langs/kur.html', subFile: 'kur.html' },
+    { code: 'hi', label: 'Hintçe', rootFile: 'langs/hin.html', subFile: 'hin.html' },
+    { code: 'ur', label: 'Urduca', rootFile: 'langs/urd.html', subFile: 'urd.html' },
+    { code: 'bn', label: 'Bengalce', rootFile: 'langs/ben.html', subFile: 'ben.html' },
+    { code: 'id', label: 'Endonezce', rootFile: 'langs/ind.html', subFile: 'ind.html' },
+    { code: 'ko', label: 'Korece', rootFile: 'langs/kor.html', subFile: 'kor.html' }
   ];
 
   const LOCALIZED_LANG_LABELS = {
+    tr: { tr: 'Türkçe', en: 'İngilizce', ru: 'Rusça', ar: 'Arapça', de: 'Almanca', fr: 'Fransızca', es: 'İspanyolca', pt: 'Portekizce', zh: 'Çince', ku: 'Kürtçe (Kurmancî)', hi: 'Hintçe', ur: 'Urduca', bn: 'Bengalce', id: 'Endonezce', ko: 'Korece' },
+    en: { tr: 'Turkish', en: 'English', ru: 'Russian', ar: 'Arabic', de: 'German', fr: 'French', es: 'Spanish', pt: 'Portuguese', zh: 'Chinese', ku: 'Kurdish (Kurmanji)', hi: 'Hindi', ur: 'Urdu', bn: 'Bengali', id: 'Indonesian', ko: 'Korean' },
+    ru: { tr: 'Турецкий', en: 'Английский', ru: 'Русский', ar: 'Арабский', de: 'Немецкий', fr: 'Французский', es: 'Испанский', pt: 'Португальский', zh: 'Китайский', ku: 'Курдский (курманджи)', hi: 'Хинди', ur: 'Урду', bn: 'Бенгальский', id: 'Индонезийский', ko: 'Корейский' },
     ar: { tr: 'التركية', en: 'الإنجليزية', ru: 'الروسية', ar: 'العربية', de: 'الألمانية', fr: 'الفرنسية', es: 'الإسبانية', pt: 'البرتغالية', zh: 'الصينية', ku: 'الكردية (الكرمانجية)', hi: 'الهندية', ur: 'الأردية', bn: 'البنغالية', id: 'الإندونيسية', ko: 'الكورية' },
     de: { tr: 'Türkisch', en: 'Englisch', ru: 'Russisch', ar: 'Arabisch', de: 'Deutsch', fr: 'Französisch', es: 'Spanisch', pt: 'Portugiesisch', zh: 'Chinesisch', ku: 'Kurdisch (Kurmandschi)', hi: 'Hindi', ur: 'Urdu', bn: 'Bengalisch', id: 'Indonesisch', ko: 'Koreanisch' },
     fr: { tr: 'Turc', en: 'Anglais', ru: 'Russe', ar: 'Arabe', de: 'Allemand', fr: 'Français', es: 'Espagnol', pt: 'Portugais', zh: 'Chinois', ku: 'Kurde (Kurmandji)', hi: 'Hindi', ur: 'Ourdou', bn: 'Bengali', id: 'Indonésien', ko: 'Coréen' },
@@ -41,6 +45,39 @@
   };
 
   const LOCATION_PROMPT_I18N = {
+    tr: {
+      title: 'Konum ve Saat Dilimi Seçimi',
+      desc: 'Doğru namaz vakitleri ve puanlama için lütfen önce konumunuzu ve vakit hesaplama standardınızı seçin. Seçiminiz kalıcı olarak kaydedilecek ve ardından Namazımı Kaydet işlemine devam edilecektir.',
+      country: 'Ülke',
+      province: 'İl / Bölge',
+      district: 'İlçe / Şehir',
+      method: 'Vakit Hesaplama Standardı',
+      confirm: 'Kaydet ve Devam Et',
+      cancel: 'İptal',
+      errIncomplete: 'Lütfen ülke, il/bölge, ilçe/şehir ve vakit hesaplama standardını seçin.'
+    },
+    en: {
+      title: 'Location & Time Zone Setup',
+      desc: 'For accurate prayer times and scoring, please select your location and prayer time calculation standard first. Your selection will be saved permanently and you will continue to Save My Prayer automatically.',
+      country: 'Country',
+      province: 'Province / Region',
+      district: 'District / City',
+      method: 'Calculation Standard',
+      confirm: 'Save & Continue',
+      cancel: 'Cancel',
+      errIncomplete: 'Please select country, province/region, district/city, and calculation standard.'
+    },
+    ru: {
+      title: 'Выбор местоположения и часового пояса',
+      desc: 'Для точного расчёта времени намазов и баллов сначала выберите ваше местоположение и стандарт расчёта времени. Выбор сохранится навсегда, после чего автоматически продолжится сохранение намаза.',
+      country: 'Страна',
+      province: 'Область / Регион',
+      district: 'Район / Город',
+      method: 'Стандарт расчёта времени',
+      confirm: 'Сохранить и продолжить',
+      cancel: 'Отмена',
+      errIncomplete: 'Пожалуйста, выберите страну, область/регион, район/город и стандарт расчёта времени.'
+    },
     ar: {
       title: 'تحديد الموقع والمنطقة الزمنية',
       desc: 'لحساب مواقيت الصلاة والنقاط بدقة، يرجى اختيار موقعك ومعيار حساب المواقيت أولاً. سيتم حفظ اختيارك بشكل دائم ثم المتابعة تلقائياً إلى حفظ الصلاة.',
@@ -176,6 +213,9 @@
   };
 
   const VAKIT_ACTIVE_I18N = {
+    tr: { badge: 'VAKİT GİRDİ', pending: 'Kılınmayı Bekliyor' },
+    en: { badge: 'TIME ENTERED', pending: 'Waiting to Pray' },
+    ru: { badge: 'ВРЕМЯ НАСТУПИЛО', pending: 'Ожидает намаза' },
     ar: { badge: 'دخل الوقت', pending: 'بانتظار الصلاة' },
     de: { badge: 'ZEIT BEGONNEN', pending: 'Wartet auf Gebet' },
     fr: { badge: 'HEURE ENTRÉE', pending: 'En attente de prière' },
@@ -490,7 +530,8 @@
     sartTab: 'dis',
     sartlarMainTab: 'abdest',
     lastPrayer: null,
-    drawerOpen: false
+    drawerOpen: false,
+    skippedViaShortcut: false
   };
 
   let autoPlayTimer = null;
@@ -834,10 +875,12 @@
     }
     if (appState.currentView === 'prayerView' && viewId !== 'prayerView') {
       pausePlayback();
+      __lastAutoScrolledSolaSelamKey = '';
+      cancelSolaSelamAutoScroll();
     }
     appState.currentView = viewId;
 
-    ['homeView', 'rekatView', 'prayerView', 'sartlarView', 'egitimciView', 'vakitlerView', 'namazKayitView', 'settingsView'].forEach(function (id) {
+    ['homeView', 'prayerView', 'sartlarView', 'egitimciView', 'vakitlerView', 'namazKayitView', 'settingsView'].forEach(function (id) {
       const node = el(id);
       if (node) node.classList.toggle('hidden', id !== viewId);
     });
@@ -851,9 +894,6 @@
     if (viewId === 'homeView') {
       updateTopbar(TB.homeEyebrow, TB.homeTitle, false);
       renderHomeState();
-    } else if (viewId === 'rekatView' && appState.selectedVakit) {
-      const v = VAKITLER[appState.selectedVakit];
-      updateTopbar(fmt(TB.rekatEyebrowTpl, { sub: v.sub, name: v.name }), fmt(TB.rekatTitleTpl, { sub: v.sub, name: v.name }), true);
     } else if (viewId === 'prayerView' && appState.selectedVakit && appState.selectedRekat) {
       const v = VAKITLER[appState.selectedVakit];
       updateTopbar(fmt(TB.prayerEyebrowTpl, { sub: v.sub, name: v.name }), appState.selectedRekat.label, true);
@@ -906,18 +946,28 @@
   const ACTIVE_MOSQUE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 5.5L5.5 2.5L6.5 5.5V20H4.5V5.5ZM13.5 6.5C15.8 8.2 17.5 10.2 17.5 12.6V20H9.5V12.6C9.5 10.2 11.2 8.2 13.5 6.5ZM13.5 4.2C13.8 4.8 14.2 5.3 14.2 5.9C14.2 6.3 13.9 6.6 13.5 6.6C13.1 6.6 12.8 6.3 12.8 5.9C12.8 5.3 13.2 4.8 13.5 4.2ZM19 11.5L19.8 9.2L20.6 11.5V20H19V11.5ZM3 19.5H21.5V21H3V19.5Z"/></svg>';
 
   function getCurrentActiveVakitKey() {
+    if (window.NamazAndroid && typeof window.NamazAndroid.getPrayerEligibilityJson === 'function') {
+      try {
+        const elig = JSON.parse(window.NamazAndroid.getPrayerEligibilityJson(''));
+        if (elig && elig.ok) return elig.currentVakit || '';
+      } catch (e) {}
+    }
     if (!window.NamazAndroid || typeof window.NamazAndroid.getPrayerTimesForDate !== 'function') return '';
     try {
       const res = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(''));
-      if (!res || !res.ok || !res.times || !res.times.timeZoneId) return '';
+      if (!res || !res.ok || !res.times) return '';
       const t = res.times;
-      const nowHm = formatTimeH23(new Date(), t.timeZoneId);
-      if (!nowHm || !/^\d{2}:\d{2}$/.test(nowHm)) return '';
-      if (t.imsak && t.gunes && nowHm >= t.imsak && nowHm < t.gunes) return 'sabah';
-      if (t.ogle && t.ikindi && nowHm >= t.ogle && nowHm < t.ikindi) return 'ogle';
-      if (t.ikindi && t.aksam && nowHm >= t.ikindi && nowHm < t.aksam) return 'ikindi';
-      if (t.aksam && t.yatsi && nowHm >= t.aksam && nowHm < t.yatsi) return 'aksam';
-      if ((t.yatsi && nowHm >= t.yatsi) || (t.imsak && nowHm < t.imsak)) return 'yatsi';
+      const nowMs = Date.now();
+      if (typeof t.imsakMillis === 'number' && typeof t.gunesMillis === 'number' &&
+          typeof t.ogleMillis === 'number' && typeof t.ikindiMillis === 'number' &&
+          typeof t.aksamMillis === 'number' && typeof t.yatsiMillis === 'number') {
+        if (nowMs >= t.imsakMillis && nowMs < t.gunesMillis) return 'sabah';
+        if (nowMs >= t.ogleMillis && nowMs < t.ikindiMillis) return 'ogle';
+        if (nowMs >= t.ikindiMillis && nowMs < t.aksamMillis) return 'ikindi';
+        if (nowMs >= t.aksamMillis && nowMs < t.yatsiMillis) return 'aksam';
+        if (nowMs >= t.yatsiMillis || nowMs < t.imsakMillis) return 'yatsi';
+        return '';
+      }
       return '';
     } catch (e) {
       return '';
@@ -928,7 +978,7 @@
     let badge = card.querySelector('.vakit-active-badge');
     let pill = card.querySelector('.vakit-pending-pill');
     if (isCurrentPending) {
-      const labels = VAKIT_ACTIVE_I18N[CURRENT_LANG] || VAKIT_ACTIVE_I18N.de;
+      const labels = VAKIT_ACTIVE_I18N[CURRENT_LANG] || VAKIT_ACTIVE_I18N.tr;
       if (!badge) {
         badge = document.createElement('span');
         badge.className = 'vakit-active-badge';
@@ -1005,6 +1055,7 @@
     appState.steps = buildPrayerSteps(vakitKey, rekatObj);
     appState.stepIndex = 0;
     appState.drawerOpen = false;
+    appState.skippedViaShortcut = false;
     appState.lastPrayer = { vakit: vakitKey, rekatId: rekatObj.id };
     persistState();
 
@@ -1015,7 +1066,7 @@
 
     renderStepDrawer();
     showView('prayerView');
-    renderPrayerStep(false);
+    renderPrayerStep(false, false);
   }
 
   function renderStepDrawer() {
@@ -1028,9 +1079,12 @@
       btn.className = idx === appState.stepIndex ? 'step-jump-item is-current' : 'step-jump-item';
       btn.innerHTML = '<span>' + (idx + 1) + '. ' + escapeHtml(st.banner) + '</span><span style="color:var(--on-surface-variant);">' + escapeHtml(st.rekatLabel) + '</span>';
       btn.addEventListener('click', function () {
+        if (idx > appState.stepIndex + 1) {
+          appState.skippedViaShortcut = true;
+        }
         appState.stepIndex = idx;
         toggleDrawer(false);
-        renderPrayerStep(appState.isPlaying);
+        renderPrayerStep(appState.isPlaying, false);
         if (appState.isPlaying) scheduleNextStep();
       });
       list.appendChild(btn);
@@ -1049,13 +1103,44 @@
 
   function jumpToLastPrayerStep() {
     if (!appState.steps || !appState.steps.length) return;
+    appState.skippedViaShortcut = true;
     appState.stepIndex = appState.steps.length - 1;
     toggleDrawer(false);
-    renderPrayerStep(appState.isPlaying);
+    renderPrayerStep(appState.isPlaying, false);
     if (appState.isPlaying) scheduleNextStep();
   }
 
-  function renderPrayerStep(triggerAudio) {
+  function markVakitCompleted(vakitKey) {
+    const v = VAKITLER[vakitKey];
+    if (!v || !Array.isArray(v.rekats)) return;
+    let changed = false;
+    v.rekats.forEach(function (r) {
+      const key = vakitKey + ':' + r.id;
+      if (appState.completedRekats.indexOf(key) === -1) {
+        appState.completedRekats.push(key);
+        changed = true;
+      }
+    });
+    if (changed) {
+      persistState();
+      if (appState.currentView === 'homeView') renderHomeState();
+    }
+  }
+
+  function unmarkVakitCompleted(vakitKey) {
+    const prefix = String(vakitKey || '') + ':';
+    if (prefix === ':') return;
+    const before = appState.completedRekats.length;
+    appState.completedRekats = appState.completedRekats.filter(function (k) {
+      return String(k || '').indexOf(prefix) !== 0;
+    });
+    if (appState.completedRekats.length !== before) {
+      persistState();
+      if (appState.currentView === 'homeView') renderHomeState();
+    }
+  }
+
+  function renderPrayerStep(triggerAudio, allowAutoComplete) {
     const UI = I18N.ui || {};
     const steps = appState.steps;
     if (!steps.length) return;
@@ -1117,7 +1202,19 @@
     const completeCard = el('completeCard');
     if (completeCard) completeCard.classList.toggle('hidden', !isLast);
 
-    if (isLast && appState.selectedVakit && appState.selectedRekat) {
+    const isSolaSelamStep = isLast || st.pose === 'selam_sol';
+    if (isSolaSelamStep && appState.currentView === 'prayerView') {
+      const stepKey = (appState.selectedVakit || '') + ':' + (appState.selectedRekat ? appState.selectedRekat.id : '') + ':' + idx;
+      if (__lastAutoScrolledSolaSelamKey !== stepKey) {
+        __lastAutoScrolledSolaSelamKey = stepKey;
+        scrollSolaSelamToBottom();
+      }
+    } else {
+      __lastAutoScrolledSolaSelamKey = '';
+      cancelSolaSelamAutoScroll();
+    }
+
+    if (isLast && allowAutoComplete === true && !appState.skippedViaShortcut && appState.selectedVakit && appState.selectedRekat) {
       const doneKey = appState.selectedVakit + ':' + appState.selectedRekat.id;
       if (appState.completedRekats.indexOf(doneKey) === -1) {
         appState.completedRekats.push(doneKey);
@@ -1141,6 +1238,87 @@
     } else if (appState.isPlaying) {
       scheduleNextStep();
     }
+  }
+
+  let __lastAutoScrolledSolaSelamKey = '';
+  let __solaSelamScrollTimer = null;
+  let __solaSelamCleanupListeners = null;
+
+  function cancelSolaSelamAutoScroll() {
+    if (__solaSelamScrollTimer) {
+      clearTimeout(__solaSelamScrollTimer);
+      __solaSelamScrollTimer = null;
+    }
+    if (typeof __solaSelamCleanupListeners === 'function') {
+      try { __solaSelamCleanupListeners(); } catch (e) {}
+      __solaSelamCleanupListeners = null;
+    }
+  }
+
+  function scrollSolaSelamToBottom() {
+    cancelSolaSelamAutoScroll();
+    let userInterrupted = false;
+    const onUserScrollIntent = function () {
+      userInterrupted = true;
+      cancelSolaSelamAutoScroll();
+    };
+
+    const container = el('mainContent');
+    const targets = [];
+    if (container && typeof container.addEventListener === 'function') targets.push(container);
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') targets.push(window);
+    const events = ['wheel', 'touchstart', 'pointerdown'];
+    targets.forEach(function (t) {
+      events.forEach(function (ev) {
+        try { t.addEventListener(ev, onUserScrollIntent, { passive: true, once: true }); } catch (e) {}
+      });
+    });
+    __solaSelamCleanupListeners = function () {
+      targets.forEach(function (t) {
+        events.forEach(function (ev) {
+          try { t.removeEventListener(ev, onUserScrollIntent); } catch (e) {}
+        });
+      });
+    };
+
+    const performBottomScroll = function () {
+      if (userInterrupted || appState.currentView !== 'prayerView') return;
+      try {
+        const mainEl = el('mainContent');
+        const mainScrollable = Boolean(mainEl && mainEl.scrollHeight > mainEl.clientHeight + 2);
+        if (mainScrollable) {
+          const targetTop = Math.max(0, mainEl.scrollHeight - mainEl.clientHeight);
+          if (typeof mainEl.scrollTo === 'function') {
+            mainEl.scrollTo({ top: targetTop, behavior: 'smooth' });
+          } else {
+            mainEl.scrollTop = targetTop;
+          }
+        }
+        const docEl = (typeof document !== 'undefined') ? (document.scrollingElement || document.documentElement) : null;
+        const winH = (typeof window !== 'undefined' && typeof window.innerHeight === 'number') ? window.innerHeight : 0;
+        if (docEl && docEl.scrollHeight > winH + 2 && typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+          window.scrollTo({ top: docEl.scrollHeight, behavior: 'smooth' });
+        } else if (!mainScrollable) {
+          const card = el('completeCard');
+          if (card && typeof card.scrollIntoView === 'function') {
+            card.scrollIntoView({ behavior: 'smooth', block: 'end' });
+          }
+        }
+      } catch (e) {}
+    };
+
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(performBottomScroll);
+      });
+    } else {
+      performBottomScroll();
+    }
+
+    __solaSelamScrollTimer = setTimeout(function () {
+      performBottomScroll();
+      cancelSolaSelamAutoScroll();
+    }, 160);
   }
 
   function clearPlaybackTimers() {
@@ -1173,7 +1351,7 @@
       if (!appState.isPlaying) return;
       if (appState.stepIndex < appState.steps.length - 1) {
         appState.stepIndex += 1;
-        renderPrayerStep(true);
+        renderPrayerStep(true, true);
       } else {
         pausePlayback();
       }
@@ -1204,7 +1382,7 @@
       if (!appState.isPlaying) return;
       if (appState.stepIndex < appState.steps.length - 1) {
         appState.stepIndex += 1;
-        renderPrayerStep(true);
+        renderPrayerStep(true, true);
       } else {
         pausePlayback();
       }
@@ -1225,13 +1403,23 @@
     }
   }
 
+  function notifyNativePlaybackState(active) {
+    try {
+      if (window.NamazAndroid && typeof window.NamazAndroid.setPlaybackActive === 'function') {
+        window.NamazAndroid.setPlaybackActive(Boolean(active));
+      }
+    } catch (e) {}
+  }
+
   function startPlayback() {
     if (!appState.steps.length) return;
     if (appState.stepIndex >= appState.steps.length - 1) {
       appState.stepIndex = 0;
-      renderPrayerStep(false);
+      appState.skippedViaShortcut = false;
+      renderPrayerStep(false, false);
     }
     appState.isPlaying = true;
+    notifyNativePlaybackState(true);
     updatePlayButtonVisual();
     const st = appState.steps[appState.stepIndex];
     playChime(st.pose);
@@ -1245,6 +1433,7 @@
 
   function pausePlayback() {
     appState.isPlaying = false;
+    notifyNativePlaybackState(false);
     clearPlaybackTimers();
     stopSpeech();
     const timerFill = el('stepTimerFill');
@@ -1358,8 +1547,40 @@
   }
 
   function handleBackNavigation() {
+    const updateModal = el('appUpdateModal');
+    if (updateModal && !updateModal.classList.contains('hidden')) {
+      if (updateModal.dataset.forceUpdate === '1') {
+        return true;
+      }
+      const laterBtn = updateModal.querySelector('.btn-secondary');
+      if (laterBtn) laterBtn.click();
+      return true;
+    }
+    const repeatWarnModal = el('regRepeatWarnModal');
+    if (repeatWarnModal && !repeatWarnModal.classList.contains('hidden') && repeatWarnModal.style.display !== 'none') {
+      const okBtn = el('regRepeatWarnOkBtn');
+      if (okBtn) okBtn.click();
+      return true;
+    }
     if (isLocationPromptOpen()) {
       closeLocationPromptModal();
+      return true;
+    }
+    const cloudDelBox = el('cloudDeleteConfirmBox');
+    if (cloudDelBox && !cloudDelBox.classList.contains('hidden')) {
+      const cloudNoBtn = el('cloudDeleteConfirmNoBtn');
+      if (cloudNoBtn) cloudNoBtn.click();
+      else cloudDelBox.classList.add('hidden');
+      return true;
+    }
+    const kayitDelBox = el('kayitDeleteConfirmBox');
+    if (kayitDelBox && !kayitDelBox.classList.contains('hidden')) {
+      hideKayitDeleteConfirm();
+      return true;
+    }
+    const kayitUserDelBox = el('kayitUserDeleteConfirmBox');
+    if (kayitUserDelBox && !kayitUserDelBox.classList.contains('hidden')) {
+      hideKayitUserDeleteConfirm();
       return true;
     }
     if (appState.currentView === 'settingsView') {
@@ -1553,7 +1774,7 @@
         if (appState.stepIndex > 0) {
           clearPlaybackTimers();
           appState.stepIndex -= 1;
-          renderPrayerStep(appState.isPlaying);
+          renderPrayerStep(appState.isPlaying, false);
         }
       });
     }
@@ -1564,7 +1785,7 @@
         if (appState.stepIndex < appState.steps.length - 1) {
           clearPlaybackTimers();
           appState.stepIndex += 1;
-          renderPrayerStep(appState.isPlaying);
+          renderPrayerStep(appState.isPlaying, true);
         }
       });
     }
@@ -1608,7 +1829,8 @@
         clearPlaybackTimers();
         stopSpeech();
         appState.stepIndex = 0;
-        renderPrayerStep(false);
+        appState.skippedViaShortcut = false;
+        renderPrayerStep(false, false);
       });
     }
 
@@ -1682,11 +1904,13 @@
           kayitState.activeUserCode = val;
           kayitState.activeUserLabel = selOpt ? selOpt.textContent : val;
           updateKayitUserDeleteButtonState();
+          updateKayitActiveTargetUi();
           loadKayitProfileAndRecords(true);
         } else {
           kayitState.activeUserCode = '';
           kayitState.activeUserLabel = '';
           updateKayitUserDeleteButtonState();
+          updateKayitActiveTargetUi();
           const card = el('kayitReportCard');
           const errEl = el('kayitSaveError');
           kayitState.report = null;
@@ -1696,6 +1920,8 @@
         }
       });
     }
+
+    enhanceKayitScreenUx();
 
     const kayitSaveBtn = el('kayitSaveBtn');
     if (kayitSaveBtn) {
@@ -1876,6 +2102,7 @@
     }
 
     initFeedbackSection();
+    initPrivacyAndAccountSection();
   }
 
   const FEEDBACK_I18N = {
@@ -2145,6 +2372,666 @@
     });
   }
 
+  const PRIVACY_DELETE_I18N = {
+    tr: {
+      privacyTitle: 'Gizlilik Politikası',
+      privacyDesc: 'Hangi verilerin saklandığını, nasıl korunduğunu ve silme haklarınızı görüntüleyin.',
+      privacyBtn: 'Gizlilik Politikasını Görüntüle',
+      privacyWebLabel: 'Web adresi: namazbecerisi.com.tr/privacy.html',
+      delTitle: 'Bulut Profilimi ve Kayıtlarımı Kalıcı Sil',
+      delWarning: 'Dikkat: Bu işlem yalnızca yerel listeden kaldırma değildir. Seçilen 10 haneli profil ve buna bağlı TÜM bulut namaz kayıtları kalıcı olarak silinir ve geri alınamaz.',
+      delSelectLabel: 'Kayıtlı profil seçin',
+      delSelectPlaceholder: 'Profil seçiniz…',
+      delCodeLabel: 'veya 10 haneli kodu yazın',
+      delCodePlaceholder: '10 haneli kod',
+      delCheckLabel: 'Bu işlemin geri alınamayacağını ve tüm bulut kayıtlarımın kalıcı olarak silineceğini anlıyorum.',
+      delStartBtn: 'Kalıcı Olarak Sil',
+      delConfirmTpl: '{code} numaralı profili ve bu profile bağlı tüm bulut kayıtlarını kalıcı olarak silmek istediğinize emin misiniz?',
+      delConfirmYes: 'Evet, Kalıcı Sil',
+      delConfirmNo: 'Vazgeç',
+      delDeleting: 'Buluttan ve cihazdan kalıcı olarak siliniyor…',
+      delDoneCloudTpl: '{code} profili ve buluttaki {n} kayıt kalıcı olarak silindi.',
+      delDoneNotFoundTpl: '{code} profili bulutta bulunamadı; bu cihazdaki yerel veriler temizlendi.',
+      delErrCode: 'Lütfen geçerli bir 10 haneli kod seçin veya girin.',
+      delErrCheck: 'Devam etmek için onay kutusunu işaretleyin.',
+      delErrOffline: 'Kalıcı bulut silme için internet bağlantısı gerekiyor. Bağlantınızı kontrol edip tekrar deneyin.',
+      delErrPerm: 'Bulut silme yetkisi reddedildi. Bu profil başka bir cihaza bağlı olabilir; namazbecerisi@gmail.com adresine yazabilirsiniz.',
+      delErrGeneric: 'Kalıcı silme işlemi tamamlanamadı. Lütfen daha sonra tekrar deneyin.'
+    },
+    en: {
+      privacyTitle: 'Privacy Policy',
+      privacyDesc: 'Review what data is stored, how it is protected, and your deletion rights.',
+      privacyBtn: 'View Privacy Policy',
+      privacyWebLabel: 'Web URL: namazbecerisi.com.tr/privacy.html',
+      delTitle: 'Permanently Delete Cloud Profile & Records',
+      delWarning: 'Warning: This is NOT just hiding a local entry. The selected 10-digit profile and ALL associated cloud prayer records will be permanently erased and cannot be recovered.',
+      delSelectLabel: 'Select saved profile',
+      delSelectPlaceholder: 'Select profile…',
+      delCodeLabel: 'or enter 10-digit code',
+      delCodePlaceholder: '10-digit code',
+      delCheckLabel: 'I understand this action is irreversible and all cloud records for this profile will be permanently deleted.',
+      delStartBtn: 'Delete Permanently',
+      delConfirmTpl: 'Are you sure you want to permanently delete profile {code} and all of its cloud records?',
+      delConfirmYes: 'Yes, Delete Permanently',
+      delConfirmNo: 'Cancel',
+      delDeleting: 'Permanently deleting from cloud and device…',
+      delDoneCloudTpl: 'Profile {code} and {n} cloud record(s) have been permanently deleted.',
+      delDoneNotFoundTpl: 'Profile {code} was not found in the cloud; local data on this device has been cleared.',
+      delErrCode: 'Please select or enter a valid 10-digit code.',
+      delErrCheck: 'Please check the confirmation box to continue.',
+      delErrOffline: 'An internet connection is required to permanently delete cloud data. Check your connection and try again.',
+      delErrPerm: 'Cloud deletion permission was denied. This profile may belong to another device; contact namazbecerisi@gmail.com.',
+      delErrGeneric: 'Could not complete permanent deletion. Please try again later.'
+    },
+    ru: {
+      privacyTitle: 'Политика конфиденциальности',
+      privacyDesc: 'Узнайте, какие данные хранятся, как они защищены и как их удалить.',
+      privacyBtn: 'Открыть политику конфиденциальности',
+      privacyWebLabel: 'Веб-адрес: namazbecerisi.com.tr/privacy.html',
+      delTitle: 'Навсегда удалить облачный профиль и записи',
+      delWarning: 'Внимание: это НЕ просто удаление из локального списка. Выбранный 10-значный профиль и ВСЕ связанные облачные записи намазов будут удалены безвозвратно.',
+      delSelectLabel: 'Выберите сохранённый профиль',
+      delSelectPlaceholder: 'Выберите профиль…',
+      delCodeLabel: 'или введите 10-значный код',
+      delCodePlaceholder: '10-значный код',
+      delCheckLabel: 'Я понимаю, что это действие необратимо и все облачные записи будут удалены навсегда.',
+      delStartBtn: 'Удалить навсегда',
+      delConfirmTpl: 'Вы уверены, что хотите навсегда удалить профиль {code} и все его облачные записи?',
+      delConfirmYes: 'Да, удалить навсегда',
+      delConfirmNo: 'Отмена',
+      delDeleting: 'Безвозвратное удаление из облака и устройства…',
+      delDoneCloudTpl: 'Профиль {code} и облачные записи ({n}) навсегда удалены.',
+      delDoneNotFoundTpl: 'Профиль {code} не найден в облаке; локальные данные очищены.',
+      delErrCode: 'Пожалуйста, выберите или введите корректный 10-значный код.',
+      delErrCheck: 'Поставьте отметку подтверждения, чтобы продолжить.',
+      delErrOffline: 'Для безвозвратного удаления требуется интернет-соединение.',
+      delErrPerm: 'Отказано в доступе на удаление из облака. Возможно, профиль привязан к другому устройству; напишите на namazbecerisi@gmail.com.',
+      delErrGeneric: 'Не удалось выполнить удаление. Попробуйте позже.'
+    },
+    ar: {
+      privacyTitle: 'سياسة الخصوصية',
+      privacyDesc: 'اطّلع على البيانات المخزنة وكيفية حمايتها وحقوق الحذف الخاصة بك.',
+      privacyBtn: 'عرض سياسة الخصوصية',
+      privacyWebLabel: 'الرابط: namazbecerisi.com.tr/privacy.html',
+      delTitle: 'حذف الملف السحابي وسجلاتي نهائيًا',
+      delWarning: 'تنبيه: هذا الإجراء ليس مجرد إزالة محلية. سيتم حذف الملف ذي الـ10 أرقام وجميع سجلات الصلاة السحابية نهائيًا دون إمكانية الاسترجاع.',
+      delSelectLabel: 'اختر الملف المحفوظ',
+      delSelectPlaceholder: 'اختر ملفًا…',
+      delCodeLabel: 'أو أدخل الرمز المكون من 10 أرقام',
+      delCodePlaceholder: 'رمز من 10 أرقام',
+      delCheckLabel: 'أفهم أن هذا الإجراء لا يمكن التراجع عنه وأن جميع سجلاتي السحابية ستُحذف نهائيًا.',
+      delStartBtn: 'حذف نهائي',
+      delConfirmTpl: 'هل أنت متأكد من حذف الملف {code} وجميع سجلاته السحابية نهائيًا؟',
+      delConfirmYes: 'نعم، احذف نهائيًا',
+      delConfirmNo: 'إلغاء',
+      delDeleting: 'جارٍ الحذف النهائي من السحابة والجهاز…',
+      delDoneCloudTpl: 'تم حذف الملف {code} وعدد {n} من السجلات السحابية نهائيًا.',
+      delDoneNotFoundTpl: 'لم يُعثر على الملف {code} في السحابة؛ تم مسح البيانات المحلية.',
+      delErrCode: 'يرجى اختيار أو إدخال رمز صحيح مكون من 10 أرقام.',
+      delErrCheck: 'يرجى تحديد مربع التأكيد للمتابعة.',
+      delErrOffline: 'يلزم توفر اتصال بالإنترنت للحذف السحابي النهائي.',
+      delErrPerm: 'تم رفض صلاحية الحذف السحابي. قد يكون الملف مرتبطًا بجهاز آخر؛ تواصل عبر namazbecerisi@gmail.com.',
+      delErrGeneric: 'تعذر إكمال الحذف النهائي. يرجى المحاولة لاحقًا.'
+    },
+    de: {
+      privacyTitle: 'Datenschutzerklärung',
+      privacyDesc: 'Erfahren Sie, welche Daten gespeichert werden, wie sie geschützt sind und wie Sie sie löschen können.',
+      privacyBtn: 'Datenschutzerklärung öffnen',
+      privacyWebLabel: 'Webadresse: namazbecerisi.com.tr/privacy.html',
+      delTitle: 'Cloud-Profil und Einträge dauerhaft löschen',
+      delWarning: 'Achtung: Dies entfernt nicht nur den lokalen Eintrag. Das gewählte 10-stellige Profil und ALLE zugehörigen Cloud-Einträge werden unwiderruflich gelöscht.',
+      delSelectLabel: 'Gespeichertes Profil wählen',
+      delSelectPlaceholder: 'Profil wählen…',
+      delCodeLabel: 'oder 10-stelligen Code eingeben',
+      delCodePlaceholder: '10-stelliger Code',
+      delCheckLabel: 'Ich verstehe, dass dieser Vorgang endgültig ist und alle Cloud-Einträge dauerhaft gelöscht werden.',
+      delStartBtn: 'Dauerhaft löschen',
+      delConfirmTpl: 'Möchten Sie das Profil {code} und alle zugehörigen Cloud-Einträge wirklich dauerhaft löschen?',
+      delConfirmYes: 'Ja, dauerhaft löschen',
+      delConfirmNo: 'Abbrechen',
+      delDeleting: 'Wird dauerhaft aus der Cloud und vom Gerät gelöscht…',
+      delDoneCloudTpl: 'Profil {code} und {n} Cloud-Einträge wurden dauerhaft gelöscht.',
+      delDoneNotFoundTpl: 'Profil {code} wurde in der Cloud nicht gefunden; lokale Daten wurden entfernt.',
+      delErrCode: 'Bitte wählen oder geben Sie einen gültigen 10-stelligen Code ein.',
+      delErrCheck: 'Bitte bestätigen Sie das Kontrollkästchen, um fortzufahren.',
+      delErrOffline: 'Für das dauerhafte Löschen in der Cloud ist eine Internetverbindung erforderlich.',
+      delErrPerm: 'Löschberechtigung verweigert. Dieses Profil gehört ggf. einem anderen Gerät; kontaktieren Sie namazbecerisi@gmail.com.',
+      delErrGeneric: 'Dauerhaftes Löschen fehlgeschlagen. Bitte versuchen Sie es später erneut.'
+    },
+    fr: {
+      privacyTitle: 'Politique de confidentialité',
+      privacyDesc: 'Consultez les données enregistrées, leur protection et vos droits de suppression.',
+      privacyBtn: 'Voir la politique de confidentialité',
+      privacyWebLabel: 'Web : namazbecerisi.com.tr/privacy.html',
+      delTitle: 'Supprimer définitivement mon profil et mes données cloud',
+      delWarning: 'Attention : cela ne retire pas seulement le profil en local. Le profil à 10 chiffres et TOUS ses enregistrements cloud seront définitivement supprimés.',
+      delSelectLabel: 'Choisir un profil enregistré',
+      delSelectPlaceholder: 'Sélectionner…',
+      delCodeLabel: 'ou saisir le code à 10 chiffres',
+      delCodePlaceholder: 'Code à 10 chiffres',
+      delCheckLabel: 'Je comprends que cette action est irréversible et que toutes mes données cloud seront supprimées.',
+      delStartBtn: 'Supprimer définitivement',
+      delConfirmTpl: 'Voulez-vous vraiment supprimer définitivement le profil {code} et toutes ses données cloud ?',
+      delConfirmYes: 'Oui, supprimer',
+      delConfirmNo: 'Annuler',
+      delDeleting: 'Suppression définitive du cloud et de l’appareil…',
+      delDoneCloudTpl: 'Le profil {code} et {n} enregistrement(s) cloud ont été définitivement supprimés.',
+      delDoneNotFoundTpl: 'Profil {code} introuvable dans le cloud ; les données locales ont été effacées.',
+      delErrCode: 'Veuillez sélectionner ou saisir un code valide à 10 chiffres.',
+      delErrCheck: 'Veuillez cocher la case de confirmation pour continuer.',
+      delErrOffline: 'Une connexion Internet est nécessaire pour la suppression cloud définitive.',
+      delErrPerm: 'Suppression cloud refusée. Ce profil peut être lié à un autre appareil ; écrivez à namazbecerisi@gmail.com.',
+      delErrGeneric: 'Impossible de terminer la suppression définitive. Réessayez plus tard.'
+    },
+    es: {
+      privacyTitle: 'Política de privacidad',
+      privacyDesc: 'Consulta qué datos se guardan, cómo se protegen y tus derechos de eliminación.',
+      privacyBtn: 'Ver política de privacidad',
+      privacyWebLabel: 'Web: namazbecerisi.com.tr/privacy.html',
+      delTitle: 'Eliminar permanentemente perfil y registros en la nube',
+      delWarning: 'Atención: esto NO solo oculta el perfil local. El perfil de 10 dígitos y TODOS sus registros en la nube se borrarán de forma permanente e irreversible.',
+      delSelectLabel: 'Seleccionar perfil guardado',
+      delSelectPlaceholder: 'Seleccionar perfil…',
+      delCodeLabel: 'o escribe el código de 10 dígitos',
+      delCodePlaceholder: 'Código de 10 dígitos',
+      delCheckLabel: 'Entiendo que esta acción es irreversible y se eliminarán todos mis registros en la nube.',
+      delStartBtn: 'Eliminar permanentemente',
+      delConfirmTpl: '¿Seguro que deseas eliminar permanentemente el perfil {code} y todos sus registros en la nube?',
+      delConfirmYes: 'Sí, eliminar',
+      delConfirmNo: 'Cancelar',
+      delDeleting: 'Eliminando permanentemente de la nube y del dispositivo…',
+      delDoneCloudTpl: 'El perfil {code} y {n} registro(s) en la nube fueron eliminados permanentemente.',
+      delDoneNotFoundTpl: 'El perfil {code} no se encontró en la nube; se limpiaron los datos locales.',
+      delErrCode: 'Selecciona o introduce un código válido de 10 dígitos.',
+      delErrCheck: 'Marca la casilla de confirmación para continuar.',
+      delErrOffline: 'Se requiere conexión a Internet para eliminar permanentemente datos en la nube.',
+      delErrPerm: 'Permiso denegado en la nube. Este perfil puede pertenecer a otro dispositivo; escribe a namazbecerisi@gmail.com.',
+      delErrGeneric: 'No se pudo completar la eliminación permanente. Inténtalo más tarde.'
+    },
+    pt: {
+      privacyTitle: 'Política de Privacidade',
+      privacyDesc: 'Veja quais dados são armazenados, como são protegidos e seus direitos de exclusão.',
+      privacyBtn: 'Ver Política de Privacidade',
+      privacyWebLabel: 'Web: namazbecerisi.com.tr/privacy.html',
+      delTitle: 'Excluir permanentemente perfil e registros na nuvem',
+      delWarning: 'Atenção: isto NÃO remove apenas da lista local. O perfil de 10 dígitos e TODOS os registros na nuvem serão apagados permanentemente.',
+      delSelectLabel: 'Selecionar perfil salvo',
+      delSelectPlaceholder: 'Selecionar perfil…',
+      delCodeLabel: 'ou digite o código de 10 dígitos',
+      delCodePlaceholder: 'Código de 10 dígitos',
+      delCheckLabel: 'Entendo que esta ação é irreversível e todos os meus registros na nuvem serão excluídos.',
+      delStartBtn: 'Excluir permanentemente',
+      delConfirmTpl: 'Tem certeza de que deseja excluir permanentemente o perfil {code} e todos os registros na nuvem?',
+      delConfirmYes: 'Sim, excluir',
+      delConfirmNo: 'Cancelar',
+      delDeleting: 'Excluindo permanentemente da nuvem e do dispositivo…',
+      delDoneCloudTpl: 'Perfil {code} e {n} registro(s) na nuvem foram excluídos permanentemente.',
+      delDoneNotFoundTpl: 'Perfil {code} não encontrado na nuvem; os dados locais foram limpos.',
+      delErrCode: 'Selecione ou digite um código válido de 10 dígitos.',
+      delErrCheck: 'Marque a caixa de confirmação para continuar.',
+      delErrOffline: 'É necessária conexão com a Internet para a exclusão permanente na nuvem.',
+      delErrPerm: 'Permissão negada na nuvem. Este perfil pode estar vinculado a outro dispositivo; contate namazbecerisi@gmail.com.',
+      delErrGeneric: 'Não foi possível concluir a exclusão permanente. Tente novamente mais tarde.'
+    },
+    zh: {
+      privacyTitle: '隐私政策',
+      privacyDesc: '查看保存的数据内容、保护方式以及您的数据删除权利。',
+      privacyBtn: '查看隐私政策',
+      privacyWebLabel: '网址：namazbecerisi.com.tr/privacy.html',
+      delTitle: '永久删除云端资料与全部记录',
+      delWarning: '注意：此操作不只是从本地列表移除。所选10位代码资料及其全部云端礼拜记录将被永久删除，无法恢复。',
+      delSelectLabel: '选择已保存的资料',
+      delSelectPlaceholder: '请选择资料…',
+      delCodeLabel: '或输入10位代码',
+      delCodePlaceholder: '10位代码',
+      delCheckLabel: '我了解此操作不可撤销，所有云端记录将被永久删除。',
+      delStartBtn: '永久删除',
+      delConfirmTpl: '确定要永久删除资料 {code} 及其全部云端记录吗？',
+      delConfirmYes: '确认永久删除',
+      delConfirmNo: '取消',
+      delDeleting: '正在从云端和本设备永久删除…',
+      delDoneCloudTpl: '资料 {code} 及 {n} 条云端记录已永久删除。',
+      delDoneNotFoundTpl: '云端未找到资料 {code}；已清除本设备数据。',
+      delErrCode: '请选择或输入有效的10位代码。',
+      delErrCheck: '请勾选确认框以继续。',
+      delErrOffline: '永久删除云端数据需要网络连接，请检查网络后重试。',
+      delErrPerm: '云端删除权限被拒绝。该资料可能绑定在其他设备上，请联系 namazbecerisi@gmail.com。',
+      delErrGeneric: '无法完成永久删除，请稍后重试。'
+    },
+    ku: {
+      privacyTitle: 'Siyaseta Nepenîtiyê',
+      privacyDesc: 'Binêre ka kîjan dane tên parastin û mafên xwe yên jêbirinê bizane.',
+      privacyBtn: 'Siyaseta Nepenîtiyê Veke',
+      privacyWebLabel: 'Malper: namazbecerisi.com.tr/privacy.html',
+      delTitle: 'Profîla Ewr û Tomarên Xwe bi Temamî Jê Bibe',
+      delWarning: 'Hişyarî: Ev tenê jêbirina ji lîsteya xwecihî nîne. Profîla 10-hejmarî û HEMÛ tomarên ewr ên girêdayî dê bi temamî û bê veger bên jêbirin.',
+      delSelectLabel: 'Profîla tomarkirî hilbijêre',
+      delSelectPlaceholder: 'Profîl hilbijêre…',
+      delCodeLabel: 'an koda 10-hejmarî binivîse',
+      delCodePlaceholder: 'Koda 10-hejmarî',
+      delCheckLabel: 'Ez fêm dikim ku ev kar nayê vegerandin û hemû tomarên min ên ewr dê bên jêbirin.',
+      delStartBtn: 'Bi Temamî Jê Bibe',
+      delConfirmTpl: 'Tu piştrast î ku dixwazî profîla {code} û hemû tomarên wê yên ewr bi temamî jê bibî?',
+      delConfirmYes: 'Erê, Bi Temamî Jê Bibe',
+      delConfirmNo: 'Betal bike',
+      delDeleting: 'Ji ewr û cîhazê bi temamî tê jêbirin…',
+      delDoneCloudTpl: 'Profîla {code} û {n} tomarên ewr bi temamî hatin jêbirin.',
+      delDoneNotFoundTpl: 'Profîla {code} li ewr nehat dîtin; daneyên xwecihî hatin paqijkirin.',
+      delErrCode: 'Ji kerema xwe kodeke 10-hejmarî ya rast hilbijêre an binivîse.',
+      delErrCheck: 'Ji kerema xwe qutiya pejirandinê nîşan bike.',
+      delErrOffline: 'Ji bo jêbirina ewr girêdana înternetê pêwîst e.',
+      delErrPerm: 'Destûra jêbirina ewr hat redkirin. Dibe ku ev profîl bi cîhazeke din ve girêdayî be; binivîse namazbecerisi@gmail.com.',
+      delErrGeneric: 'Jêbirina dawîn bi ser neket. Paşê dîsa biceribîne.'
+    },
+    hi: {
+      privacyTitle: 'गोपनीयता नीति',
+      privacyDesc: 'जानें कि कौन-सा डेटा सहेजा जाता है, उसकी सुरक्षा कैसे होती है और डेटा हटाने के आपके अधिकार क्या हैं।',
+      privacyBtn: 'गोपनीयता नीति देखें',
+      privacyWebLabel: 'वेब पता: namazbecerisi.com.tr/privacy.html',
+      delTitle: 'क्लाउड प्रोफ़ाइल और सभी रिकॉर्ड स्थायी रूप से हटाएँ',
+      delWarning: 'चेतावनी: यह केवल स्थानीय सूची से हटाना नहीं है। चुनी गई 10-अंकीय प्रोफ़ाइल और उससे जुड़े सभी क्लाउड रिकॉर्ड स्थायी रूप से मिट जाएँगे।',
+      delSelectLabel: 'सहेजी गई प्रोफ़ाइल चुनें',
+      delSelectPlaceholder: 'प्रोफ़ाइल चुनें…',
+      delCodeLabel: 'या 10-अंकीय कोड दर्ज करें',
+      delCodePlaceholder: '10-अंकीय कोड',
+      delCheckLabel: 'मैं समझता/समझती हूँ कि यह क्रिया वापस नहीं की जा सकती और सभी क्लाउड रिकॉर्ड स्थायी रूप से हट जाएँगे।',
+      delStartBtn: 'स्थायी रूप से हटाएँ',
+      delConfirmTpl: 'क्या आप वाकई प्रोफ़ाइल {code} और उसके सभी क्लाउड रिकॉर्ड स्थायी रूप से हटाना चाहते हैं?',
+      delConfirmYes: 'हाँ, स्थायी रूप से हटाएँ',
+      delConfirmNo: 'रद्द करें',
+      delDeleting: 'क्लाउड और डिवाइस से स्थायी रूप से हटाया जा रहा है…',
+      delDoneCloudTpl: 'प्रोफ़ाइल {code} और {n} क्लाउड रिकॉर्ड स्थायी रूप से हटा दिए गए।',
+      delDoneNotFoundTpl: 'क्लाउड में प्रोफ़ाइल {code} नहीं मिली; स्थानीय डेटा साफ़ कर दिया गया।',
+      delErrCode: 'कृपया सही 10-अंकीय कोड चुनें या दर्ज करें।',
+      delErrCheck: 'आगे बढ़ने के लिए पुष्टि बॉक्स पर निशान लगाएँ।',
+      delErrOffline: 'क्लाउड डेटा स्थायी रूप से हटाने के लिए इंटरनेट कनेक्शन आवश्यक है।',
+      delErrPerm: 'क्लाउड हटाने की अनुमति अस्वीकृत हुई। यह प्रोफ़ाइल किसी अन्य डिवाइस से जुड़ी हो सकती है; namazbecerisi@gmail.com पर संपर्क करें।',
+      delErrGeneric: 'स्थायी रूप से हटाने की प्रक्रिया पूरी नहीं हो सकी। बाद में फिर प्रयास करें।'
+    },
+    ur: {
+      privacyTitle: 'رازداری کی پالیسی',
+      privacyDesc: 'دیکھیں کہ کون سا ڈیٹا محفوظ ہوتا ہے، کیسے محفوظ رکھا جاتا ہے اور حذف کرنے کے آپ کے حقوق کیا ہیں۔',
+      privacyBtn: 'رازداری کی پالیسی دیکھیں',
+      privacyWebLabel: 'ویب پتہ: namazbecerisi.com.tr/privacy.html',
+      delTitle: 'کلاؤڈ پروفائل اور تمام ریکارڈ مستقل طور پر حذف کریں',
+      delWarning: 'انتباہ: یہ محض مقامی فہرست سے ہٹانا نہیں ہے۔ منتخب کردہ 10 ہندسوں کی پروفائل اور اس کے تمام کلاؤڈ ریکارڈ مستقل طور پر مٹ جائیں گے۔',
+      delSelectLabel: 'محفوظ شدہ پروفائل منتخب کریں',
+      delSelectPlaceholder: 'پروفائل منتخب کریں…',
+      delCodeLabel: 'یا 10 ہندسوں کا کوڈ درج کریں',
+      delCodePlaceholder: '10 ہندسوں کا کوڈ',
+      delCheckLabel: 'میں سمجھتا/سمجھتی ہوں کہ یہ عمل واپس نہیں لیا جا سکتا اور تمام کلاؤڈ ریکارڈ مستقل طور پر حذف ہو جائیں گے۔',
+      delStartBtn: 'مستقل طور پر حذف کریں',
+      delConfirmTpl: 'کیا آپ واقعی پروفائل {code} اور اس کے تمام کلاؤڈ ریکارڈ مستقل طور پر حذف کرنا چاہتے ہیں؟',
+      delConfirmYes: 'ہاں، مستقل حذف کریں',
+      delConfirmNo: 'منسوخ کریں',
+      delDeleting: 'کلاؤڈ اور ڈیوائس سے مستقل طور پر حذف کیا جا رہا ہے…',
+      delDoneCloudTpl: 'پروفائل {code} اور {n} کلاؤڈ ریکارڈ مستقل طور پر حذف ہو گئے۔',
+      delDoneNotFoundTpl: 'کلاؤڈ میں پروفائل {code} نہیں ملی؛ مقامی ڈیٹا صاف کر دیا گیا۔',
+      delErrCode: 'براہ کرم درست 10 ہندسوں کا کوڈ منتخب کریں یا درج کریں۔',
+      delErrCheck: 'جاری رکھنے کے لیے تصدیقی خانے پر نشان لگائیں۔',
+      delErrOffline: 'کلاؤڈ ڈیٹا مستقل حذف کرنے کے لیے انٹرنیٹ کنکشن ضروری ہے۔',
+      delErrPerm: 'کلاؤڈ حذف کرنے کی اجازت نہیں ملی۔ ممکن ہے یہ پروفائل کسی دوسرے آلے سے منسلک ہو؛ namazbecerisi@gmail.com پر رابطہ کریں۔',
+      delErrGeneric: 'مستقل حذف مکمل نہیں ہو سکا۔ براہ کرم بعد میں دوبارہ کوشش کریں۔'
+    },
+    bn: {
+      privacyTitle: 'গোপনীয়তা নীতি',
+      privacyDesc: 'কী কী তথ্য সংরক্ষিত হয়, কীভাবে সুরক্ষিত রাখা হয় এবং মুছে ফেলার অধিকার দেখুন।',
+      privacyBtn: 'গোপনীয়তা নীতি দেখুন',
+      privacyWebLabel: 'ওয়েব: namazbecerisi.com.tr/privacy.html',
+      delTitle: 'ক্লাউড প্রোফাইল ও সব রেকর্ড স্থায়ীভাবে মুছে ফেলুন',
+      delWarning: 'সতর্কতা: এটি শুধু স্থানীয় তালিকা থেকে সরানো নয়। নির্বাচিত ১০-অঙ্কের প্রোফাইল ও এর সব ক্লাউড রেকর্ড স্থায়ীভাবে মুছে যাবে।',
+      delSelectLabel: 'সংরক্ষিত প্রোফাইল নির্বাচন করুন',
+      delSelectPlaceholder: 'প্রোফাইল নির্বাচন করুন…',
+      delCodeLabel: 'অথবা ১০-অঙ্কের কোড লিখুন',
+      delCodePlaceholder: '১০-অঙ্কের কোড',
+      delCheckLabel: 'আমি বুঝি যে এই কাজটি আর ফেরানো যাবে না এবং সব ক্লাউড রেকর্ড স্থায়ীভাবে মুছে যাবে।',
+      delStartBtn: 'স্থায়ীভাবে মুছুন',
+      delConfirmTpl: 'আপনি কি নিশ্চিত যে প্রোফাইল {code} এবং এর সব ক্লাউড রেকর্ড স্থায়ীভাবে মুছতে চান?',
+      delConfirmYes: 'হ্যাঁ, স্থায়ীভাবে মুছুন',
+      delConfirmNo: 'বাতিল',
+      delDeleting: 'ক্লাউড ও ডিভাইস থেকে স্থায়ীভাবে মুছে ফেলা হচ্ছে…',
+      delDoneCloudTpl: 'প্রোফাইল {code} এবং {n}টি ক্লাউড রেকর্ড স্থায়ীভাবে মুছে ফেলা হয়েছে।',
+      delDoneNotFoundTpl: 'ক্লাউডে প্রোফাইল {code} পাওয়া যায়নি; স্থানীয় তথ্য পরিষ্কার করা হয়েছে।',
+      delErrCode: 'অনুগ্রহ করে সঠিক ১০-অঙ্কের কোড নির্বাচন করুন বা লিখুন।',
+      delErrCheck: 'এগিয়ে যেতে নিশ্চিতকরণ বক্সে টিক দিন।',
+      delErrOffline: 'ক্লাউড থেকে স্থায়ীভাবে মুছে ফেলতে ইন্টারনেট সংযোগ প্রয়োজন।',
+      delErrPerm: 'ক্লাউড মুছে ফেলার অনুমতি প্রত্যাখ্যাত হয়েছে। প্রোফাইলটি অন্য ডিভাইসে যুক্ত থাকতে পারে; namazbecerisi@gmail.com-এ যোগাযোগ করুন।',
+      delErrGeneric: 'স্থায়ীভাবে মুছে ফেলা সম্পন্ন করা যায়নি। পরে আবার চেষ্টা করুন।'
+    },
+    id: {
+      privacyTitle: 'Kebijakan Privasi',
+      privacyDesc: 'Lihat data apa saja yang disimpan, cara perlindungannya, dan hak penghapusan Anda.',
+      privacyBtn: 'Lihat Kebijakan Privasi',
+      privacyWebLabel: 'Web: namazbecerisi.com.tr/privacy.html',
+      delTitle: 'Hapus Permanen Profil & Catatan Cloud',
+      delWarning: 'Peringatan: Ini BUKAN sekadar menghapus dari daftar lokal. Profil 10 digit yang dipilih dan SEMUA catatan cloud terkait akan dihapus permanen dan tidak dapat dipulihkan.',
+      delSelectLabel: 'Pilih profil tersimpan',
+      delSelectPlaceholder: 'Pilih profil…',
+      delCodeLabel: 'atau masukkan kode 10 digit',
+      delCodePlaceholder: 'Kode 10 digit',
+      delCheckLabel: 'Saya memahami tindakan ini tidak dapat dibatalkan dan seluruh catatan cloud akan dihapus permanen.',
+      delStartBtn: 'Hapus Permanen',
+      delConfirmTpl: 'Yakin ingin menghapus permanen profil {code} beserta seluruh catatan cloud-nya?',
+      delConfirmYes: 'Ya, Hapus Permanen',
+      delConfirmNo: 'Batal',
+      delDeleting: 'Menghapus permanen dari cloud dan perangkat…',
+      delDoneCloudTpl: 'Profil {code} dan {n} catatan cloud telah dihapus permanen.',
+      delDoneNotFoundTpl: 'Profil {code} tidak ditemukan di cloud; data lokal telah dibersihkan.',
+      delErrCode: 'Silakan pilih atau masukkan kode 10 digit yang valid.',
+      delErrCheck: 'Centang kotak konfirmasi untuk melanjutkan.',
+      delErrOffline: 'Koneksi internet diperlukan untuk menghapus data cloud secara permanen.',
+      delErrPerm: 'Izin penghapusan cloud ditolak. Profil ini mungkin terhubung ke perangkat lain; hubungi namazbecerisi@gmail.com.',
+      delErrGeneric: 'Penghapusan permanen gagal diselesaikan. Coba lagi nanti.'
+    },
+    ko: {
+      privacyTitle: '개인정보처리방침',
+      privacyDesc: '저장되는 데이터, 보호 방식 및 데이터 삭제 권리를 확인하세요.',
+      privacyBtn: '개인정보처리방침 보기',
+      privacyWebLabel: '웹 주소: namazbecerisi.com.tr/privacy.html',
+      delTitle: '클라우드 프로필 및 기록 영구 삭제',
+      delWarning: '주의: 기기 목록에서만 숨기는 작업이 아닙니다. 선택한 10자리 프로필과 연결된 모든 클라우드 예배 기록이 영구 삭제되며 복구할 수 없습니다.',
+      delSelectLabel: '저장된 프로필 선택',
+      delSelectPlaceholder: '프로필 선택…',
+      delCodeLabel: '또는 10자리 코드 입력',
+      delCodePlaceholder: '10자리 코드',
+      delCheckLabel: '이 작업은 되돌릴 수 없으며 모든 클라우드 기록이 영구 삭제됨을 이해합니다.',
+      delStartBtn: '영구 삭제',
+      delConfirmTpl: '프로필 {code}와(과) 모든 클라우드 기록을 영구적으로 삭제하시겠습니까?',
+      delConfirmYes: '예, 영구 삭제',
+      delConfirmNo: '취소',
+      delDeleting: '클라우드 및 기기에서 영구 삭제하는 중…',
+      delDoneCloudTpl: '프로필 {code}와(과) 클라우드 기록 {n}건이 영구 삭제되었습니다.',
+      delDoneNotFoundTpl: '클라우드에서 프로필 {code}를 찾을 수 없어 기기 데이터를 정리했습니다.',
+      delErrCode: '올바른 10자리 코드를 선택하거나 입력해 주세요.',
+      delErrCheck: '계속하려면 확인란에 체크해 주세요.',
+      delErrOffline: '클라우드 영구 삭제에는 인터넷 연결이 필요합니다.',
+      delErrPerm: '클라우드 삭제 권한이 거부되었습니다. 다른 기기에 연결된 프로필일 수 있습니다. namazbecerisi@gmail.com으로 문의하세요.',
+      delErrGeneric: '영구 삭제를 완료하지 못했습니다. 나중에 다시 시도해 주세요.'
+    }
+  };
+
+  function refreshCloudDeleteProfiles() {
+    const sel = el('cloudDeleteProfileSelect');
+    if (!sel) return;
+    const L = PRIVACY_DELETE_I18N[CURRENT_LANG] || PRIVACY_DELETE_I18N.tr;
+    const prevVal = sel.value || '';
+    sel.innerHTML = '';
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = L.delSelectPlaceholder;
+    sel.appendChild(placeholder);
+    if (window.NamazAndroid && typeof window.NamazAndroid.getProfilesJson === 'function') {
+      try {
+        const res = JSON.parse(window.NamazAndroid.getProfilesJson());
+        if (res && res.ok && Array.isArray(res.profiles)) {
+          res.profiles.forEach(function (profile) {
+            const code = profile && profile.code ? String(profile.code).trim() : '';
+            if (/^\d{10}$/.test(code)) {
+              const fullName = typeof profile.fullName === 'string' ? profile.fullName.trim() : '';
+              const opt = document.createElement('option');
+              opt.value = code;
+              opt.textContent = fullName ? (code + ' - ' + fullName) : code;
+              sel.appendChild(opt);
+            }
+          });
+        }
+      } catch (e) {}
+    }
+    if (prevVal && Array.from(sel.options).some(function (o) { return o.value === prevVal; })) {
+      sel.value = prevVal;
+    } else {
+      sel.value = '';
+    }
+  }
+
+  function removeEduRecentCodeLocal(codeRaw) {
+    const code = String(codeRaw || '').replace(/\D/g, '').trim();
+    if (!/^\d{10}$/.test(code)) return;
+    try {
+      const list = loadEduRecentCodes().filter(function (entry) { return entry.code !== code; });
+      localStorage.setItem(EDU_RECENT_CODES_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function initPrivacyAndAccountSection() {
+    const settingsView = el('settingsView');
+    if (!settingsView) return;
+    const L = PRIVACY_DELETE_I18N[CURRENT_LANG] || PRIVACY_DELETE_I18N.tr;
+    const anchorBox = el('feedbackToggleBtn')
+      ? el('feedbackToggleBtn').closest('.info-box')
+      : (el('resetProgressBtn') ? el('resetProgressBtn').closest('.info-box') : null);
+
+    if (!el('privacyPolicyBox')) {
+      const pBox = document.createElement('div');
+      pBox.id = 'privacyPolicyBox';
+      pBox.className = 'info-box privacy-policy-box';
+      const localUrl = ASSET_BASE + 'privacy.html?lang=' + encodeURIComponent(CURRENT_LANG);
+      pBox.innerHTML =
+        '<span class="setting-label">' + escapeHtml(L.privacyTitle) + '</span>' +
+        '<p>' + escapeHtml(L.privacyDesc) + '</p>' +
+        '<a id="privacyPolicyLinkBtn" class="btn-secondary privacy-link-btn" href="' + escapeHtml(localUrl) + '">' +
+          '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>' +
+          '</svg>' +
+          '<span>' + escapeHtml(L.privacyBtn) + '</span>' +
+        '</a>' +
+        '<a id="privacyPolicyWebLink" class="privacy-policy-web-link" href="https://namazbecerisi.com.tr/privacy.html" target="_blank" rel="noopener noreferrer">' + escapeHtml(L.privacyWebLabel) + '</a>';
+      if (anchorBox && anchorBox.parentNode) {
+        anchorBox.parentNode.insertBefore(pBox, anchorBox.nextSibling);
+      } else {
+        settingsView.appendChild(pBox);
+      }
+    }
+
+    if (!el('cloudDeleteBox')) {
+      const dBox = document.createElement('div');
+      dBox.id = 'cloudDeleteBox';
+      dBox.className = 'info-box cloud-delete-box';
+      dBox.innerHTML =
+        '<button id="cloudDeleteToggleBtn" class="cloud-delete-toggle-btn" type="button" aria-expanded="false" aria-controls="cloudDeleteBody">' +
+          '<span class="cloud-delete-toggle-main">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<polyline points="3 6 5 6 21 6"></polyline>' +
+              '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>' +
+              '<path d="M10 11v6"></path><path d="M14 11v6"></path>' +
+              '<path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>' +
+            '</svg>' +
+            '<span>' + escapeHtml(L.delTitle) + '</span>' +
+          '</span>' +
+          '<svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polyline points="6 9 12 15 18 9"></polyline>' +
+          '</svg>' +
+        '</button>' +
+        '<div id="cloudDeleteBody" class="feedback-collapse" aria-hidden="true">' +
+          '<div class="feedback-collapse-inner">' +
+            '<div class="cloud-delete-warning">' + escapeHtml(L.delWarning) + '</div>' +
+            '<div class="form-grid">' +
+              '<div class="form-field">' +
+                '<label class="form-label" for="cloudDeleteProfileSelect">' + escapeHtml(L.delSelectLabel) + '</label>' +
+                '<select id="cloudDeleteProfileSelect" class="form-select"></select>' +
+              '</div>' +
+              '<div class="form-field">' +
+                '<label class="form-label" for="cloudDeleteCodeInput">' + escapeHtml(L.delCodeLabel) + '</label>' +
+                '<input id="cloudDeleteCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="' + escapeHtml(L.delCodePlaceholder) + '">' +
+              '</div>' +
+            '</div>' +
+            '<label class="cloud-delete-check-row">' +
+              '<input id="cloudDeleteConfirmCheck" type="checkbox">' +
+              '<span>' + escapeHtml(L.delCheckLabel) + '</span>' +
+            '</label>' +
+            '<button id="cloudDeleteStartBtn" class="btn-danger-solid" type="button">' + escapeHtml(L.delStartBtn) + '</button>' +
+            '<div id="cloudDeleteConfirmBox" class="cloud-delete-confirm-box hidden" role="alertdialog" aria-live="polite">' +
+              '<div id="cloudDeleteConfirmText" class="cloud-delete-confirm-text"></div>' +
+              '<div class="cloud-delete-confirm-actions">' +
+                '<button id="cloudDeleteConfirmNoBtn" class="btn-secondary" type="button">' + escapeHtml(L.delConfirmNo) + '</button>' +
+                '<button id="cloudDeleteConfirmYesBtn" class="btn-danger-solid" type="button">' + escapeHtml(L.delConfirmYes) + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="cloudDeleteError" class="error-toast" aria-live="polite"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div id="cloudDeleteStatus" class="status-toast" aria-live="polite"></div>';
+      const pRef = el('privacyPolicyBox');
+      if (pRef && pRef.parentNode) {
+        pRef.parentNode.insertBefore(dBox, pRef.nextSibling);
+      } else {
+        settingsView.appendChild(dBox);
+      }
+    }
+
+    const webLink = el('privacyPolicyWebLink');
+    if (webLink) {
+      webLink.addEventListener('click', function (ev) {
+        if (window.NamazAndroid && typeof window.NamazAndroid.openExternalUrl === 'function') {
+          ev.preventDefault();
+          try { window.NamazAndroid.openExternalUrl('https://namazbecerisi.com.tr/privacy.html'); } catch (e) {}
+        }
+      });
+    }
+
+    const toggleBtn = el('cloudDeleteToggleBtn');
+    const bodyEl = el('cloudDeleteBody');
+    const profSel = el('cloudDeleteProfileSelect');
+    const codeInput = el('cloudDeleteCodeInput');
+    const confirmCheck = el('cloudDeleteConfirmCheck');
+    const startBtn = el('cloudDeleteStartBtn');
+    const confirmBox = el('cloudDeleteConfirmBox');
+    const confirmText = el('cloudDeleteConfirmText');
+    const yesBtn = el('cloudDeleteConfirmYesBtn');
+    const noBtn = el('cloudDeleteConfirmNoBtn');
+    const errEl = el('cloudDeleteError');
+    const statusEl = el('cloudDeleteStatus');
+    if (!toggleBtn || !bodyEl || !codeInput || !confirmCheck || !startBtn || !confirmBox || !yesBtn || !noBtn) return;
+
+    refreshCloudDeleteProfiles();
+
+    function setDelOpen(open) {
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      bodyEl.classList.toggle('is-open', open);
+      bodyEl.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) {
+        refreshCloudDeleteProfiles();
+      } else {
+        confirmBox.classList.add('hidden');
+      }
+    }
+
+    toggleBtn.addEventListener('click', function () {
+      const nextOpen = toggleBtn.getAttribute('aria-expanded') !== 'true';
+      if (nextOpen && errEl) errEl.textContent = '';
+      if (nextOpen && statusEl) statusEl.textContent = '';
+      setDelOpen(nextOpen);
+    });
+
+    if (profSel) {
+      profSel.addEventListener('change', function () {
+        if (profSel.value) codeInput.value = profSel.value;
+        confirmBox.classList.add('hidden');
+        if (errEl) errEl.textContent = '';
+      });
+    }
+
+    codeInput.addEventListener('input', function () {
+      const digits = codeInput.value.replace(/\D/g, '').slice(0, 10);
+      if (codeInput.value !== digits) codeInput.value = digits;
+      if (profSel) {
+        profSel.value = Array.from(profSel.options).some(function (o) { return o.value === digits; }) ? digits : '';
+      }
+      confirmBox.classList.add('hidden');
+      if (errEl) errEl.textContent = '';
+    });
+
+    startBtn.addEventListener('click', function () {
+      if (errEl) errEl.textContent = '';
+      if (statusEl) statusEl.textContent = '';
+      const code = (codeInput.value || '').replace(/\D/g, '').trim();
+      if (!/^\d{10}$/.test(code)) {
+        if (errEl) errEl.textContent = L.delErrCode;
+        try { codeInput.focus(); } catch (e) {}
+        return;
+      }
+      if (!confirmCheck.checked) {
+        if (errEl) errEl.textContent = L.delErrCheck;
+        try { confirmCheck.focus(); } catch (e) {}
+        return;
+      }
+      if (confirmText) confirmText.textContent = fmt(L.delConfirmTpl, { code: code });
+      confirmBox.classList.remove('hidden');
+    });
+
+    noBtn.addEventListener('click', function () {
+      confirmBox.classList.add('hidden');
+    });
+
+    yesBtn.addEventListener('click', async function () {
+      const code = (codeInput.value || '').replace(/\D/g, '').trim();
+      if (!/^\d{10}$/.test(code) || !confirmCheck.checked) {
+        confirmBox.classList.add('hidden');
+        return;
+      }
+      if (!window.NamazAndroid || typeof window.NamazAndroid.deleteCloudProfilePermanentlyAsync !== 'function') {
+        if (errEl) errEl.textContent = L.delErrOffline;
+        confirmBox.classList.add('hidden');
+        return;
+      }
+      if (errEl) errEl.textContent = '';
+      if (statusEl) statusEl.textContent = L.delDeleting;
+      startBtn.disabled = true;
+      yesBtn.disabled = true;
+      noBtn.disabled = true;
+      codeInput.disabled = true;
+      if (profSel) profSel.disabled = true;
+      confirmCheck.disabled = true;
+      try {
+        const res = await callAndroidAsync('deleteCloudProfilePermanentlyAsync', [code], null, null);
+        if (res && res.ok) {
+          removeEduRecentCodeLocal(code);
+          if (typeof kayitState !== 'undefined' && kayitState && kayitState.activeUserCode === code) {
+            kayitState.activeUserCode = '';
+            kayitState.activeUserLabel = '';
+            kayitState.report = null;
+            kayitState.selectedKey = '';
+            const card = el('kayitReportCard');
+            if (card) card.classList.add('hidden');
+          }
+          populateKayitCodeSelector();
+          refreshCloudDeleteProfiles();
+          codeInput.value = '';
+          if (profSel) profSel.value = '';
+          confirmCheck.checked = false;
+          confirmBox.classList.add('hidden');
+          setDelOpen(false);
+          if (statusEl) {
+            statusEl.textContent = res.profileExistedInCloud
+              ? fmt(L.delDoneCloudTpl, { code: code, n: Number(res.deletedRecordsCount || 0) })
+              : fmt(L.delDoneNotFoundTpl, { code: code });
+          }
+        } else {
+          if (statusEl) statusEl.textContent = '';
+          confirmBox.classList.add('hidden');
+          const errCode = res ? res.error : '';
+          if (errEl) {
+            if (errCode === 'INVALID_CODE_FORMAT') errEl.textContent = L.delErrCode;
+            else if (errCode === 'CLOUD_UNAVAILABLE' || errCode === 'CLOUD_TIMEOUT') errEl.textContent = L.delErrOffline;
+            else if (errCode === 'CLOUD_PERMISSION_DENIED') errEl.textContent = L.delErrPerm;
+            else errEl.textContent = L.delErrGeneric;
+          }
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = '';
+        confirmBox.classList.add('hidden');
+        if (errEl) errEl.textContent = L.delErrGeneric;
+      } finally {
+        startBtn.disabled = false;
+        yesBtn.disabled = false;
+        noBtn.disabled = false;
+        codeInput.disabled = false;
+        if (profSel) profSel.disabled = false;
+        confirmCheck.disabled = false;
+      }
+    });
+  }
+
   function renderLanguageSelector() {
     const langRow = el('langRow');
     if (!langRow) return;
@@ -2170,7 +3057,7 @@
   function resolveLanguageTargetFile(langCode) {
     const entry = SUPPORTED_LANGUAGES.find(function (l) { return l.code === langCode; });
     if (!entry) return null;
-    return entry.file;
+    return IS_ROOT_PAGE ? entry.rootFile : entry.subFile;
   }
 
   const PREFERRED_LANG_KEY = 'namaz_preferred_lang';
@@ -2371,8 +3258,12 @@
       showView('settingsView');
       appState.prevView = (nav.prevView && nav.prevView !== 'settingsView') ? nav.prevView : 'homeView';
       return true;
-    } else if (nav.view === 'rekatView' && appState.selectedVakit) {
-      showView('rekatView');
+    } else if (nav.view === 'rekatView') {
+      if (appState.selectedVakit && VAKITLER[appState.selectedVakit]) {
+        openVakit(appState.selectedVakit);
+      } else {
+        showView('homeView');
+      }
       return true;
     } else if (nav.view === 'homeView') {
       showView('homeView');
@@ -2433,6 +3324,8 @@
   } catch (e) {}
 
   function getCountryLabel(code, fallbackEn, fallbackTr) {
+    if (CURRENT_LANG === 'tr' && fallbackTr) return fallbackTr;
+    if (CURRENT_LANG === 'en' && fallbackEn) return fallbackEn;
     if (regionNames && code && /^[A-Z]{2}$/i.test(code)) {
       try {
         const localized = regionNames.of(code.toUpperCase());
@@ -2602,6 +3495,8 @@
     } catch (e) {}
   }
 
+  let __onlineSearchSeq = 0;
+
   function runOnlineLocationSearch() {
     const UI = I18N.ui || {};
     const input = el('vakitSearchInput');
@@ -2612,15 +3507,14 @@
       if (statusEl) statusEl.textContent = UI.searchMinChars;
       return;
     }
-    if (!window.NamazAndroid) return;
-    const hasAsync = typeof window.NamazAndroid.searchOnlineLocationsAsync === 'function';
-    const hasSync = typeof window.NamazAndroid.searchOnlineLocations === 'function';
-    if (!hasAsync && !hasSync) return;
+    if (!window.NamazAndroid || typeof window.NamazAndroid.searchOnlineLocationsAsync !== 'function') return;
 
+    const mySeq = ++__onlineSearchSeq;
     if (statusEl) statusEl.textContent = UI.searchingOnline;
     if (resultsEl) resultsEl.classList.add('hidden');
 
     function handleOnlineResponse(raw) {
+      if (mySeq !== __onlineSearchSeq) return;
       try {
         const res = typeof raw === 'string' ? JSON.parse(raw) : raw;
         if (res && res.ok && Array.isArray(res.results) && res.results.length) {
@@ -2634,20 +3528,25 @@
       }
     }
 
-    if (hasAsync) {
-      window.NamazAndroid.searchOnlineLocationsAsync(q, CURRENT_LANG)
+    if (window.NamazAndroid.__isWebBridge === true) {
+      try {
+        const maybePromise = window.NamazAndroid.searchOnlineLocationsAsync(q, CURRENT_LANG);
+        if (maybePromise && typeof maybePromise.then === 'function') {
+          maybePromise.then(handleOnlineResponse).catch(function () {
+            if (mySeq === __onlineSearchSeq && statusEl) statusEl.textContent = UI.searchError;
+          });
+        } else {
+          handleOnlineResponse(maybePromise);
+        }
+      } catch (e) {
+        if (mySeq === __onlineSearchSeq && statusEl) statusEl.textContent = UI.searchError;
+      }
+    } else {
+      callAndroidAsync('searchOnlineLocationsAsync', [q, CURRENT_LANG], null, null, 20000)
         .then(handleOnlineResponse)
         .catch(function () {
-          if (statusEl) statusEl.textContent = UI.searchError;
+          if (mySeq === __onlineSearchSeq && statusEl) statusEl.textContent = UI.searchError;
         });
-    } else {
-      setTimeout(function () {
-        try {
-          handleOnlineResponse(window.NamazAndroid.searchOnlineLocations(q, CURRENT_LANG));
-        } catch (e) {
-          if (statusEl) statusEl.textContent = UI.searchError;
-        }
-      }, 25);
     }
   }
 
@@ -2731,6 +3630,12 @@
     const UI = I18N.ui || {};
     const TR = I18N.timeRows || {};
     if (!loc || !times) return;
+    if (loc.tz || times.timeZoneId) {
+      __kayitSelectedTz = String(times.timeZoneId || loc.tz || '');
+      if (appState.currentView === 'namazKayitView') {
+        syncKayitClockInputsToDeviceNow(true);
+      }
+    }
     const methodCode = times.calcMethod || loc.calcMethod || 'DIYANET';
     const methodLabel = METHOD_SHORT[methodCode] || methodCode;
     const tzPill = el('vakitTzPill');
@@ -2823,93 +3728,48 @@
 
   const SCORING_RULES_I18N = {
     tr: {
-      noActiveVakit: 'Şu an aktif bir namaz vakti içinde değilsiniz; yalnızca vakti giren namaz kaydedilebilir.',
-      activeRuleTpl: 'Aktif vakit: {vakit}. Yalnızca vakti giren namaz puanlanır (İlk 30 dk: 100 · 31–60 dk: 80 · 60 dk+: 50 puan); geçmiş veya gelecek vakitler kaydedilmez.',
-      yatsiUntilFajr: 'Yatsı vakti ertesi gün Sabah (İmsak) vaktine kadar açıktır.',
       errExpired: 'Bu namazın vakti geçmiştir; yalnızca içinde bulunulan aktif vakit kaydedilebilir.'
     },
     en: {
-      noActiveVakit: 'You are not currently inside an active prayer time; only the current prayer can be recorded.',
-      activeRuleTpl: 'Active prayer: {vakit}. Only on-time prayers earn points (0–30 min: 100 · 31–60 min: 80 · 60+ min: 50 pts); past or future prayers are not accepted.',
-      yatsiUntilFajr: 'Isha remains open until the next day\'s Fajr time.',
       errExpired: 'This prayer time has already passed; only the current active prayer can be recorded.'
     },
     ru: {
-      noActiveVakit: 'Сейчас нет активного времени намаза; можно записать только текущий наступивший намаз.',
-      activeRuleTpl: 'Текущий намаз: {vakit}. Баллы начисляются только в своё время (0–30 мин: 100 · 31–60 мин: 80 · 60+ мин: 50); прошедшие и будущие намазы не принимаются.',
-      yatsiUntilFajr: 'Время ночного намаза (Иша) открыто до наступления утреннего (Фаджр) следующего дня.',
       errExpired: 'Время этого намаза уже прошло; можно записать только текущий активный намаз.'
     },
     ar: {
-      noActiveVakit: 'لا يوجد وقت صلاة نشط حاليًا؛ لا يمكن تسجيل إلا الصلاة التي دخل وقتها.',
-      activeRuleTpl: 'الوقت النشط: {vakit}. تُحتسب النقاط للصلاة في وقتها فقط (أول 30 د: 100 · 31–60 د: 80 · بعد 60 د: 50 نقطة)؛ لا تُقبل الصلوات الفائتة أو القادمة.',
-      yatsiUntilFajr: 'يمتد وقت صلاة العشاء حتى دخول وقت الفجر في اليوم التالي.',
       errExpired: 'انتهى وقت هذه الصلاة؛ يمكن تسجيل الوقت النشط الحالي فقط.'
     },
     de: {
-      noActiveVakit: 'Derzeit liegt keine aktive Gebetszeit vor; es kann nur das aktuelle Gebet erfasst werden.',
-      activeRuleTpl: 'Aktive Gebetszeit: {vakit}. Punkte gibt es nur innerhalb der Gebetszeit (0–30 Min.: 100 · 31–60 Min.: 80 · ab 60 Min.: 50 Punkte); vergangene oder zukünftige Gebete werden nicht akzeptiert.',
-      yatsiUntilFajr: 'Die Ischa-Zeit bleibt bis zum Beginn der Fadschr-Zeit am nächsten Tag offen.',
       errExpired: 'Diese Gebetszeit ist bereits abgelaufen; es kann nur das aktuell aktive Gebet gespeichert werden.'
     },
     fr: {
-      noActiveVakit: 'Aucun horaire de prière actif pour le moment ; seule la prière en cours peut être enregistrée.',
-      activeRuleTpl: 'Prière active : {vakit}. Seules les prières accomplies dans leur horaire rapportent des points (0–30 min : 100 · 31–60 min : 80 · 60+ min : 50 pts) ; les prières passées ou futures ne sont pas acceptées.',
-      yatsiUntilFajr: 'La prière d\'Isha reste ouverte jusqu\'à l\'entrée du Fajr du lendemain.',
       errExpired: 'L\'horaire de cette prière est dépassé ; seule la prière actuellement active peut être enregistrée.'
     },
     es: {
-      noActiveVakit: 'Actualmente no hay un horario de oración activo; solo se puede registrar la oración en curso.',
-      activeRuleTpl: 'Oración activa: {vakit}. Solo puntúan las oraciones en su horario (0–30 min: 100 · 31–60 min: 80 · 60+ min: 50 pts); no se admiten oraciones pasadas ni futuras.',
-      yatsiUntilFajr: 'La oración de Isha permanece abierta hasta el inicio del Fayr del día siguiente.',
       errExpired: 'El horario de esta oración ya ha finalizado; solo se puede registrar la oración activa actual.'
     },
     pt: {
-      noActiveVakit: 'No momento não há um horário de oração ativo; somente a oração atual pode ser registrada.',
-      activeRuleTpl: 'Oração ativa: {vakit}. Somente orações no horário pontuam (0–30 min: 100 · 31–60 min: 80 · 60+ min: 50 pts); orações passadas ou futuras não são aceitas.',
-      yatsiUntilFajr: 'A oração de Isha permanece aberta até o início do Fajr do dia seguinte.',
       errExpired: 'O horário desta oração já passou; apenas a oração ativa no momento pode ser registrada.'
     },
     zh: {
-      noActiveVakit: '当前不在礼拜有效时段内，仅可记录当前已进入时段的礼拜。',
-      activeRuleTpl: '当前时段：{vakit}。仅按时礼拜计分（前30分钟：100分 · 31-60分钟：80分 · 60分钟后：50分）；不接受已过或未到时段的礼拜。',
-      yatsiUntilFajr: '宵礼有效时段持续至次日晨礼开始前。',
       errExpired: '该礼拜时段已过，仅可记录当前进行中的礼拜。'
     },
     ku: {
-      noActiveVakit: 'Niha dema tu nimêjekê ne çalak e; tenê nimêja ku dema wê hatiye dikare were tomarkirin.',
-      activeRuleTpl: 'Dema çalak: {vakit}. Tenê nimêja di dema xwe de xal digire (0–30 dq: 100 · 31–60 dq: 80 · 60+ dq: 50 xal); demên borî an bê nayên qebûlkirin.',
-      yatsiUntilFajr: 'Dema nimêja Eşa heta destpêka dema Sibehê ya roja din vekirî ye.',
       errExpired: 'Dema vê nimêjê derbas bûye; tenê nimêja çalak a niha dikare were tomarkirin.'
     },
     hi: {
-      noActiveVakit: 'इस समय कोई सक्रिय नमाज़ का समय नहीं है; केवल वर्तमान सक्रिय नमाज़ ही दर्ज की जा सकती है।',
-      activeRuleTpl: 'सक्रिय समय: {vakit}। केवल समय पर पढ़ी गई नमाज़ को अंक मिलते हैं (0–30 मि.: 100 · 31–60 मि.: 80 · 60+ मि.: 50 अंक); बीती या आगामी नमाज़ स्वीकार नहीं है।',
-      yatsiUntilFajr: 'ईशा का समय अगले दिन फ़ज्र शुरू होने तक खुला रहता है।',
       errExpired: 'इस नमाज़ का समय समाप्त हो चुका है; केवल वर्तमान सक्रिय नमाज़ ही दर्ज की जा सकती है।'
     },
     ur: {
-      noActiveVakit: 'اس وقت کوئی فعال نماز کا وقت نہیں ہے؛ صرف موجودہ وقت کی نماز ہی درج کی جا سکتی ہے۔',
-      activeRuleTpl: 'فعال وقت: {vakit}۔ صرف وقت پر ادا کی گئی نماز پر پوائنٹس ملتے ہیں (0–30 منٹ: 100 · 31–60 منٹ: 80 · 60+ منٹ: 50 پوائنٹس)؛ گزشتہ یا آئندہ اوقات قابل قبول نہیں۔',
-      yatsiUntilFajr: 'عشاء کا وقت اگلے دن فجر شروع ہونے تک کھلا رہتا ہے۔',
       errExpired: 'اس نماز کا وقت گزر چکا ہے؛ صرف موجودہ فعال نماز ہی درج کی جا سکتی ہے۔'
     },
     bn: {
-      noActiveVakit: 'বর্তমানে কোনো সক্রিয় নামাজের ওয়াক্ত চলছে না; শুধুমাত্র চলমান ওয়াক্তের নামাজই সংরক্ষণ করা যাবে।',
-      activeRuleTpl: 'সক্রিয় ওয়াক্ত: {vakit}। শুধুমাত্র ওয়াক্তের মধ্যে আদায় করা নামাজে পয়েন্ট দেওয়া হয় (০–৩০ মি.: 100 · ৩১–৬০ মি.: 80 · ৬০+ মি.: 50 পয়েন্ট); অতীত বা ভবিষ্যতের ওয়াক্ত গ্রহণযোগ্য নয়।',
-      yatsiUntilFajr: 'এশার ওয়াক্ত পরদিন ফজর শুরু হওয়া পর্যন্ত খোলা থাকে।',
       errExpired: 'এই নামাজের ওয়াক্ত শেষ হয়ে গেছে; শুধুমাত্র বর্তমান সক্রিয় ওয়াক্তই সংরক্ষণ করা যাবে।'
     },
     id: {
-      noActiveVakit: 'Saat ini belum masuk waktu salat aktif; hanya salat pada waktu berjalan yang dapat dicatat.',
-      activeRuleTpl: 'Waktu aktif: {vakit}. Poin hanya diberikan untuk salat tepat pada waktunya (0–30 mnt: 100 · 31–60 mnt: 80 · 60+ mnt: 50 poin); waktu lampau atau mendatang tidak diterima.',
-      yatsiUntilFajr: 'Waktu Isya tetap terbuka hingga masuk waktu Subuh hari berikutnya.',
       errExpired: 'Waktu salat ini telah berlalu; hanya waktu salat aktif saat ini yang dapat dicatat.'
     },
     ko: {
-      noActiveVakit: '현재 활성화된 예배 시간이 아닙니다. 현재 진행 중인 예배만 기록할 수 있습니다.',
-      activeRuleTpl: '현재 예배: {vakit}. 제시간 예배에만 점수가 부여됩니다 (0~30분: 100 · 31~60분: 80 · 60분+: 50점). 지난 시간이나 미래 시간은 기록되지 않습니다.',
-      yatsiUntilFajr: '이샤 예배 시간은 다음 날 파즈르(새벽) 시작 전까지 계속 열려 있습니다.',
       errExpired: '이 예배의 시간이 지났습니다. 현재 활성화된 예배만 기록할 수 있습니다.'
     }
   };
@@ -3020,9 +3880,9 @@
       modal.setAttribute('aria-modal', 'true');
       modal.style.cssText = 'position:fixed;inset:0;z-index:10010;background:rgba(15,23,42,0.58);display:flex;align-items:center;justify-content:center;padding:16px;';
       modal.innerHTML =
-        '<div style="width:100%;max-width:400px;background:var(--surface,#fff);color:var(--on-surface,#1d1d1f);border-radius:16px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,0.28);display:flex;flex-direction:column;gap:12px;">' +
+        '<div style="width:100%;max-width:400px;background:var(--background,#fbfbfd);color:var(--on-surface,#1d1d1f);border:1px solid var(--outline-variant,rgba(0,0,0,0.12));border-radius:16px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,0.28);display:flex;flex-direction:column;gap:12px;">' +
           '<h3 id="regRepeatWarnTitle" style="margin:0;font-size:1.08rem;font-weight:700;">' + escapeHtml(W.title) + '</h3>' +
-          '<p id="regRepeatWarnMsg" style="margin:0;font-size:0.95rem;line-height:1.5;color:var(--on-surface-variant,#475569);">' + escapeHtml(W.message) + '</p>' +
+          '<p id="regRepeatWarnMsg" style="margin:0;font-size:0.95rem;line-height:1.5;color:var(--on-surface-variant,#6e6e73);">' + escapeHtml(W.message) + '</p>' +
           '<div style="display:flex;justify-content:flex-end;margin-top:4px;">' +
             '<button id="regRepeatWarnOkBtn" type="button" class="btn-primary" style="min-width:110px;">' + escapeHtml(W.okBtn) + '</button>' +
           '</div>' +
@@ -3221,8 +4081,260 @@
   function clearKayitRecordFeedback() {
     const rs = el('kayitRecordStatus');
     const re = el('kayitRecordError');
-    if (rs) rs.textContent = '';
+    if (rs) {
+      rs.textContent = '';
+      rs.classList.remove('is-save-confirm');
+    }
     if (re) re.textContent = '';
+  }
+
+  const KAYIT_UX_I18N = {
+    tr: {
+      autoClockNote: 'Tarih ve saat seçili konumun saat dilimine göre otomatik belirlenir.',
+      targetPrefix: 'Kayıt yapılacak profil:',
+      targetEmpty: 'Kayıt için yukarıdan profil seçin veya aşağıdan yeni profil oluşturun.',
+      savedToastCloudTpl: '+{score} puan kaydedildi · {vakit}',
+      savedToastLocalTpl: '+{score} puan yerelde kaydedildi · {vakit}'
+    },
+    en: {
+      autoClockNote: 'Date and time are set automatically from your selected location\'s time zone.',
+      targetPrefix: 'Logging for:',
+      targetEmpty: 'Select a profile above or create a new profile below to log.',
+      savedToastCloudTpl: '+{score} pts saved · {vakit}',
+      savedToastLocalTpl: '+{score} pts saved locally · {vakit}'
+    },
+    ru: {
+      autoClockNote: 'Дата и время устанавливаются автоматически по часовому поясу выбранного местоположения.',
+      targetPrefix: 'Запись для профиля:',
+      targetEmpty: 'Выберите профиль выше или создайте новый профиль ниже.',
+      savedToastCloudTpl: '+{score} б. сохранено · {vakit}',
+      savedToastLocalTpl: '+{score} б. сохранено локально · {vakit}'
+    },
+    ar: {
+      autoClockNote: 'يتم ضبط التاريخ والوقت تلقائيًا حسب المنطقة الزمنية للموقع المحدد.',
+      targetPrefix: 'التسجيل للملف الشخصي:',
+      targetEmpty: 'اختر ملفًا شخصيًا من الأعلى أو أنشئ ملفًا جديدًا من الأسفل.',
+      savedToastCloudTpl: 'تم حفظ +{score} نقطة · {vakit}',
+      savedToastLocalTpl: 'تم حفظ +{score} نقطة محليًا · {vakit}'
+    },
+    de: {
+      autoClockNote: 'Datum und Uhrzeit werden automatisch anhand der Zeitzone Ihres Standorts festgelegt.',
+      targetPrefix: 'Speichern für Profil:',
+      targetEmpty: 'Wählen Sie oben ein Profil aus oder erstellen Sie unten ein neues Profil.',
+      savedToastCloudTpl: '+{score} Pkt. gespeichert · {vakit}',
+      savedToastLocalTpl: '+{score} Pkt. lokal gespeichert · {vakit}'
+    },
+    fr: {
+      autoClockNote: 'La date et l\'heure sont définies automatiquement selon le fuseau horaire du lieu choisi.',
+      targetPrefix: 'Enregistrement pour :',
+      targetEmpty: 'Sélectionnez un profil ci-dessus ou créez un nouveau profil ci-dessous.',
+      savedToastCloudTpl: '+{score} pts enregistrés · {vakit}',
+      savedToastLocalTpl: '+{score} pts enregistrés localement · {vakit}'
+    },
+    es: {
+      autoClockNote: 'La fecha y la hora se ajustan automáticamente según la zona horaria de tu ubicación.',
+      targetPrefix: 'Registrando para:',
+      targetEmpty: 'Selecciona un perfil arriba o crea un perfil nuevo abajo.',
+      savedToastCloudTpl: '+{score} pts guardados · {vakit}',
+      savedToastLocalTpl: '+{score} pts guardados localmente · {vakit}'
+    },
+    pt: {
+      autoClockNote: 'A data e a hora são definidas automaticamente pelo fuso horário do local selecionado.',
+      targetPrefix: 'Registrando para:',
+      targetEmpty: 'Selecione um perfil acima ou crie um novo perfil abaixo.',
+      savedToastCloudTpl: '+{score} pts salvos · {vakit}',
+      savedToastLocalTpl: '+{score} pts salvos localmente · {vakit}'
+    },
+    zh: {
+      autoClockNote: '日期和时间将根据所选地点的时区自动设定。',
+      targetPrefix: '当前记录用户：',
+      targetEmpty: '请先在上方选择用户，或在下方创建新用户。',
+      savedToastCloudTpl: '已保存 +{score} 分 · {vakit}',
+      savedToastLocalTpl: '已在本地保存 +{score} 分 · {vakit}'
+    },
+    ku: {
+      autoClockNote: 'Dîrok û saet li gorî herêma demê ya cihê bijartî bixweber tên diyarkirin.',
+      targetPrefix: 'Tomarkirin ji bo:',
+      targetEmpty: 'Ji jor profîlekê hilbijêrin an li jêr profîleke nû biafirînin.',
+      savedToastCloudTpl: '+{score} puan hatin tomarkirin · {vakit}',
+      savedToastLocalTpl: '+{score} puan li herêmî hatin tomarkirin · {vakit}'
+    },
+    hi: {
+      autoClockNote: 'तारीख और समय आपके चुने हुए स्थान के समय क्षेत्र के अनुसार स्वतः सेट होते हैं।',
+      targetPrefix: 'इसके लिए दर्ज किया जा रहा है:',
+      targetEmpty: 'ऊपर से प्रोफ़ाइल चुनें या नीचे नई प्रोफ़ाइल बनाएँ।',
+      savedToastCloudTpl: '+{score} अंक सहेजे गए · {vakit}',
+      savedToastLocalTpl: '+{score} अंक स्थानीय रूप से सहेजे गए · {vakit}'
+    },
+    ur: {
+      autoClockNote: 'تاریخ اور وقت آپ کے منتخب کردہ مقام کے ٹائم زون کے مطابق خودکار طور پر مقرر ہوتے ہیں۔',
+      targetPrefix: 'ریکارڈ اس پروفائل کے لیے:',
+      targetEmpty: 'اوپر سے پروفائل منتخب کریں یا نیچے نئی پروفائل بنائیں۔',
+      savedToastCloudTpl: '+{score} پوائنٹس محفوظ ہو گئے · {vakit}',
+      savedToastLocalTpl: '+{score} پوائنٹس مقامی طور پر محفوظ ہو گئے · {vakit}'
+    },
+    bn: {
+      autoClockNote: 'তারিখ ও সময় আপনার নির্বাচিত স্থানের টাইম জোন অনুযায়ী স্বয়ংক্রিয়ভাবে নির্ধারিত হয়।',
+      targetPrefix: 'যে প্রোফাইলের জন্য সংরক্ষণ:',
+      targetEmpty: 'উপর থেকে প্রোফাইল নির্বাচন করুন অথবা নিচে নতুন প্রোফাইল তৈরি করুন।',
+      savedToastCloudTpl: '+{score} পয়েন্ট সংরক্ষিত · {vakit}',
+      savedToastLocalTpl: '+{score} পয়েন্ট স্থানীয়ভাবে সংরক্ষিত · {vakit}'
+    },
+    id: {
+      autoClockNote: 'Tanggal dan waktu diatur otomatis sesuai zona waktu lokasi pilihan Anda.',
+      targetPrefix: 'Mencatat untuk:',
+      targetEmpty: 'Pilih profil di atas atau buat profil baru di bawah.',
+      savedToastCloudTpl: '+{score} poin tersimpan · {vakit}',
+      savedToastLocalTpl: '+{score} poin tersimpan lokal · {vakit}'
+    },
+    ko: {
+      autoClockNote: '날짜와 시간은 선택한 위치의 시간대에 따라 자동으로 설정됩니다.',
+      targetPrefix: '기록할 프로필:',
+      targetEmpty: '위에서 프로필을 선택하거나 아래에서 새 프로필을 만드세요.',
+      savedToastCloudTpl: '+{score}점 저장됨 · {vakit}',
+      savedToastLocalTpl: '+{score}점 로컬 저장됨 · {vakit}'
+    }
+  };
+
+  let __kayitToastTimer = null;
+
+  function getKayitUxText() {
+    return KAYIT_UX_I18N[CURRENT_LANG] || KAYIT_UX_I18N.tr;
+  }
+
+  function showKayitFloatingToast(message) {
+    if (!message) return;
+    let toast = el('kayitFloatingToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'kayitFloatingToast';
+      toast.className = 'kayit-floating-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      toast.addEventListener('click', function () {
+        toast.classList.remove('is-visible');
+        if (__kayitToastTimer) {
+          clearTimeout(__kayitToastTimer);
+          __kayitToastTimer = null;
+        }
+      });
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M20 6 9 17l-5-5"></path>' +
+      '</svg>' +
+      '<span>' + escapeHtml(message) + '</span>';
+    if (__kayitToastTimer) {
+      clearTimeout(__kayitToastTimer);
+      __kayitToastTimer = null;
+    }
+    void toast.offsetWidth;
+    toast.classList.add('is-visible');
+    __kayitToastTimer = setTimeout(function () {
+      toast.classList.remove('is-visible');
+      __kayitToastTimer = null;
+    }, 3800);
+  }
+
+  function updateKayitActiveTargetUi() {
+    const K = getKayitUxText();
+    const codeSel = el('kayitCodeSelect');
+    const banner = el('kayitActiveProfileBanner');
+    const saveBtn = el('kayitSaveBtn');
+    const val = codeSel ? codeSel.value.trim() : '';
+    const isSelected = /^\d{10}$/.test(val);
+    let displayName = '';
+    if (isSelected && codeSel) {
+      const selOpt = codeSel.options[codeSel.selectedIndex];
+      const rawText = selOpt ? String(selOpt.textContent || '').trim() : val;
+      const prefix = val + ' - ';
+      displayName = rawText.indexOf(prefix) === 0 ? rawText.slice(prefix.length).trim() : (rawText !== val ? rawText : '');
+    }
+    if (banner) {
+      if (isSelected) {
+        banner.classList.remove('is-empty');
+        banner.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<circle cx="12" cy="8" r="4"></circle>' +
+            '<path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"></path>' +
+          '</svg>' +
+          '<span>' + escapeHtml(K.targetPrefix) + '</span>' +
+          (displayName ? '<strong class="kayit-target-name">' + escapeHtml(displayName) + '</strong>' : '') +
+          '<span class="kayit-target-code">(' + escapeHtml(val) + ')</span>';
+      } else {
+        banner.classList.add('is-empty');
+        banner.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<circle cx="12" cy="12" r="9"></circle>' +
+            '<line x1="12" y1="8" x2="12" y2="12"></line>' +
+            '<circle cx="12" cy="16" r="0.6" fill="currentColor"></circle>' +
+          '</svg>' +
+          '<span>' + escapeHtml(K.targetEmpty) + '</span>';
+      }
+    }
+    if (saveBtn) {
+      if (!saveBtn.dataset.baseLabel) {
+        saveBtn.dataset.baseLabel = saveBtn.textContent.trim();
+      }
+      const base = saveBtn.dataset.baseLabel;
+      if (isSelected) {
+        saveBtn.textContent = displayName ? (base + ' — ' + displayName) : (base + ' (' + val + ')');
+      } else {
+        saveBtn.textContent = base;
+      }
+    }
+  }
+
+  function enhanceKayitScreenUx() {
+    if (el('kayitActiveProfileBanner')) return;
+    const K = getKayitUxText();
+    const lockSvg =
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<rect x="4" y="11" width="16" height="10" rx="2"></rect>' +
+        '<path d="M8 11V7a4 4 0 0 1 8 0v4"></path>' +
+      '</svg>';
+    ['kayitDateInput', 'kayitTimeInput'].forEach(function (id) {
+      const inp = el(id);
+      if (!inp || !inp.parentNode || (inp.parentNode.classList && inp.parentNode.classList.contains('kayit-locked-wrap'))) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'kayit-locked-wrap';
+      inp.parentNode.insertBefore(wrap, inp);
+      wrap.appendChild(inp);
+      const iconSpan = document.createElement('span');
+      iconSpan.className = 'kayit-lock-icon';
+      iconSpan.setAttribute('aria-hidden', 'true');
+      iconSpan.innerHTML = lockSvg;
+      wrap.appendChild(iconSpan);
+    });
+
+    const dateEl = el('kayitDateInput');
+    const twoColRow = dateEl ? dateEl.closest('.two-col-row') : null;
+    if (twoColRow && twoColRow.parentNode && !el('kayitAutoClockNote')) {
+      const note = document.createElement('div');
+      note.id = 'kayitAutoClockNote';
+      note.className = 'kayit-auto-clock-note';
+      note.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<circle cx="12" cy="12" r="9"></circle>' +
+          '<polyline points="12 7 12 12 15.5 14"></polyline>' +
+        '</svg>' +
+        '<span>' + escapeHtml(K.autoClockNote) + '</span>';
+      twoColRow.parentNode.insertBefore(note, twoColRow.nextSibling);
+    }
+
+    const saveBtn = el('kayitSaveBtn');
+    if (saveBtn && saveBtn.parentNode) {
+      if (!saveBtn.dataset.baseLabel) {
+        saveBtn.dataset.baseLabel = saveBtn.textContent.trim();
+      }
+      const banner = document.createElement('div');
+      banner.id = 'kayitActiveProfileBanner';
+      banner.className = 'kayit-target-banner is-empty';
+      banner.setAttribute('aria-live', 'polite');
+      saveBtn.parentNode.insertBefore(banner, saveBtn);
+    }
+    updateKayitActiveTargetUi();
   }
 
   function updateKayitUserDeleteButtonState() {
@@ -3247,6 +4359,7 @@
     kayitState.activeUserLabel = '';
     if (!codeSel) {
       updateKayitUserDeleteButtonState();
+      updateKayitActiveTargetUi();
       return;
     }
 
@@ -3277,6 +4390,8 @@
     codeSel.value = '';
     codeSel.selectedIndex = 0;
     updateKayitUserDeleteButtonState();
+    updateKayitActiveTargetUi();
+    if (typeof refreshCloudDeleteProfiles === 'function') refreshCloudDeleteProfiles();
   }
 
   function applyKayitEligibilityResult(elig) {
@@ -3284,12 +4399,23 @@
     if (!elig || !elig.ok) return;
     const vakitSel = el('kayitVakitSelect');
     const dInput = el('kayitDateInput');
-    const hintEl = el('kayitRuleHint');
 
+    if (elig.timeZoneId) {
+      __kayitSelectedTz = String(elig.timeZoneId);
+    }
+    const tInput = el('kayitTimeInput');
     if (dInput && elig.todayIso) {
       dInput.min = elig.todayIso;
       dInput.max = elig.todayIso;
       dInput.value = elig.todayIso;
+    }
+    if (tInput) {
+      const hm = (elig.nowTimeHm && /^\d{2}:\d{2}$/.test(String(elig.nowTimeHm)))
+        ? String(elig.nowTimeHm)
+        : formatTimeHmInTimeZone(new Date(), __kayitSelectedTz || getSelectedLocationTz());
+      tInput.readOnly = true;
+      tInput.disabled = true;
+      tInput.value = hm;
     }
 
     const allowed = Array.isArray(elig.allowedVakits) ? elig.allowedVakits : [];
@@ -3333,23 +4459,6 @@
         if (picked) vakitSel.value = picked;
       }
     }
-
-    if (hintEl) {
-      const R = SCORING_RULES_I18N[CURRENT_LANG] || SCORING_RULES_I18N.tr;
-      if (!allowed.length || !elig.currentVakit) {
-        hintEl.textContent = R.noActiveVakit;
-      } else {
-        let msg = fmt(R.activeRuleTpl, { vakit: VAKIT_LABELS[elig.currentVakit] || elig.currentVakit });
-        if (elig.currentVakit === 'yatsi' && R.yatsiUntilFajr) {
-          msg += ' ' + R.yatsiUntilFajr;
-        }
-        if (logged.length) {
-          const loggedLabels = logged.map(function (k) { return VAKIT_LABELS[k] || k; }).join(', ');
-          msg += fmt(UI.eligLoggedTodayTpl, { list: loggedLabels });
-        }
-        hintEl.textContent = msg;
-      }
-    }
   }
 
   async function refreshKayitEligibility() {
@@ -3375,6 +4484,20 @@
   }
 
   let __kayitTimeUserEdited = false;
+  let __kayitSelectedTz = '';
+
+  function getSelectedLocationTz() {
+    if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === 'function') {
+      try {
+        const loc = JSON.parse(window.NamazAndroid.getSelectedLocationJson());
+        if (loc && loc.tz) {
+          __kayitSelectedTz = String(loc.tz);
+          return __kayitSelectedTz;
+        }
+      } catch (e) {}
+    }
+    return __kayitSelectedTz || '';
+  }
 
   function getDeviceLocalDateIso(d) {
     const now = d || new Date();
@@ -3389,12 +4512,44 @@
       String(now.getMinutes()).padStart(2, '0');
   }
 
+  function formatDateIsoInTimeZone(d, tzId) {
+    const now = d || new Date();
+    if (tzId) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: tzId,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(now);
+        const y = parts.find(function (p) { return p.type === 'year'; });
+        const m = parts.find(function (p) { return p.type === 'month'; });
+        const day = parts.find(function (p) { return p.type === 'day'; });
+        if (y && m && day) return y.value + '-' + m.value + '-' + day.value;
+      } catch (e) {}
+    }
+    return getDeviceLocalDateIso(now);
+  }
+
+  function formatTimeHmInTimeZone(d, tzId) {
+    const now = d || new Date();
+    if (tzId) {
+      try {
+        let hm = formatTimeH23(now, tzId);
+        if (hm && hm.indexOf('24:') === 0) hm = '00:' + hm.slice(3);
+        if (hm && /^\d{2}:\d{2}$/.test(hm)) return hm;
+      } catch (e) {}
+    }
+    return getDeviceLocalTimeHm(now);
+  }
+
   function syncKayitClockInputsToDeviceNow(force) {
     const dInput = el('kayitDateInput');
     const tInput = el('kayitTimeInput');
     const now = new Date();
-    const iso = getDeviceLocalDateIso(now);
-    const hm = getDeviceLocalTimeHm(now);
+    const tz = getSelectedLocationTz();
+    const iso = formatDateIsoInTimeZone(now, tz);
+    const hm = formatTimeHmInTimeZone(now, tz);
     if (dInput) {
       dInput.readOnly = true;
       dInput.disabled = true;
@@ -3407,7 +4562,7 @@
       tInput.disabled = true;
       tInput.value = hm;
     }
-    return { dateIso: iso, timeHm: hm };
+    return { dateIso: iso, timeHm: hm, timeZoneId: tz };
   }
 
   function ensureKayitEligibilityWatcher() {
@@ -3452,14 +4607,13 @@
     if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === 'function') {
       try { loc = JSON.parse(window.NamazAndroid.getSelectedLocationJson()); } catch (e) {}
     }
-
-    const badge = el('kayitLocationBadge');
-    if (badge && loc) {
-      badge.textContent = fmt(UI.kayitLocBadgeTpl, { prov: loc.province, dist: loc.district, tz: loc.tz });
+    if (loc && loc.tz) {
+      __kayitSelectedTz = String(loc.tz);
     }
 
     __regRepeatWarnDismissed = false;
     syncKayitClockInputsToDeviceNow(true);
+    updateKayitActiveTargetUi();
 
     refreshKayitEligibility();
   }
@@ -3643,6 +4797,7 @@
         return;
       }
       const rec = res.record;
+      markVakitCompleted(rec.vakitKey);
       const vLabel = VAKIT_LABELS[rec.vakitKey] || rec.vakitKey;
       const sLabel = STATUS_LABELS[rec.statusKey] || '';
       const isSynced = res.synced !== false && rec.synced !== false;
@@ -3678,8 +4833,19 @@
             kayitState.activeUserLabel = keepOpt.textContent;
           }
           updateKayitUserDeleteButtonState();
+          updateKayitActiveTargetUi();
         }
       }
+      const K = getKayitUxText();
+      const shortToastMsg = isSynced
+        ? fmt(K.savedToastCloudTpl, { score: rec.score, vakit: vLabel })
+        : fmt(K.savedToastLocalTpl, { score: rec.score, vakit: vLabel });
+      const recStatusEl = el('kayitRecordStatus');
+      if (recStatusEl) {
+        recStatusEl.textContent = statusEl ? statusEl.textContent : shortToastMsg;
+        recStatusEl.classList.add('is-save-confirm');
+      }
+      showKayitFloatingToast(shortToastMsg);
       scrollToKayitReportCard();
     } catch (e) {
       if (statusEl) statusEl.textContent = '';
@@ -3890,8 +5056,22 @@
 
       const dFormatted = rec.prayerDate.split('-').reverse().join('.');
       const vLabel = VAKIT_LABELS[rec.vakitKey] || rec.vakitKey;
-      const isSynced = res.synced !== false;
-      if (statusEl) {
+      const isLocalOnlyFailure = res.localOnly === true && Boolean(res.cloudError);
+      const isSynced = res.synced !== false && !isLocalOnlyFailure;
+      const fajrInfo = getTodayFajrInfo();
+      if (fajrInfo && rec.prayerDate === fajrInfo.cycleDateIso) {
+        unmarkVakitCompleted(rec.vakitKey);
+      }
+      if (isLocalOnlyFailure) {
+        if (statusEl) statusEl.textContent = '';
+        if (errEl) {
+          errEl.textContent = res.cloudError === 'CLOUD_PERMISSION_DENIED'
+            ? (UI.errCloudPermDenied || UI.errDeleteRecordFailed)
+            : (UI.deletedRecordLocalTpl
+              ? fmt(UI.deletedRecordLocalTpl, { date: dFormatted, vakit: vLabel }) + ' (' + res.cloudError + ')'
+              : UI.errDeleteRecordFailed);
+        }
+      } else if (statusEl) {
         statusEl.textContent = isSynced
           ? fmt(UI.deletedRecordCloudTpl, { date: dFormatted, vakit: vLabel })
           : fmt(UI.deletedRecordLocalTpl, { date: dFormatted, vakit: vLabel });
@@ -4644,7 +5824,7 @@
     const B = BATCH_EDU_I18N[CURRENT_LANG] || BATCH_EDU_I18N.tr;
     const section = document.createElement('div');
     section.id = 'eduBatchSection';
-    section.style.cssText = 'margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;';
+    section.style.cssText = 'margin-top:14px;padding-top:14px;border-top:1px solid var(--outline-variant);display:flex;flex-direction:column;gap:8px;';
 
     const heading = document.createElement('span');
     heading.className = 'setting-label';
@@ -4788,10 +5968,28 @@
       const statusEl = el('resetStatus');
       if (statusEl) statusEl.textContent = UI.resetDone || '';
       const info = getTodayFajrInfo();
-      if (info && info.nowHm >= info.imsak) {
-        try { localStorage.setItem(FAJR_RESET_KEY, info.dateIso); } catch (e) {}
+      if (info && info.cycleDateIso) {
+        try { localStorage.setItem(FAJR_RESET_KEY, info.cycleDateIso); } catch (e) {}
       }
     }
+  }
+
+  function shiftIsoDateStr(iso, deltaDays) {
+    const parts = String(iso || '').split('-');
+    if (parts.length !== 3) return iso;
+    const d = new Date(Date.UTC(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10) + deltaDays));
+    return String(d.getUTCFullYear()) + '-' +
+      String(d.getUTCMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getUTCDate()).padStart(2, '0');
+  }
+
+  function isoDateDiffDays(fromIso, toIso) {
+    const a = String(fromIso || '').split('-');
+    const b = String(toIso || '').split('-');
+    if (a.length !== 3 || b.length !== 3) return 0;
+    const msA = Date.UTC(parseInt(a[0], 10), parseInt(a[1], 10) - 1, parseInt(a[2], 10));
+    const msB = Date.UTC(parseInt(b[0], 10), parseInt(b[1], 10) - 1, parseInt(b[2], 10));
+    return Math.round((msB - msA) / 86400000);
   }
 
   function getTodayFajrInfo() {
@@ -4799,12 +5997,22 @@
     try {
       const res = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(''));
       if (!res || !res.ok || !res.times || !res.times.dateIso || !res.times.imsak || !res.times.timeZoneId) return null;
+      const dateIso = String(res.times.dateIso);
+      const imsak = String(res.times.imsak);
       const nowHm = formatTimeH23(new Date(), res.times.timeZoneId);
       if (!nowHm || !/^\d{2}:\d{2}$/.test(nowHm)) return null;
+      const nowMs = Date.now();
+      const afterImsak = typeof res.times.imsakMillis === 'number'
+        ? (nowMs >= res.times.imsakMillis)
+        : (nowHm >= imsak);
+      const cycleDateIso = afterImsak ? dateIso : shiftIsoDateStr(dateIso, -1);
       return {
-        dateIso: String(res.times.dateIso),
-        imsak: String(res.times.imsak),
-        nowHm: nowHm
+        dateIso: dateIso,
+        imsak: imsak,
+        nowHm: nowHm,
+        imsakMillis: typeof res.times.imsakMillis === 'number' ? res.times.imsakMillis : null,
+        afterImsak: afterImsak,
+        cycleDateIso: cycleDateIso
       };
     } catch (e) {
       return null;
@@ -4816,15 +6024,23 @@
     if (!info) return;
     let lastKey = '';
     try { lastKey = localStorage.getItem(FAJR_RESET_KEY) || ''; } catch (e) {}
-    if (info.nowHm >= info.imsak && lastKey !== info.dateIso) {
-      const hasAnyProgress =
-        (Array.isArray(appState.completedRekats) && appState.completedRekats.length > 0) ||
-        (Array.isArray(appState.abdestChecked) && appState.abdestChecked.length > 0) ||
-        Boolean(appState.lastPrayer);
+    const hasAnyProgress =
+      (Array.isArray(appState.completedRekats) && appState.completedRekats.length > 0) ||
+      (Array.isArray(appState.abdestChecked) && appState.abdestChecked.length > 0) ||
+      Boolean(appState.lastPrayer);
+    if (!lastKey) {
+      if (info.afterImsak && hasAnyProgress) {
+        resetDailyProgress(false);
+      }
+      try { localStorage.setItem(FAJR_RESET_KEY, info.cycleDateIso); } catch (e) {}
+      return;
+    }
+    const shouldReset = info.cycleDateIso > lastKey || isoDateDiffDays(lastKey, info.dateIso) >= 2;
+    if (shouldReset) {
       if (hasAnyProgress) {
         resetDailyProgress(false);
       }
-      try { localStorage.setItem(FAJR_RESET_KEY, info.dateIso); } catch (e) {}
+      try { localStorage.setItem(FAJR_RESET_KEY, info.cycleDateIso); } catch (e) {}
     }
   }
 
@@ -4867,22 +6083,19 @@
   }
 
   function refreshKayitLocationBadge() {
-    const UI = I18N.ui || {};
-    const badge = el('kayitLocationBadge');
-    if (!badge) return;
     let loc = null;
     if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === 'function') {
       try { loc = JSON.parse(window.NamazAndroid.getSelectedLocationJson()); } catch (e) {}
     }
-    if (loc) {
-      badge.textContent = fmt(UI.kayitLocBadgeTpl, { prov: loc.province, dist: loc.district, tz: loc.tz });
+    if (loc && loc.tz) {
+      __kayitSelectedTz = String(loc.tz);
     }
   }
 
   function ensureLocationPromptModalDom() {
     let overlay = el('locPromptOverlay');
     if (overlay) return overlay;
-    const L = LOCATION_PROMPT_I18N[CURRENT_LANG] || LOCATION_PROMPT_I18N.de;
+    const L = LOCATION_PROMPT_I18N[CURRENT_LANG] || LOCATION_PROMPT_I18N.tr;
     overlay = document.createElement('div');
     overlay.id = 'locPromptOverlay';
     overlay.className = 'hidden';
@@ -4890,16 +6103,16 @@
     overlay.setAttribute('aria-modal', 'true');
     overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.58);display:flex;align-items:center;justify-content:center;padding:16px;';
     overlay.innerHTML =
-      '<div style="width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:var(--surface,#fff);color:var(--on-surface,#1e293b);border:1px solid var(--outline-variant,rgba(0,0,0,0.12));border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.28);display:flex;flex-direction:column;gap:12px;">' +
+      '<div style="width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:var(--background,#fbfbfd);color:var(--on-surface,#1d1d1f);border:1px solid var(--outline-variant,rgba(0,0,0,0.12));border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.28);display:flex;flex-direction:column;gap:12px;">' +
         '<h3 id="locPromptTitle" style="margin:0;font-size:1.1rem;font-weight:700;">' + escapeHtml(L.title) + '</h3>' +
-        '<p id="locPromptDesc" style="margin:0;font-size:0.9rem;line-height:1.45;color:var(--on-surface-variant,#475569);">' + escapeHtml(L.desc) + '</p>' +
+        '<p id="locPromptDesc" style="margin:0;font-size:0.9rem;line-height:1.45;color:var(--on-surface-variant,#6e6e73);">' + escapeHtml(L.desc) + '</p>' +
         '<div style="display:flex;flex-direction:column;gap:10px;">' +
           '<div><label class="form-label" for="locPromptCountrySelect">' + escapeHtml(L.country) + '</label><select id="locPromptCountrySelect" class="form-select"></select></div>' +
           '<div><label class="form-label" for="locPromptProvinceSelect">' + escapeHtml(L.province) + '</label><select id="locPromptProvinceSelect" class="form-select"></select></div>' +
           '<div><label class="form-label" for="locPromptDistrictSelect">' + escapeHtml(L.district) + '</label><select id="locPromptDistrictSelect" class="form-select"></select></div>' +
           '<div><label class="form-label" for="locPromptMethodSelect">' + escapeHtml(L.method) + '</label><select id="locPromptMethodSelect" class="form-select"></select></div>' +
         '</div>' +
-        '<div id="locPromptError" style="min-height:18px;font-size:0.85rem;color:#dc2626;"></div>' +
+        '<div id="locPromptError" style="min-height:18px;font-size:0.85rem;color:var(--error,#d70015);"></div>' +
         '<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px;">' +
           '<button id="locPromptCancelBtn" type="button" class="btn-secondary" style="flex:1;min-width:110px;">' + escapeHtml(L.cancel) + '</button>' +
           '<button id="locPromptConfirmBtn" type="button" class="btn-primary" style="flex:1.4;min-width:140px;">' + escapeHtml(L.confirm) + '</button>' +
@@ -5064,8 +6277,47 @@
 
   let __appUpdateTimer = null;
 
+  function detectClientPlatform() {
+    try {
+      if (window.NamazAndroid && !window.NamazAndroid.__isWebBridge) return 'android';
+      if (typeof navigator !== 'undefined') {
+        const ua = String(navigator.userAgent || '');
+        if (/iPad|iPhone|iPod/i.test(ua)) return 'ios';
+        if (navigator.platform === 'MacIntel' && Number(navigator.maxTouchPoints || 0) > 1) return 'ios';
+      }
+      if (window.webkit && window.webkit.messageHandlers) return 'ios';
+    } catch (e) {}
+    return 'web';
+  }
+
+  function isGooglePlayStoreUrl(urlRaw) {
+    const u = String(urlRaw || '').trim().toLowerCase();
+    return u.indexOf('market://') === 0 ||
+      u.indexOf('https://play.google.com/') === 0 ||
+      u.indexOf('http://play.google.com/') === 0;
+  }
+
+  function resolveUpdateStoreUrl(cfg) {
+    const platform = (cfg && cfg.platform) ? String(cfg.platform).toLowerCase() : detectClientPlatform();
+    const androidUrl = (cfg && cfg.androidStoreUrl && String(cfg.androidStoreUrl).trim()) || '';
+    const iosUrl = (cfg && cfg.iosStoreUrl && String(cfg.iosStoreUrl).trim()) || '';
+    const legacyUrl = (cfg && cfg.storeUrl && String(cfg.storeUrl).trim()) || '';
+    if (platform === 'ios') {
+      if (iosUrl && !isGooglePlayStoreUrl(iosUrl)) return iosUrl;
+      if (legacyUrl && !isGooglePlayStoreUrl(legacyUrl)) return legacyUrl;
+      return '';
+    }
+    return androidUrl || legacyUrl || 'https://play.google.com/store/apps/details?id=tr.com.namazbecerisi.app';
+  }
+
   function openUpdateStoreUrl(url) {
-    const target = (url && String(url).trim()) || 'https://play.google.com/store/apps/details?id=tr.com.namazbecerisi.app';
+    const platform = detectClientPlatform();
+    const raw = (url && String(url).trim()) || '';
+    if (platform === 'ios') {
+      if (!raw || isGooglePlayStoreUrl(raw)) return;
+    }
+    const target = raw || (platform === 'ios' ? '' : 'https://play.google.com/store/apps/details?id=tr.com.namazbecerisi.app');
+    if (!target) return;
     try {
       if (window.NamazAndroid && typeof window.NamazAndroid.openExternalUrl === 'function') {
         if (window.NamazAndroid.openExternalUrl(target)) return;
@@ -5075,8 +6327,27 @@
     } catch (e) {}
   }
 
+  function reportClientError(source, err) {
+    try {
+      const msg = String((err && (err.stack || err.message)) || err || 'Unknown error').slice(0, 500);
+      if (!window.__namazDiagLog) window.__namazDiagLog = [];
+      window.__namazDiagLog.push({ ts: Date.now(), source: String(source || 'js'), message: msg });
+      if (window.__namazDiagLog.length > 20) window.__namazDiagLog.shift();
+      if (typeof console !== 'undefined' && console.error) {
+        console.error('[Namaz/' + source + ']', msg);
+      }
+      if (window.NamazAndroid && typeof window.NamazAndroid.logClientDiagnostic === 'function') {
+        window.NamazAndroid.logClientDiagnostic('error', String(source || 'js'), msg);
+      }
+    } catch (e) {}
+  }
+
   function showAppUpdateModal(cfg) {
     if (!cfg || !cfg.available) return;
+    const storeUrl = resolveUpdateStoreUrl(cfg);
+    const platform = (cfg && cfg.platform) ? String(cfg.platform).toLowerCase() : detectClientPlatform();
+    if (platform === 'ios' && !storeUrl) return;
+
     const forceUpdate = cfg.forceUpdate === true;
     const latestCode = Number(cfg.latestVersionCode) || 0;
     if (!forceUpdate) {
@@ -5088,7 +6359,6 @@
     const L = APP_UPDATE_I18N[CURRENT_LANG] || APP_UPDATE_I18N.tr;
     const titleText = (cfg.title && String(cfg.title).trim()) ? String(cfg.title).trim() : L.title;
     const msgText = (cfg.message && String(cfg.message).trim()) ? String(cfg.message).trim() : L.message;
-    const storeUrl = (cfg.storeUrl && String(cfg.storeUrl).trim()) ? String(cfg.storeUrl).trim() : 'https://play.google.com/store/apps/details?id=tr.com.namazbecerisi.app';
 
     let backdrop = el('appUpdateModal');
     if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
@@ -5096,6 +6366,7 @@
     backdrop = document.createElement('div');
     backdrop.id = 'appUpdateModal';
     backdrop.className = 'app-update-backdrop';
+    backdrop.dataset.forceUpdate = forceUpdate ? '1' : '0';
     backdrop.setAttribute('role', 'dialog');
     backdrop.setAttribute('aria-modal', 'true');
     backdrop.setAttribute('aria-labelledby', 'appUpdateModalTitle');
@@ -5188,7 +6459,10 @@
       if (appState.currentView === 'namazKayitView') refreshKayitEligibility();
     });
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible') {
+      if (document.visibilityState === 'hidden') {
+        if (appState.isPlaying) pausePlayback();
+        else notifyNativePlaybackState(false);
+      } else if (document.visibilityState === 'visible') {
         checkAndTriggerFajrAutoReset();
         if (appState.currentView === 'homeView') renderHomeState();
         if (appState.currentView === 'namazKayitView') refreshKayitEligibility();
@@ -5196,6 +6470,7 @@
     });
     function cleanupOnUnload() {
       try { persistNavState(true); } catch (e) {}
+      try { notifyNativePlaybackState(false); } catch (e) {}
       try { clearPlaybackTimers(); } catch (e) {}
       try { stopSpeech(); } catch (e) {}
       closeLocationPromptModal();
@@ -5215,8 +6490,13 @@
         clearTimeout(__syncBannerTimer);
         __syncBannerTimer = null;
       }
+      if (__kayitToastTimer) {
+        clearTimeout(__kayitToastTimer);
+        __kayitToastTimer = null;
+      }
     }
     window.addEventListener('unhandledrejection', function (ev) {
+      reportClientError('unhandledrejection', ev && ev.reason ? ev.reason : 'Unhandled promise rejection');
       try { ev.preventDefault(); } catch (e) {}
     });
     window.addEventListener('beforeunload', cleanupOnUnload);
