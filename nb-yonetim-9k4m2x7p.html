@@ -903,6 +903,10 @@
           <span>Son 20 Mesaj</span>
           <span id="feedbackCountBadge" class="tab-badge">0</span>
         </button>
+        <button id="tab-recent-prayers" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="recentPrayersTabPanel">
+          <span>Son 50 Namaz</span>
+          <span id="recentPrayersCountBadge" class="tab-badge">0</span>
+        </button>
       </nav>
 
       <!-- TAB 1: USERS -->
@@ -991,6 +995,41 @@
           <div id="feedbackPagination" class="pagination-bar hidden"></div>
         </div>
       </section>
+
+      <!-- TAB 3: RECENT 50 PRAYERS -->
+      <section id="recentPrayersTabPanel" class="panel-card hidden" role="tabpanel" aria-labelledby="tab-recent-prayers">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title">Son 50 Namaz</h2>
+            <p class="panel-desc">Buluta kaydedilen en güncel son 50 namaz kaydı yeniden eskiye sıralanır. Veri yalnızca sekme açıldığında veya Yenile'ye basıldığında çekilir.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="recentPrayersRangeMeta" class="panel-meta"></span>
+            <button id="recentPrayersRefreshBtn" class="btn-outline" type="button" style="height:34px;padding:0 12px;font-size:12.5px;">Yenile</button>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <div id="recentPrayersError" class="error-banner hidden" role="alert"></div>
+
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Son 50 Namaz Kaydı">
+              <thead>
+                <tr>
+                  <th style="width:60px;">Sıra</th>
+                  <th>Kullanıcı Adı</th>
+                  <th>Kıldığı Namaz</th>
+                  <th class="col-right" style="width:120px;">Aldığı Puan</th>
+                  <th style="width:160px;">Tarih / Saat</th>
+                </tr>
+              </thead>
+              <tbody id="recentPrayersTableBody">
+                <tr><td colspan="5" class="empty-state">Verileri görmek için sekmeyi açın veya Yenile'ye basın.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -1020,6 +1059,7 @@
       var ADMIN_EMAIL = 'namazbecerisi@gmail.com';
       var PAGE_SIZE = 20;
       var DEFAULT_FETCH_LIMIT = 20;
+      var RECENT_PRAYERS_LIMIT = 50;
 
       var FIREBASE_CONFIG = {
         projectId: 'namazbecerisi-10708',
@@ -1056,6 +1096,8 @@
         feedbackPage: 1,
         feedbackQuery: '',
         feedbackLoaded: false,
+        recentPrayers: [],
+        recentPrayersLoaded: false,
         reportCache: {}, // code -> { loaded: bool, records: [], totalScore: number }
         activeReport: null
       };
@@ -1235,6 +1277,7 @@
       function resetAdminState() {
         state.users = [];
         state.feedback = [];
+        state.recentPrayers = [];
         state.usersQuery = '';
         state.feedbackQuery = '';
         state.usersPage = 1;
@@ -1242,10 +1285,12 @@
         state.reportCache = {};
         state.usersLoaded = false;
         state.feedbackLoaded = false;
+        state.recentPrayersLoaded = false;
         if (el('usersSearchInput')) el('usersSearchInput').value = '';
         if (el('feedbackSearchInput')) el('feedbackSearchInput').value = '';
         if (el('usersSearchClearBtn')) el('usersSearchClearBtn').classList.add('hidden');
         if (el('feedbackSearchClearBtn')) el('feedbackSearchClearBtn').classList.add('hidden');
+        if (el('recentPrayersCountBadge')) el('recentPrayersCountBadge').textContent = '0';
         closePdfModal();
       }
 
@@ -1278,6 +1323,8 @@
         switchTab(activeTab);
         if (activeTab === 'feedback') {
           if (!state.feedbackLoaded) loadFeedback();
+        } else if (activeTab === 'recent-prayers') {
+          if (!state.recentPrayersLoaded) loadRecentPrayers();
         } else {
           if (!state.usersLoaded) loadUsers();
         }
@@ -1285,16 +1332,29 @@
 
       /* TABS */
       function switchTab(tabName) {
-        state.activeTab = tabName === 'feedback' ? 'feedback' : 'users';
+        if (tabName === 'feedback' || tabName === 'recent-prayers') {
+          state.activeTab = tabName;
+        } else {
+          state.activeTab = 'users';
+        }
         var isUsers = state.activeTab === 'users';
+        var isFeedback = state.activeTab === 'feedback';
+        var isRecentPrayers = state.activeTab === 'recent-prayers';
 
         el('tabUsersBtn').classList.toggle('active', isUsers);
         el('tabUsersBtn').setAttribute('aria-selected', isUsers ? 'true' : 'false');
-        el('tabFeedbackBtn').classList.toggle('active', !isUsers);
-        el('tabFeedbackBtn').setAttribute('aria-selected', !isUsers ? 'true' : 'false');
+        el('tabFeedbackBtn').classList.toggle('active', isFeedback);
+        el('tabFeedbackBtn').setAttribute('aria-selected', isFeedback ? 'true' : 'false');
+        if (el('tab-recent-prayers')) {
+          el('tab-recent-prayers').classList.toggle('active', isRecentPrayers);
+          el('tab-recent-prayers').setAttribute('aria-selected', isRecentPrayers ? 'true' : 'false');
+        }
 
         el('usersTabPanel').classList.toggle('hidden', !isUsers);
-        el('feedbackTabPanel').classList.toggle('hidden', isUsers);
+        el('feedbackTabPanel').classList.toggle('hidden', !isFeedback);
+        if (el('recentPrayersTabPanel')) {
+          el('recentPrayersTabPanel').classList.toggle('hidden', !isRecentPrayers);
+        }
       }
 
       /* PAGINATION RENDERER (50 items per page) */
@@ -1732,6 +1792,126 @@
         }
       }
 
+      /* TAB 3: RECENT 50 PRAYERS (collectionGroup('records')) */
+      function formatRecentPrayersError(err) {
+        var code = String((err && err.code) || '').toLowerCase();
+        var msg = String((err && err.message) || '');
+        if (code.indexOf('failed-precondition') !== -1 || /index/i.test(msg)) {
+          return 'Firestore koleksiyon grubu indeksi gerekli (records / recordedAt DESC). Firebase Console > Firestore > Indexes > Single-field bölümünden "records" koleksiyon grubu için "recordedAt" (Descending) koleksiyon grubu sorgu muafiyetini etkinleştirin. ' + (msg ? ('Detay: ' + msg) : '');
+        }
+        if (code.indexOf('permission-denied') !== -1 || /permission/i.test(msg)) {
+          return 'Firestore koleksiyon grubu okuma yetkisi reddedildi (permission-denied). collectionGroup("records") sorgusu için firestore.rules içinde yöneticiye özel "match /{path=**}/records/{recordId} { allow read: if isAdmin(); }" kuralı gereklidir.';
+        }
+        return formatFirestoreError(err);
+      }
+
+      function renderRecentPrayers() {
+        var tbody = el('recentPrayersTableBody');
+        var metaEl = el('recentPrayersRangeMeta');
+        var badgeEl = el('recentPrayersCountBadge');
+        var items = Array.isArray(state.recentPrayers) ? state.recentPrayers : [];
+        if (badgeEl) badgeEl.textContent = String(items.length);
+
+        if (!items.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Henüz kayıtlı namaz bulunmuyor.</td></tr>';
+          if (metaEl) metaEl.textContent = '0 kayıt';
+          return;
+        }
+
+        if (metaEl) metaEl.textContent = 'Gösterilen: 1–' + items.length + ' / Son ' + RECENT_PRAYERS_LIMIT;
+
+        var rowsHtml = '';
+        for (var i = 0; i < items.length; i += 1) {
+          var r = items[i];
+          var displayUser = r.fullName
+            ? ('<strong>' + escapeHtml(r.fullName) + '</strong>' + (r.code ? ' <span class="code-mono" style="margin-left:6px;font-size:11.5px;">' + escapeHtml(r.code) + '</span>' : ''))
+            : ('<span class="code-mono">' + escapeHtml(r.code || '-') + '</span>');
+          var vakitText = VAKIT_TR[r.vakitKey] || r.prayerName || r.vakitKey || '-';
+          var dateTimeText = r.recordedAt
+            ? formatDateTimeTr(r.recordedAt)
+            : (formatIsoDateTr(r.prayerDate) + (r.prayerTime ? (' ' + r.prayerTime) : ''));
+
+          rowsHtml += '<tr>' +
+            '<td style="font-variant-numeric:tabular-nums;color:var(--text-muted);font-weight:600;">' + (i + 1) + '</td>' +
+            '<td>' + displayUser + '</td>' +
+            '<td>' + escapeHtml(vakitText) + '</td>' +
+            '<td class="col-right"><span class="score-pill">' + r.score + ' Puan</span></td>' +
+            '<td style="white-space:nowrap;font-variant-numeric:tabular-nums;">' + escapeHtml(dateTimeText) + '</td>' +
+            '</tr>';
+        }
+        tbody.innerHTML = rowsHtml;
+      }
+
+      async function loadRecentPrayers() {
+        var errEl = el('recentPrayersError');
+        var tbody = el('recentPrayersTableBody');
+        var refreshBtn = el('recentPrayersRefreshBtn');
+        errEl.classList.add('hidden');
+        errEl.textContent = '';
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Son 50 namaz kaydı yükleniyor...</td></tr>';
+
+        var db = getDb();
+        if (!db) {
+          errEl.textContent = 'Firebase SDK yüklenemedi. İnternet bağlantınızı kontrol ediniz.';
+          errEl.classList.remove('hidden');
+          tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Bağlantı kurulamadı.</td></tr>';
+          return;
+        }
+
+        if (refreshBtn) refreshBtn.disabled = true;
+        try {
+          var snap = await db
+            .collectionGroup('records')
+            .orderBy('recordedAt', 'desc')
+            .limit(RECENT_PRAYERS_LIMIT)
+            .get();
+
+          var items = [];
+          snap.forEach(function (doc) {
+            var d = doc.data() || {};
+            var parentCode = '';
+            try {
+              if (doc.ref && doc.ref.parent && doc.ref.parent.parent) {
+                parentCode = String(doc.ref.parent.parent.id || '').trim();
+              }
+            } catch (e) {}
+            var code = String(d.code || parentCode || '').trim();
+            var fullName = String(d.fullName || '').trim();
+            items.push({
+              id: String(d.id || doc.id || ''),
+              code: code,
+              fullName: fullName,
+              vakitKey: String(d.vakitKey || '').trim(),
+              prayerName: String(d.prayerName || '').trim(),
+              prayerDate: String(d.prayerDate || '').trim(),
+              prayerTime: String(d.prayerTime || '').trim(),
+              score: Number(d.score) || 0,
+              recordedAt: toEpochMs(d.recordedAt)
+            });
+          });
+
+          items.sort(function (a, b) {
+            if ((b.recordedAt || 0) !== (a.recordedAt || 0)) {
+              return (b.recordedAt || 0) - (a.recordedAt || 0);
+            }
+            var cmpDate = String(b.prayerDate || '').localeCompare(String(a.prayerDate || ''));
+            if (cmpDate !== 0) return cmpDate;
+            return String(b.prayerTime || '').localeCompare(String(a.prayerTime || ''));
+          });
+          items = items.slice(0, RECENT_PRAYERS_LIMIT);
+
+          state.recentPrayers = items;
+          state.recentPrayersLoaded = true;
+          renderRecentPrayers();
+        } catch (err) {
+          errEl.textContent = formatRecentPrayersError(err);
+          errEl.classList.remove('hidden');
+          tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Son 50 namaz kaydı alınamadı.</td></tr>';
+        } finally {
+          if (refreshBtn) refreshBtn.disabled = false;
+        }
+      }
+
       /* TONER-FRIENDLY PDF BUILDER & MODAL */
       function buildTonerFriendlyReportInnerHtml(profile, records, totalScore, generatedStr) {
         var rowsHtml = '';
@@ -1999,6 +2179,9 @@
         if (state.activeTab === 'feedback') {
           state.feedbackLoaded = false;
           loadFeedback();
+        } else if (state.activeTab === 'recent-prayers') {
+          state.recentPrayersLoaded = false;
+          loadRecentPrayers();
         } else {
           state.reportCache = {};
           state.usersLoaded = false;
@@ -2015,6 +2198,20 @@
         switchTab('feedback');
         if (!state.feedbackLoaded) loadFeedback();
       });
+
+      if (el('tab-recent-prayers')) {
+        el('tab-recent-prayers').addEventListener('click', function () {
+          switchTab('recent-prayers');
+          if (!state.recentPrayersLoaded) loadRecentPrayers();
+        });
+      }
+
+      if (el('recentPrayersRefreshBtn')) {
+        el('recentPrayersRefreshBtn').addEventListener('click', function () {
+          state.recentPrayersLoaded = false;
+          loadRecentPrayers();
+        });
+      }
 
       el('pdfPrintBtn').addEventListener('click', printActiveTonerFriendlyPdf);
       el('pdfCloseBtn').addEventListener('click', closePdfModal);
